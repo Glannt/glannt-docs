@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Secrets cannot be read in `if:`; expose only whether the token is set.
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+
+      # Deploy only on push, and only once the Cloudflare secrets exist (task GD-08).
+      # main → production; any other branch → preview at <branch>.glannt-docs.pages.dev.
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request' && env.HAS_CLOUDFLARE == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          pnpm exec wrangler pages deploy dist \
+            --project-name=glannt-docs \
+            --branch="${GITHUB_REF_NAME}" \
+            --commit-hash="${GITHUB_SHA}" | tee deploy.log
+          url=$(grep -oE 'https://[^ ]+\.pages\.dev' deploy.log | tail -1)
+          echo "Deployed: ${url}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Deploy skipped
+        if: github.event_name != 'pull_request' && env.HAS_CLOUDFLARE != 'true'
+        run: echo "Cloudflare secrets not set; deploy skipped." >> "$GITHUB_STEP_SUMMARY"

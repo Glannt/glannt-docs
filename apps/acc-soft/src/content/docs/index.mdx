@@ -1,0 +1,25 @@
+---
+title: acc-soft
+description: Phần mềm rà soát hóa đơn KiotViet.
+template: splash
+hero:
+  tagline: Phần mềm rà soát hóa đơn KiotViet.
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { findProject } from '@glannt/theme';
+
+export const project = findProject('acc-soft');
+
+<CardGrid>
+  {project.sections.map((s) =>
+    s.ready ? (
+      <LinkCard
+        title={s.title}
+        href={`${import.meta.env.BASE_URL}${s.slug}/`}
+      />
+    ) : (
+      <Card title={s.title}>Đang soạn.</Card>
+    ),
+  )}
+</CardGrid>

@@ -1,0 +1,20 @@
+---
+title: Glannt Docs
+description: Tài liệu các dự án của Glannt.
+template: splash
+hero:
+  tagline: Tài liệu các dự án của Glannt.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { projects } from '@glannt/theme';
+
+<CardGrid>
+  {projects.map((p) => (
+    <LinkCard
+      title={p.title}
+      description={p.description}
+      href={`/${p.slug}/`}
+    />
+  ))}
+</CardGrid>

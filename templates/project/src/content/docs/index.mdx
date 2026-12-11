@@ -1,0 +1,25 @@
+---
+title: __TITLE__
+description: __DESCRIPTION__
+template: splash
+hero:
+  tagline: __DESCRIPTION__
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { findProject } from '@glannt/theme';
+
+export const project = findProject('__SLUG__');
+
+<CardGrid>
+  {project.sections.map((s) =>
+    s.ready ? (
+      <LinkCard
+        title={s.title}
+        href={`${import.meta.env.BASE_URL}${s.slug}/`}
+      />
+    ) : (
+      <Card title={s.title}>Đang soạn.</Card>
+    ),
+  )}
+</CardGrid>

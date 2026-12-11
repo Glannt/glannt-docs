@@ -1,0 +1,20 @@
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/600.css';
+
+/* Shared look for every glannt-docs app: navy accent, Be Vietnam Pro for Vietnamese text. */
+:root {
+  --sl-font: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+/* Dark mode (Starlight default). */
+:root {
+  --sl-color-accent-low: #1b2a4a;
+  --sl-color-accent: #4f74c4;
+  --sl-color-accent-high: #c8d6f2;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #dbe4f5;
+  --sl-color-accent: #2c4a8a;
+  --sl-color-accent-high: #16264a;
+}

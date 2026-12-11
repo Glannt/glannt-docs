@@ -1,0 +1,22 @@
+{
+  "name": "@glannt/theme",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./styles/*": "./styles/*",
+    "./components/*": "./components/*"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": ">=0.43.2",
+    "astro": ">=7.5.0"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "starlight-links-validator": "^0.27.2"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.5.0"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "acc-soft",
+    "title": "acc-soft",
+    "description": "Phần mềm rà soát hóa đơn KiotViet.",
+    "port": 4322,
+    "sections": [
+      {
+        "slug": "huong-dan",
+        "title": "Hướng dẫn sử dụng",
+        "ready": true
+      },
+      {
+        "slug": "ky-thuat",
+        "title": "Tài liệu kỹ thuật",
+        "ready": false
+      }
+    ]
+  }
+]
