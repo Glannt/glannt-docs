@@ -1,6 +1,6 @@
 # plan.md — glannt-docs
 
-Ngày 11/12/2026 · Trạng thái: **đã duyệt hướng đi (Q1–Q6)**; Đ1–Đ4 ở §8 còn mở. Khung monorepo đã dựng (tasks.md, nhóm A).
+Ngày 11/12/2026 · Trạng thái: **đã duyệt hướng đi (Q1–Q7)**; Đ1–Đ4 ở §8 còn mở. Khung monorepo đã dựng (tasks.md, nhóm A).
 
 ## 1. Quyết định đã chốt (chủ dự án, 11/12/2026)
 
@@ -12,6 +12,7 @@ Ngày 11/12/2026 · Trạng thái: **đã duyệt hướng đi (Q1–Q6)**; Đ1�
 | Q4  | Mỗi dự án có **2 mảng**: _Hướng dẫn sử dụng_ (trên giao diện) và _Tài liệu kỹ thuật_. Làm **hướng dẫn sử dụng trước**; kỹ thuật làm sau.                                                 |
 | Q5  | Hướng dẫn sử dụng phải **chi tiết từng bước, có ảnh chụp rõ ràng**.                                                                                                                      |
 | Q6  | **Chỉ pnpm workspace**, không Turborepo.                                                                                                                                                 |
+| Q7  | Giao diện dùng **shadcn/ui**; có **sáng/tối**; **sidebar phân cấp rõ**; header có **dropdown dự án** và **dropdown phiên bản** để cập nhật khi app nâng cấp.                             |
 
 ## 2. Hiện trạng
 
@@ -73,12 +74,24 @@ glannt-docs/
 
 ## 5. Layout và theme dùng chung
 
-- `packages/theme` export hàm `glanntApp({ slug, sidebar })` trả cả cấu hình Astro (route `base`, cổng dev, Starlight, kiểm link). Mọi app gọi hàm này, nên header, màu, font, tiếng Việt giống nhau; tên và cổng lấy từ `projects.json`.
-- Tiêu đề trên header là "Glannt Docs / <dự án>": bấm "Glannt Docs" về trang chủ, nơi liệt kê mọi dự án từ `projects.json`. Chưa làm menu chọn dự án; thêm khi có từ 3 dự án.
-- Hai mảng trong một dự án là hai nhóm sidebar riêng (`huong-dan`, `ky-thuat`). Lúc này chỉ có `huong-dan`.
+- `packages/theme` export hàm `glanntApp({ slug })` trả cả cấu hình Astro: route `base`, cổng dev, Starlight tiếng Việt, React, Tailwind, sidebar, kiểm link. Mọi app gọi hàm này; tên, cổng, mảng tài liệu và phiên bản lấy từ `projects.json`.
+- **Giao diện (Q7, 11/12/2026):** Starlight lo nội dung (Markdown, tìm kiếm, mục lục trang, Trước/Tiếp); phần điều khiển dùng **shadcn/ui** (React + Tailwind v4 + Radix), cài bằng CLI `shadcn` vào `packages/theme/components/ui/`.
+  - Tailwind nối với Starlight qua `@astrojs/starlight-tailwind`: cùng một bảng màu (navy + slate) cho cả hai. Không bật preflight đầy đủ của Tailwind (sẽ phá kiểu của Starlight); các phần shadcn (có `data-slot`) được reset riêng.
+  - **Sáng / tối:** dùng cơ chế sẵn của Starlight (`data-theme` trên `<html>`, `localStorage['starlight-theme']`, áp trước khi vẽ nên không nháy). Biến `dark:` của Tailwind và token shadcn theo `data-theme`. Nút chọn: Sáng / Tối / Theo hệ thống.
+- **Header:** "Glannt Docs" / dropdown **dự án** / dropdown **phiên bản** / tìm kiếm / nút sáng-tối. Màn hẹp ẩn chữ "Glannt Docs" để đủ chỗ cho hai dropdown.
+- **Sidebar phân cấp:** nhóm cấp 1 là tiêu đề mảng (luôn mở); thư mục con là nhóm thu gọn được (shadcn Collapsible), trang con nằm trên một đường dẫn hướng thụt vào; trang đang đọc được tô màu. Tên, thứ tự, trạng thái thu gọn của mỗi thư mục đặt trong `_meta.yml` (plugin `starlight-auto-sidebar`, MIT).
+- Hai mảng trong một dự án là hai nhóm sidebar (`huong-dan`, `ky-thuat`); một mảng chỉ hiện khi `ready: true` trong `projects.json` và đã có thư mục.
 - Component dùng chung:
-  - `<Screenshot src alt caption />`: ảnh có khung, chú thích, bấm để phóng to; Astro tự tối ưu ảnh.
+  - `<Screenshot src alt caption />`: ảnh có khung, chú thích, bấm để mở cỡ thật; Astro tự tối ưu ảnh.
   - Các bước dùng `<Steps>` có sẵn của Starlight; ghi chú/cảnh báo dùng `<Aside>` có sẵn.
+
+### 5.1 Phiên bản tài liệu
+
+- `projects.json` → `versions`: phần tử đầu là bản mới nhất, nằm ở gốc dự án (`/acc-soft/huong-dan/`). Bản cũ nằm dưới `/acc-soft/v<số>/`, ví dụ `0.1` → `/acc-soft/v0-1/huong-dan/`.
+- Số phiên bản tài liệu theo **phiên bản phát hành của app** (acc-soft hiện là `0.1`, theo `tauri.conf.json` 0.1.0).
+- Khi app ra bản mới: `pnpm new-version acc-soft 0.2` đóng băng bản hiện tại (chép trang và ảnh chụp sang `v0-1/`, ẩn khỏi tìm kiếm, thêm banner "Đây là tài liệu phiên bản 0.1"), rồi đặt `0.2` là bản mới nhất. Sau đó sửa trang ở gốc cho bản mới.
+- Trang chỉ thấy sidebar và nút Trước/Tiếp của phiên bản mình (`route-middleware.ts`).
+- Ảnh trong trang import qua alias `~/assets/shots/...` để bản đóng băng trỏ được sang bản chép ảnh của nó.
 
 ## 6. Hướng dẫn sử dụng acc-soft
 

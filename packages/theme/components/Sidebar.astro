@@ -1,0 +1,35 @@
+---
+// Starlight Sidebar override: shadcn tree. route-middleware.ts has already
+// narrowed the entries to the version being read.
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import { SidebarTree, type TreeEntry } from './SidebarTree';
+
+type Entry = StarlightRouteData['sidebar'][number];
+
+// Only plain data crosses into the React island.
+function toTree(entry: Entry): TreeEntry {
+  return entry.type === 'link'
+    ? {
+        type: 'link',
+        label: entry.label,
+        href: entry.href,
+        isCurrent: entry.isCurrent,
+      }
+    : {
+        type: 'group',
+        label: entry.label,
+        collapsed: entry.collapsed,
+        entries: entry.entries.map(toTree),
+      };
+}
+---
+
+<SidebarTree
+  client:load
+  entries={Astro.locals.starlightRoute.sidebar.map(toTree)}
+/>
+
+<div class='md:sl-hidden'>
+  <MobileMenuFooter />
+</div>

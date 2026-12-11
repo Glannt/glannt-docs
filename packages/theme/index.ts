@@ -1,29 +1,56 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import type { StarlightUserConfig } from '@astrojs/starlight/types';
+import tailwindcss from '@tailwindcss/vite';
 import type { AstroUserConfig } from 'astro';
+import starlightAutoSidebar from 'starlight-auto-sidebar';
 import starlightLinksValidator from 'starlight-links-validator';
-import projects from '../../projects.json' with { type: 'json' };
+import {
+  HOME_PORT,
+  HOME_TITLE,
+  findProject,
+  projects,
+  versionPrefix,
+} from './lib/projects';
+import type { Project } from './lib/projects';
 
+export * from './lib/projects';
 export const SITE = 'https://glannt-docs.pages.dev';
-export const HOME_TITLE = 'Glannt Docs';
-export const HOME_PORT = 4321;
-
-export type Project = (typeof projects)[number];
-export { projects };
-
-export function findProject(slug: string): Project {
-  const found = projects.find((p) => p.slug === slug);
-  if (!found) throw new Error(`"${slug}" is not in projects.json`);
-  return found;
-}
 
 interface AppOptions {
   /** Project slug from projects.json; leave out for the home app at "/". */
   slug?: string;
+  /** Replaces the sidebar built from projects.json. */
   sidebar?: StarlightUserConfig['sidebar'];
 }
 
-/** Astro config every glannt-docs app shares: route, port, theme, link checks. */
+/**
+ * One sidebar group per ready section and version. The Sidebar component
+ * shows only the groups of the version being read.
+ */
+function projectSidebar(
+  project: Project,
+): NonNullable<StarlightUserConfig['sidebar']> {
+  // astro runs from the app folder (pnpm -r and pnpm --filter both cd into it).
+  const docs = join(process.cwd(), 'src', 'content', 'docs');
+  return project.versions.flatMap((version) =>
+    project.sections
+      .filter((s) => s.ready)
+      .map((s) => ({
+        title: s.title,
+        dir: `${versionPrefix(project, version)}${s.slug}`,
+      }))
+      .filter(({ dir }) => existsSync(join(docs, dir)))
+      .map(({ title, dir }) => ({
+        label: title,
+        items: [{ autogenerate: { directory: dir } }],
+      })),
+  );
+}
+
+/** Astro config every glannt-docs app shares: route, port, theme, sidebar, link checks. */
 export function glanntApp({ slug, sidebar }: AppOptions = {}): AstroUserConfig {
   const project = slug ? findProject(slug) : undefined;
   // Links into another app are checked by that app's own build, not this one.
@@ -36,16 +63,26 @@ export function glanntApp({ slug, sidebar }: AppOptions = {}): AstroUserConfig {
     base: project ? `/${project.slug}` : '/',
     trailingSlash: 'always',
     server: { port: project?.port ?? HOME_PORT },
+    vite: { plugins: [tailwindcss()] },
     integrations: [
       starlight({
         title: project?.title ?? HOME_TITLE,
         defaultLocale: 'root',
         locales: { root: { label: 'Tiếng Việt', lang: 'vi' } },
         customCss: ['@glannt/theme/styles/theme.css'],
-        components: { SiteTitle: '@glannt/theme/components/SiteTitle.astro' },
-        sidebar,
-        plugins: [starlightLinksValidator({ exclude: otherApps })],
+        components: {
+          SiteTitle: '@glannt/theme/components/SiteTitle.astro',
+          ThemeSelect: '@glannt/theme/components/ThemeSelect.astro',
+          Sidebar: '@glannt/theme/components/Sidebar.astro',
+        },
+        routeMiddleware: '@glannt/theme/route-middleware',
+        sidebar: sidebar ?? (project ? projectSidebar(project) : undefined),
+        plugins: [
+          starlightAutoSidebar(),
+          starlightLinksValidator({ exclude: otherApps }),
+        ],
       }),
+      react(),
     ],
   };
 }

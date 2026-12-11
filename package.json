@@ -13,7 +13,8 @@
     "check": "pnpm -r --filter \"./apps/*\" check && prettier --check . && node --test \"scripts/*.test.mjs\"",
     "test": "node --test \"scripts/*.test.mjs\"",
     "format": "prettier --write .",
-    "new-project": "node scripts/new-project.mjs"
+    "new-project": "node scripts/new-project.mjs",
+    "new-version": "node scripts/new-version.mjs"
   },
   "devDependencies": {
     "prettier": "^3.10.2",

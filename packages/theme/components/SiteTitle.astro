@@ -1,58 +1,74 @@
 ---
-// Starlight SiteTitle override: "Glannt Docs / <project>" so every app links back home.
-const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
-const inProject = import.meta.env.BASE_URL !== '/';
-// In dev each app runs on its own port; home is on 4321 (HOME_PORT).
-const homeHref = import.meta.env.DEV ? 'http://localhost:4321/' : '/';
+// Starlight SiteTitle override: "Glannt Docs", then the project and version pickers.
+import { LinkMenu, type MenuOption } from './HeaderMenus';
+import {
+  HOME_TITLE,
+  appHref,
+  findProject,
+  projects,
+  versionOfPath,
+  versionPrefix,
+} from '../lib/projects';
+
+const dev = import.meta.env.DEV;
+const slug = import.meta.env.BASE_URL.replace(/^\/|\/$/g, '') || undefined;
+const project = slug ? findProject(slug) : undefined;
+
+const projectOptions: MenuOption[] = projects.map((p) => ({
+  label: p.title,
+  href: appHref(p.slug, dev),
+  selected: p.slug === slug,
+}));
+
+let versionOptions: MenuOption[] = [];
+let activeVersion = '';
+if (project) {
+  activeVersion = versionOfPath(project, Astro.url.pathname);
+  const firstSection = project.sections.find((s) => s.ready)?.slug ?? '';
+  versionOptions = project.versions.map((v, i) => ({
+    label: `v${v}`,
+    hint: i === 0 ? 'mới nhất' : undefined,
+    href: `${import.meta.env.BASE_URL}${versionPrefix(project, v)}${firstSection}/`,
+    selected: v === activeVersion,
+  }));
+}
 ---
 
-<span class='glannt-title sl-flex'>
-  {inProject && (
-    <>
-      <a
-        href={homeHref}
-        class='home'
-      >
-        Glannt Docs
-      </a>
-      <span
-        class='sep'
-        aria-hidden='true'
-      >
-        /
-      </span>
-    </>
-  )}
+<div class='glannt-title flex min-w-0 items-center gap-2'>
   <a
-    href={siteTitleHref}
-    class='current'
-    translate='no'
+    href={appHref(undefined, dev)}
+    class='glannt-home max-[50rem]:hidden'
   >
-    {siteTitle}
+    {HOME_TITLE}
   </a>
-</span>
+  <span
+    class='text-gray-400 max-[50rem]:hidden'
+    aria-hidden='true'
+  >
+    /
+  </span>
+  <LinkMenu
+    client:load
+    title='Dự án'
+    value={project?.title ?? 'Chọn dự án'}
+    options={projectOptions}
+  />
+  {project && (
+    <LinkMenu
+      client:load
+      title='Phiên bản tài liệu'
+      value={`v${activeVersion}`}
+      options={versionOptions}
+    />
+  )}
+</div>
 
 <style>
-  .glannt-title {
-    align-items: center;
-    gap: 0.5rem;
+  .glannt-home {
+    color: var(--sl-color-white);
     font-size: var(--sl-text-h4);
-    white-space: nowrap;
-    min-width: 0;
-  }
-  a {
-    text-decoration: none;
-  }
-  .home {
-    color: var(--sl-color-gray-2);
-    font-weight: 400;
-  }
-  .sep {
-    color: var(--sl-color-gray-4);
-  }
-  .current {
-    color: var(--sl-color-text-accent);
     font-weight: 600;
-    overflow: hidden;
+    text-decoration: none;
+    white-space: nowrap;
   }
 </style>

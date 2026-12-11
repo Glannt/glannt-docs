@@ -58,6 +58,7 @@ export async function createProject({ root, slug, title, description }) {
     title,
     description: description ?? title,
     port,
+    versions: ['1.0'],
     sections: [
       { slug: 'huong-dan', title: 'Hướng dẫn sử dụng', ready: true },
       { slug: 'ky-thuat', title: 'Tài liệu kỹ thuật', ready: false },

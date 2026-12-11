@@ -11,6 +11,8 @@ minimumReleaseAgeExclude:
   - miniflare@5.20261208.1
   - wrangler@4.173.1
   - '@astrojs/markdown-remark@7.4.0'
+  - '@astrojs/react-renderer@0.1.5'
+  - '@astrojs/react@7.1.10'
 
 # pnpm blocks dependency build scripts by default; these need theirs.
 allowBuilds:
