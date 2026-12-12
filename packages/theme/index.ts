@@ -70,6 +70,17 @@ export function glanntApp({ slug, sidebar }: AppOptions = {}): AstroUserConfig {
         defaultLocale: 'root',
         locales: { root: { label: 'Tiếng Việt', lang: 'vi' } },
         customCss: ['@glannt/theme/styles/theme.css'],
+        // Code blocks: theme pair follows data-theme; fonts and radius from the design system.
+        expressiveCode: {
+          themes: ['github-dark', 'github-light'],
+          styleOverrides: {
+            borderRadius: '0.5rem',
+            borderColor: 'var(--border)',
+            codeFontFamily: "'IBM Plex Mono', ui-monospace, monospace",
+            uiFontFamily:
+              "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+          },
+        },
         components: {
           SiteTitle: '@glannt/theme/components/SiteTitle.astro',
           ThemeSelect: '@glannt/theme/components/ThemeSelect.astro',

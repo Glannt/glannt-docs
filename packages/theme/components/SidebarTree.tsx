@@ -21,11 +21,7 @@ function Link({ entry }: { entry: Extract<TreeEntry, { type: 'link' }> }) {
     <a
       href={entry.href}
       aria-current={entry.isCurrent ? 'page' : undefined}
-      className={cn(
-        'block rounded-md px-2 py-1.5 text-sm text-muted-foreground no-underline transition-colors hover:bg-accent hover:text-accent-foreground',
-        entry.isCurrent &&
-          'bg-primary/10 font-semibold text-primary hover:bg-primary/15 hover:text-primary',
-      )}
+      className={cn('nav-item', entry.isCurrent && 'nav-item-active')}
     >
       {entry.label}
     </a>
@@ -36,14 +32,14 @@ function Link({ entry }: { entry: Extract<TreeEntry, { type: 'link' }> }) {
 function Group({ entry }: { entry: Extract<TreeEntry, { type: 'group' }> }) {
   return (
     <Collapsible defaultOpen={hasCurrent(entry.entries) || !entry.collapsed}>
-      <CollapsibleTrigger className='group/trigger flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-sm font-medium text-foreground hover:bg-accent'>
+      <CollapsibleTrigger className='nav-item group/trigger flex w-full items-center justify-between text-left font-medium text-foreground'>
         {entry.label}
         <ChevronRightIcon className='size-4 text-muted-foreground transition-transform group-data-[state=open]/trigger:rotate-90' />
       </CollapsibleTrigger>
       <CollapsibleContent>
         <Entries
           entries={entry.entries}
-          className='ml-3 border-l border-border pl-2'
+          className='nav-indent'
         />
       </CollapsibleContent>
     </Collapsible>
@@ -92,9 +88,7 @@ export function SidebarTree({ entries }: { entries: TreeEntry[] }) {
             key={e.label}
             className='flex flex-col gap-1'
           >
-            <h2 className='m-0 px-2 text-xs font-semibold tracking-wide text-foreground uppercase'>
-              {e.label}
-            </h2>
+            <h2 className='nav-heading'>{e.label}</h2>
             <Entries entries={e.entries} />
           </section>
         ),

@@ -1,5 +1,4 @@
 import { CheckIcon, ChevronDownIcon } from 'lucide-react';
-import { Button } from '@glannt/theme/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,15 +28,14 @@ export function LinkMenu({ title, value, options }: LinkMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant='outline'
-          size='sm'
+        <button
+          type='button'
           aria-label={`${title}: ${value}`}
-          className='h-8 gap-1 border px-2.5 font-semibold'
+          className='control'
         >
           {value}
           <ChevronDownIcon className='size-3.5 opacity-60' />
-        </Button>
+        </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align='start'

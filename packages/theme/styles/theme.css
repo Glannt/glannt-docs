@@ -1,8 +1,10 @@
-/* Shared look for every glannt-docs app.
-   Starlight and the shadcn/ui parts read the same Tailwind palette, so both
-   follow Starlight's light/dark switch (data-theme on <html>). */
-@import '@fontsource/be-vietnam-pro/400.css';
-@import '@fontsource/be-vietnam-pro/600.css';
+/* glannt-docs design system v1: indigo accent, zinc neutrals, Inter + IBM Plex Mono.
+   Starlight and the shadcn/ui parts read the same tokens and follow Starlight's
+   light/dark switch (data-theme on <html>). Short utilities at the end keep
+   component class lists small: nav-item, nav-heading, control, panel, surface. */
+@import '@fontsource-variable/inter';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
 
 @layer base, starlight, theme, components, utilities;
 
@@ -14,80 +16,95 @@
 /* The package lives in node_modules of each app; Tailwind skips it unless told. */
 @source '../components';
 
-@theme {
-  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+/* ---------- 1. Foundation: palette, type, radius, layout sizes ---------- */
 
-  /* Starlight accent and grays (mapped by @astrojs/starlight-tailwind). */
-  --color-accent-50: var(--color-blue-50);
-  --color-accent-100: var(--color-blue-100);
-  --color-accent-200: var(--color-blue-200);
-  --color-accent-300: var(--color-blue-300);
-  --color-accent-400: var(--color-blue-400);
-  --color-accent-500: var(--color-blue-500);
-  --color-accent-600: #2c4a8a;
-  --color-accent-700: #233c72;
-  --color-accent-800: #1b2f5a;
-  --color-accent-900: #16264a;
-  --color-accent-950: #0e1a33;
-  --color-gray-50: var(--color-slate-50);
-  --color-gray-100: var(--color-slate-100);
-  --color-gray-200: var(--color-slate-200);
-  --color-gray-300: var(--color-slate-300);
-  --color-gray-400: var(--color-slate-400);
-  --color-gray-500: var(--color-slate-500);
-  --color-gray-600: var(--color-slate-600);
-  --color-gray-700: var(--color-slate-700);
-  --color-gray-800: var(--color-slate-800);
-  --color-gray-900: var(--color-slate-900);
-  --color-gray-950: var(--color-slate-950);
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Starlight accent + grays (mapped by @astrojs/starlight-tailwind). */
+  --color-accent-50: var(--color-indigo-50);
+  --color-accent-100: var(--color-indigo-100);
+  --color-accent-200: var(--color-indigo-200);
+  --color-accent-300: var(--color-indigo-300);
+  --color-accent-400: var(--color-indigo-400);
+  --color-accent-500: #6366f1;
+  --color-accent-600: #4f46e5;
+  --color-accent-700: var(--color-indigo-700);
+  --color-accent-800: var(--color-indigo-800);
+  --color-accent-900: var(--color-indigo-900);
+  --color-accent-950: var(--color-indigo-950);
+  --color-gray-50: var(--color-zinc-50);
+  --color-gray-100: var(--color-zinc-100);
+  --color-gray-200: var(--color-zinc-200);
+  --color-gray-300: var(--color-zinc-300);
+  --color-gray-400: var(--color-zinc-400);
+  --color-gray-500: var(--color-zinc-500);
+  --color-gray-600: var(--color-zinc-600);
+  --color-gray-700: var(--color-zinc-700);
+  --color-gray-800: var(--color-zinc-800);
+  --color-gray-900: #18181b;
+  --color-gray-950: #09090b;
+
+  /* Layout: header 64, sidebar 256, content 800, TOC 216 → h-header, w-sidebar, max-w-content, w-toc. */
+  --spacing-header: 4rem;
+  --spacing-sidebar: 16rem;
+  --spacing-content: 50rem;
+  --spacing-toc: 13.5rem;
+
+  --shadow-subtle: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.06);
 }
 
 /* shadcn/ui tokens. Light first, dark follows Starlight's data-theme. */
 :root,
 :root[data-theme='light'] {
   --radius: 0.5rem;
-  --background: var(--color-white);
-  --foreground: var(--color-gray-900);
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-gray-900);
-  --primary: var(--color-accent-600);
-  --primary-foreground: var(--color-white);
-  --secondary: var(--color-gray-100);
-  --secondary-foreground: var(--color-gray-900);
-  --muted: var(--color-gray-100);
-  --muted-foreground: var(--color-gray-500);
-  --accent: var(--color-gray-100);
-  --accent-foreground: var(--color-gray-900);
+  --background: #ffffff;
+  --surface: #f8fafc;
+  --foreground: var(--color-zinc-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-zinc-900);
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-zinc-100);
+  --secondary-foreground: var(--color-zinc-900);
+  --muted: var(--color-zinc-100);
+  --muted-foreground: var(--color-zinc-500);
+  --accent: var(--color-zinc-100);
+  --accent-foreground: var(--color-zinc-900);
   --destructive: var(--color-red-600);
-  --border: var(--color-gray-200);
-  --input: var(--color-gray-200);
-  --ring: var(--color-accent-500);
+  --border: var(--color-zinc-200);
+  --input: var(--color-zinc-200);
+  --ring: #6366f1;
 }
 
 :root[data-theme='dark'] {
-  --background: var(--color-gray-900);
-  --foreground: var(--color-gray-100);
-  --popover: var(--color-gray-800);
-  --popover-foreground: var(--color-gray-100);
-  --primary: var(--color-accent-300);
-  --primary-foreground: var(--color-gray-950);
-  --secondary: var(--color-gray-800);
-  --secondary-foreground: var(--color-gray-100);
-  --muted: var(--color-gray-800);
-  --muted-foreground: var(--color-gray-400);
-  --accent: var(--color-gray-800);
-  --accent-foreground: var(--color-gray-100);
+  --background: #09090b;
+  --surface: #18181b;
+  --foreground: var(--color-zinc-100);
+  --popover: #18181b;
+  --popover-foreground: var(--color-zinc-100);
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-zinc-800);
+  --secondary-foreground: var(--color-zinc-100);
+  --muted: var(--color-zinc-800);
+  --muted-foreground: var(--color-zinc-400);
+  --accent: var(--color-zinc-800);
+  --accent-foreground: var(--color-zinc-100);
   --destructive: var(--color-red-400);
-  --border: var(--color-gray-700);
-  --input: var(--color-gray-700);
-  --ring: var(--color-accent-400);
+  --border: var(--color-zinc-800);
+  --input: var(--color-zinc-800);
+  --ring: #818cf8;
 }
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -103,6 +120,36 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+}
+
+/* Starlight's own variables from the same tokens. Same layer as the
+   starlight-tailwind mapping and later in the file, so these win. */
+@layer utilities {
+  :root {
+    --sl-color-black: var(--background);
+    --sl-color-bg-nav: var(--background);
+    --sl-color-bg-sidebar: var(--background);
+    --sl-color-hairline: var(--border);
+    --sl-color-hairline-light: var(--border);
+    --sl-color-hairline-shade: var(--border);
+    --sl-color-text-accent: var(--primary);
+
+    /* 2. Shell sizes. */
+    --sl-nav-height: var(--spacing-header);
+    --sl-sidebar-width: var(--spacing-sidebar);
+    --sl-content-width: var(--spacing-content);
+
+    /* Calmer type scale than Starlight's default for reading pages. */
+    --sl-text-h1: 2.25rem;
+    --sl-text-h2: 1.5rem;
+    --sl-text-h3: 1.25rem;
+    --sl-text-h4: 1.125rem;
+    --sl-text-h5: 1rem;
+    --sl-line-height: 1.7;
+  }
+  :root[data-theme='dark'] {
+    --sl-color-text-accent: var(--color-indigo-300);
+  }
 }
 
 /* Without Tailwind's full preflight (it would restyle Starlight), give the
@@ -121,4 +168,161 @@
     color: inherit;
     text-decoration: none;
   }
+}
+
+/* ---------- 2. Shell ---------- */
+
+@layer components {
+  /* TOC column is 216px while the left sidebar stays 256px: both read
+     --sl-sidebar-width, so narrow it only on the TOC column and the pane beside it. */
+  @media (min-width: 72rem) {
+    .right-sidebar-container,
+    .main-pane {
+      --sl-sidebar-width: var(--spacing-toc);
+    }
+  }
+  header.header {
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-pane {
+    border-inline-end: 1px solid var(--border);
+  }
+  .sl-markdown-content :is(h1, h2, h3, h4) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .content-panel h1#_top {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ---------- 3. Components ---------- */
+
+@layer components {
+  /* Aside: soft tint of its color, 1px border all round, radius 8. */
+  .starlight-aside {
+    border: 1px solid
+      color-mix(in srgb, var(--sl-color-asides-border) 35%, var(--background));
+    border-radius: var(--radius-lg);
+    background-color: color-mix(
+      in srgb,
+      var(--sl-color-asides-border) 7%,
+      var(--background)
+    ) !important;
+  }
+
+  /* Badge: soft pill in the UI font instead of Starlight's solid mono tag. */
+  .sl-badge {
+    font-family: var(--font-sans) !important;
+    font-size: var(--sl-text-xs);
+    font-weight: 500;
+    border-radius: 9999px !important;
+    padding: 0.05rem 0.55rem;
+    color: var(--sl-color-border-badge) !important;
+    border-color: color-mix(
+      in srgb,
+      var(--sl-color-border-badge) 35%,
+      var(--background)
+    ) !important;
+    background-color: color-mix(
+      in srgb,
+      var(--sl-color-border-badge) 10%,
+      var(--background)
+    ) !important;
+  }
+
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    padding: 0.1em 0.4em;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  /* Cards, link cards: radius 12, subtle shadow. */
+  .card,
+  .sl-link-card {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--shadow-subtle);
+    background: var(--background);
+  }
+  .sl-link-card:hover {
+    border-color: var(--primary) !important;
+  }
+
+  /* Steps: indigo numbers. */
+  .sl-steps > li::before {
+    background-color: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+    border: none !important;
+  }
+
+  /* Tables: framed, compact, header on the surface color. */
+  .sl-markdown-content table:not(:where(.not-content *)) {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    font-size: var(--sl-text-sm);
+  }
+  .sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
+    border-bottom: 0;
+  }
+  .sl-markdown-content th:not(:where(.not-content *)) {
+    background: var(--surface);
+    font-weight: 600;
+    text-align: start;
+  }
+
+  /* Inline code. */
+  .sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    padding: 0.1em 0.35em;
+  }
+}
+
+/* ---------- Short utilities for the theme's own components ---------- */
+
+@utility surface {
+  background-color: var(--surface);
+}
+
+@utility panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--background);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Header control: project / version / theme buttons. */
+@utility control {
+  @apply inline-flex h-8 items-center gap-1 rounded-md border border-border bg-background px-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent;
+}
+
+/* Sidebar */
+@utility nav-heading {
+  @apply m-0 px-2 text-xs font-semibold tracking-wide text-foreground uppercase;
+}
+@utility nav-item {
+  @apply block rounded-md px-2 py-1.5 text-sm text-muted-foreground no-underline transition-colors hover:bg-accent hover:text-foreground;
+}
+@utility nav-item-active {
+  @apply bg-primary/10 font-semibold text-primary hover:bg-primary/15 hover:text-primary;
+}
+@utility nav-indent {
+  @apply ml-3 border-l border-border pl-2;
 }

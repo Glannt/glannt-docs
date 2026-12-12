@@ -128,11 +128,13 @@ Mỗi mục từ 3 đến 6 trở đi dựng lại đúng quy trình v6 từng b
 
 ### 6.4 Ảnh chụp
 
-- **Chụp tự động** bằng Playwright từ bản xem trước của acc-soft (đã có sẵn cấu hình): một tệp spec riêng, ví dụ `e2e/guide-shots.e2e.ts`, chạy theo từng trang hướng dẫn, ghi ảnh vào thư mục do biến `GUIDE_SHOTS_DIR` chỉ định. Giao diện đổi thì chạy lại là ảnh mới.
-- Bản xem trước cần **dữ liệu mẫu dựng lại quy trình v6** với dữ liệu giả (không có tên, số điện thoại, mã số thuế thật). Việc này là thay đổi trong repo acc-soft, đi theo quy trình task/CR của acc-soft.
-- Khoanh vị trí cần bấm: chèn CSS viền + số thứ tự vào phần tử trước khi chụp. Ô có thể chứa dữ liệu nhạy cảm thì che bằng tùy chọn `mask` của Playwright.
-- Cỡ cố định 1280×800, `deviceScaleFactor: 2` cho ảnh nét; giao diện sáng.
-- glannt-docs: `pnpm shots:pull --from <thư mục ảnh>` chép ảnh vào `apps/acc-soft/src/assets/shots/`. **Ảnh được commit** vào glannt-docs (repo công khai), nên chỉ được chứa dữ liệu giả.
+- **Chụp tự động** bằng Playwright (`playwright-core`, dùng Chrome đã cài) từ **bản xem trước trên trình duyệt** của acc-soft (dữ liệu mẫu trong bộ nhớ, không đọc SQLite). Giao diện đổi thì chạy lại là ảnh mới.
+- **Đổi so với bản trước (12/12/2026):** script chụp nằm trong glannt-docs (`scripts/shots.mjs` + `apps/<slug>/shots.config.mjs`), không nằm trong e2e của acc-soft, để không phải sửa repo acc-soft và không cần CR chỉ để chụp ảnh. Kịch bản chụp chỉ dùng chữ hiển thị trên giao diện (role, nhãn), nên ít phụ thuộc mã nguồn acc-soft.
+- Cách chạy: lấy bản đã commit của acc-soft (`git archive HEAD apps/desktop crates/audit-core/tests/fixtures`) ra thư mục tạm, `npm ci`, `npx vite --port 1450`; rồi `pnpm shots acc-soft` (hoặc `--only <trang>`). Không chạy trên thư mục acc-soft đang có thay đổi chưa commit.
+- Khoanh vị trí cần bấm: `mark()` vẽ viền đỏ + số thứ tự lên phần tử trước khi chụp. Ô có thể chứa dữ liệu nhạy cảm thì che lại.
+- Cỡ cố định 1280×800, `deviceScaleFactor: 2` cho ảnh nét; giao diện sáng. Trang hiển thị ảnh bằng `<Screenshot>`, bấm để phóng to.
+- **Ảnh được commit** vào glannt-docs (repo công khai), nên chỉ được chứa dữ liệu giả.
+- Quy trình v6 thật chưa có trong dữ liệu mẫu (Đ2): trước mắt các trang dùng quy trình mẫu có sẵn trong bản xem trước.
 - Chưa chụp trong CI của glannt-docs, vì CI cần đọc repo acc-soft riêng tư. Có thể làm sau, cùng lúc với tài liệu kỹ thuật.
 
 ## 7. Build, deploy, preview, domain

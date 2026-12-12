@@ -1,0 +1,111 @@
+---
+title: Làm quen với màn hình
+description: Các màn hình chính của acc-soft và mỗi nút dùng để làm gì.
+sidebar:
+  order: 1
+sources:
+  - spec.md WF-FR-001…007, FR-REVIEW-004
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import danhSach from '~/assets/shots/lam-quen/1-danh-sach-quy-trinh.png';
+import tongQuan from '~/assets/shots/lam-quen/2-tong-quan.png';
+import soDo from '~/assets/shots/lam-quen/3-so-do.png';
+import lichSu from '~/assets/shots/lam-quen/4-lich-su.png';
+import ketQua from '~/assets/shots/lam-quen/5-ket-qua-lan-chay.png';
+
+**Làm xong trang này:** bạn biết mở một quy trình, xem sơ đồ và mở lại kết quả một lần chạy cũ.
+
+**Trước khi bắt đầu:** đã cài và mở được app. Ảnh trong trang dùng quy trình mẫu _Đối soát theo đơn (HDCT ↔ BC)_ với dữ liệu giả.
+
+<Aside>
+  **Quy trình** là chuỗi các bước app làm mỗi lần chạy: đọc tệp Excel, ghép hai
+  tệp, kiểm tra theo tiêu chí. Bạn dựng quy trình một lần rồi chạy lại cho mỗi
+  ngày bán.
+</Aside>
+
+## Danh sách quy trình
+
+Đây là màn hình đầu tiên khi mở app.
+
+<Screenshot
+  src={danhSach}
+  alt='Màn hình danh sách quy trình, đánh số 1 đến 4'
+  caption='Danh sách quy trình.'
+/>
+
+1. **Quy trình** ở thanh bên: quay về màn hình này từ bất kỳ đâu.
+2. Ô **Tìm theo tên hoặc mã**: gõ một phần tên, không cần đúng hoa thường hay dấu.
+3. **Quy trình mới**: dựng một quy trình khác.
+4. Mỗi thẻ là một quy trình, có **Phiên bản mới nhất**, **Lần chạy gần nhất** và **Số lần chạy**. Bấm vào thẻ để mở.
+
+## Màn quy trình
+
+<Steps>
+
+1. Bấm vào thẻ quy trình. Màn quy trình mở ở thẻ **Sơ đồ**. Bấm **Tổng quan** để xem thông tin chung.
+
+   - **(1) Tổng quan**: mã, trạng thái, ngày tạo, số phiên bản; số lần chạy và kết quả.
+   - **(2) Sơ đồ**: các bước của quy trình và dây nối giữa chúng.
+   - **(3) Phiên bản**: các bản đã lưu của quy trình.
+   - **(4) Lịch sử**: các lần chạy.
+   - **(5) Chạy v1…**: chạy phiên bản đang dùng trên tệp Excel bạn chọn.
+
+   <Screenshot
+     src={tongQuan}
+     alt='Màn quy trình ở thẻ Tổng quan, đánh số 1 đến 5'
+     caption='Bốn thẻ của màn quy trình và nút chạy.'
+   />
+
+2. Bấm thẻ **Sơ đồ**.
+
+   <Screenshot
+     src={soDo}
+     alt='Thẻ Sơ đồ của quy trình, nút Sửa được đánh số 1, nút Vừa khung số 2'
+     caption='Sơ đồ quy trình ở chế độ xem.'
+   />
+
+   Bấm vào một bước để xem tóm tắt bước đó làm gì. Muốn thay đổi thì bấm **Sửa** (1). Nút **Vừa khung** (2) đưa cả sơ đồ vào màn hình; hai nút **−** và **+** bên cạnh để thu nhỏ, phóng to.
+
+</Steps>
+
+## Mở lại một lần chạy cũ
+
+<Steps>
+
+1. Ở màn quy trình, bấm thẻ **Lịch sử**. Mỗi dòng là một lần chạy, có **Ngày bán**, giờ chạy, phiên bản và **Kết quả**. Bấm **Mở** ở dòng cần xem.
+
+   <Screenshot
+     src={lichSu}
+     alt='Thẻ Lịch sử, nút Mở của lần chạy được đánh số 1'
+     caption='Danh sách các lần chạy.'
+   />
+
+2. Trang lần chạy mở ra: sơ đồ của lần chạy ở bên trái, kết quả ở bên phải.
+
+   - **(1) Vừa khung**: đưa cả sơ đồ của lần chạy vào khung. Bấm một bước trên sơ đồ để xem kết quả của riêng bước đó.
+   - **(2) Tìm mã, giá trị…**: tìm trong bảng kết quả.
+   - **(3) Bộ lọc**: chỉ xem những dòng cần thiết.
+
+   <Screenshot
+     src={ketQua}
+     alt='Trang kết quả một lần chạy, đánh số 1 đến 3'
+     caption='Trang kết quả một lần chạy.'
+   />
+
+   Kéo vạch giữa hai khung để đổi độ rộng. Bấm **← Sơ đồ** ở góc trên để quay lại.
+
+</Steps>
+
+## Kết quả mong đợi
+
+Bạn mở được một quy trình, xem sơ đồ, và mở lại kết quả của một lần chạy cũ.
+
+## Lỗi thường gặp
+
+| Thông báo                                                           | Cách xử lý                                                                                               |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Không có quy trình nào khớp "…".                                    | Xóa bớt chữ trong ô tìm, hoặc kiểm tra quy trình đã bị lưu trữ chưa (bật **Hiện quy trình đã lưu trữ**). |
+| Chưa có lần chạy nào.                                               | Quy trình chưa chạy lần nào. Bấm **Chạy v…** ở đầu trang.                                                |
+| Lần chạy này được ghi trước khi lưu đầu vào nên không chạy lại được | Lần chạy cũ vẫn xem được; chỉ nút **Chạy lại** bị tắt.                                                   |

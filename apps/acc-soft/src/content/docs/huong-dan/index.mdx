@@ -1,8 +1,45 @@
 ---
 title: Giới thiệu
-description: Hướng dẫn sử dụng acc-soft.
+description: acc-soft làm gì, không làm gì, và nên đọc hướng dẫn theo thứ tự nào.
 sidebar:
   order: 0
+sources:
+  - spec.md §1.1, §5.2, §9.3, §12.2
+  - AGENTS.md §3, §8
 ---
 
-Hướng dẫn sử dụng acc-soft đang được soạn.
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+
+**acc-soft** (trên app ghi là _Rà soát hóa đơn_) giúp bạn rà các tệp Excel xuất từ KiotViet và chỉ ra chỗ **chênh lệch cần kiểm tra**, để bạn xem lại với chứng từ nguồn.
+
+## App làm gì
+
+- Đọc các tệp Excel xuất từ KiotViet (báo cáo cuối ngày, hóa đơn chi tiết, trả hàng…). Bạn tự khai báo tệp có những cột nào.
+- Ghép hai tệp theo mã, ví dụ mã hóa đơn, rồi so các khoản tiền theo cách bạn cấu hình. Kết quả là một **bảng đối soát**, mỗi mã một dòng.
+- Kiểm tra từng dòng của một bảng theo **bộ tiêu chí** bạn tạo, dạng câu "Nếu … thì … ngược lại thì …".
+- Mỗi kết quả chỉ rõ nằm ở tệp nào, trang nào, dòng nào.
+- Bạn ghi lại kết quả xác minh từng phát hiện, kèm ghi chú.
+- Lưu các lần chạy để xem lại.
+
+Dữ liệu nằm trên máy của bạn. Tệp Excel chỉ được đọc, không bị sửa.
+
+## App không làm gì
+
+- Không sửa dữ liệu trên KiotViet; không xuất, sửa, hủy hay gửi hóa đơn.
+- Không xác nhận tiền mặt đã thu, không đối chiếu sao kê ngân hàng, ví điện tử hay tiền thu hộ (COD).
+- Không đọc hóa đơn giấy.
+- Khi báo cáo chỉ có số tổng, app không tự chỉ ra hóa đơn nào gây chênh lệch.
+
+<Aside type='caution'>
+  Mỗi phát hiện chỉ là lời nhắc để bạn kiểm tra lại, không phải kết luận. Các
+  quy tắc trong app là **quy tắc do bạn tạo**: app so theo đúng những gì bạn cấu
+  hình.
+</Aside>
+
+## Nên đọc theo thứ tự
+
+<LinkCard
+  title='Làm quen với màn hình'
+  description='Danh sách quy trình, màn quy trình và trang kết quả một lần chạy.'
+  href='/acc-soft/huong-dan/lam-quen/'
+/>

@@ -1,0 +1,138 @@
+---
+title: Trang mẫu giao diện
+description: Mọi thành phần của design system v1 trên một trang, để duyệt sáng/tối trước khi áp cho toàn site.
+pagefind: false
+---
+
+import {
+  Aside,
+  Badge,
+  Card,
+  CardGrid,
+  FileTree,
+  LinkCard,
+  Steps,
+  TabItem,
+  Tabs,
+} from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import manHinh from '~/assets/demo/man-hinh-mau.png';
+
+Trang này chỉ để duyệt giao diện. Nội dung là ví dụ, không phải hướng dẫn thật. Đổi **Sáng / Tối** bằng nút ở góc phải header để so hai giao diện.
+
+## Chữ và tiêu đề
+
+Đoạn văn dùng Inter, cỡ 16px, giãn dòng 1,7, cột nội dung rộng tối đa 800px. Mã trong dòng như `HDCT-mau.xlsx` dùng IBM Plex Mono. Phím tắt: <kbd>Ctrl</kbd> + <kbd>K</kbd> để tìm kiếm.
+
+### Tiêu đề cấp 3
+
+Nhãn trạng thái: <Badge text='Mới' variant='tip' /> <Badge text='Đang soạn' variant='caution' /> <Badge text='Bản cũ' />
+
+#### Tiêu đề cấp 4
+
+Danh sách:
+
+- Một ý ngắn.
+- Một ý có **chữ đậm** và [liên kết](/).
+  - Ý con thụt vào.
+
+## Ghi chú (Aside)
+
+<Aside>Ghi chú thường: thông tin thêm, không bắt buộc đọc.</Aside>
+
+<Aside type='tip'>Mẹo: cách làm nhanh hơn.</Aside>
+
+<Aside type='caution'>
+  Cần chú ý: thao tác này đổi kết quả của lần chạy sau.
+</Aside>
+
+<Aside
+  type='danger'
+  title='Không làm được'
+>
+  Thao tác này không hoàn tác được.
+</Aside>
+
+## Các bước có ảnh chụp
+
+<Steps>
+
+1. Mở màn hình chính. Bấm vào ảnh để phóng to; bấm lại hoặc nhấn <kbd>Esc</kbd> để đóng.
+
+   <Screenshot
+     src={manHinh}
+     alt='Màn hình mẫu, nút chính được khoanh đỏ và đánh số 1'
+     caption='Ảnh mẫu: chỗ cần bấm được khoanh đỏ và đánh số.'
+   />
+
+2. Bấm nút được đánh số **1**.
+
+3. Kiểm tra kết quả hiện ra.
+
+</Steps>
+
+## Tabs
+
+<Tabs>
+  <TabItem label='Máy Windows'>Mở từ menu Start.</TabItem>
+  <TabItem label='Bản xem trên trình duyệt'>
+    Mở địa chỉ được gửi cho bạn.
+  </TabItem>
+</Tabs>
+
+## Thẻ
+
+<CardGrid>
+  <Card
+    title='Thẻ thường'
+    icon='document'
+  >
+    Một khối nội dung ngắn có tiêu đề.
+  </Card>
+  <Card
+    title='Thẻ thứ hai'
+    icon='setting'
+  >
+    Viền 1px, bo góc 12px, bóng nhẹ.
+  </Card>
+</CardGrid>
+
+<LinkCard
+  title='Thẻ liên kết'
+  description='Dẫn sang trang khác.'
+  href='/'
+/>
+
+## Cây thư mục
+
+<FileTree>
+
+- glannt-docs/
+  - apps/
+    - acc-soft/
+      - src/content/docs/huong-dan/
+        - **index.mdx**
+  - projects.json
+
+</FileTree>
+
+## Khối mã
+
+```json title="projects.json" {3}
+{
+  "slug": "acc-soft",
+  "versions": ["0.1"]
+}
+```
+
+```sh
+pnpm new-version acc-soft 0.2
+```
+
+## Bảng
+
+| Cột          | Ý nghĩa                    | Bắt buộc |
+| ------------ | -------------------------- | -------- |
+| `Mã hóa đơn` | Mã do KiotViet cấp         | Có       |
+| `Ngày`       | Ngày lập hóa đơn           | Có       |
+| `Khách hàng` | Tên khách, có thể để trống | Không    |

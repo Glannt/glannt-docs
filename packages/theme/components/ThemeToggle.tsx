@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { CheckIcon, LaptopIcon, MoonIcon, SunIcon } from 'lucide-react';
-import { Button } from '@glannt/theme/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -52,15 +51,14 @@ export function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant='ghost'
-          size='icon'
+        <button
+          type='button'
           aria-label='Giao diện sáng hoặc tối'
-          className='size-8'
+          className='control w-8 justify-center px-0'
         >
           <SunIcon className='size-4 dark:hidden' />
           <MoonIcon className='hidden size-4 dark:block' />
-        </Button>
+        </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
         {OPTIONS.map(({ value, label, Icon }) => (

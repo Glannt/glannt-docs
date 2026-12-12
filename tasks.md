@@ -20,6 +20,7 @@ Ngày 11/12/2026 · Tham chiếu: `plan.md`. Trạng thái: `TODO`, `IN_PROGRESS
 | GD-12 | Header: dropdown dự án, dropdown phiên bản, nút Sáng / Tối / Theo hệ thống (thay ThemeSelect của Starlight)                                                                                                                         | GD-11        | P0      | DONE                                                                                  | Đã thử trên bản xem trước: đổi giao diện giữ qua các app; màn hẹp vẫn thấy hai dropdown                                                 |
 | GD-13 | Sidebar phân cấp (shadcn Collapsible) + `_meta.yml` đặt tên/thứ tự thư mục (`starlight-auto-sidebar`)                                                                                                                               | GD-11        | P0      | DONE                                                                                  | Đã thử với 3 cấp thư mục tạm rồi xóa                                                                                                    |
 | GD-14 | Phiên bản tài liệu: `versions` trong `projects.json`, `pnpm new-version`, route middleware giữ sidebar và Trước/Tiếp trong một phiên bản                                                                                            | GD-12, GD-13 | P1      | DONE                                                                                  | 2 test `node:test`; đã thử đóng băng 0.1 → 0.2 trên bản xem trước rồi hoàn tác                                                          |
+| GD-15 | Design system v1: indigo/zinc, Inter + IBM Plex Mono, header 64 / sidebar 256 / nội dung 800 / mục lục 216; Aside, Badge, Card, Steps, bảng, mã, ảnh phóng to; trang mẫu `/mau-giao-dien/`                                          | GD-11        | P1      | IN_REVIEW                                                                             | Chủ dự án duyệt trang mẫu sáng/tối                                                                                                      |
 
 ## B. Hướng dẫn sử dụng acc-soft
 
@@ -39,6 +40,8 @@ Ngày 11/12/2026 · Tham chiếu: `plan.md`. Trạng thái: `TODO`, `IN_PROGRESS
 | UG-12 | Deploy production lần đầu                                                                                                                             | UG-11        | P0      | TODO                 | Site chạy ở domain đã chọn                                |
 
 UG-06 đến UG-09 làm song song được sau UG-05.
+
+**Cập nhật 12/12/2026 (plan §6.4):** chụp ảnh chuyển sang glannt-docs: `scripts/shots.mjs` + `apps/acc-soft/shots.config.mjs` (`pnpm shots acc-soft`). Vì vậy UG-04 làm trong glannt-docs (IN_PROGRESS: đã chụp được 5 ảnh trang "Làm quen"), UG-05 bỏ (ảnh ghi thẳng vào `src/assets/shots/`), UG-02 không còn cần cho việc chụp ảnh. UG-06 IN_PROGRESS: đã viết "Giới thiệu" và "Làm quen với màn hình" bằng quy trình mẫu có sẵn; các trang dựng lại v6 vẫn chờ Đ2.
 
 ## C. Làm sau
 
