@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "pnpm -r --parallel --filter \"./apps/*\" dev",
     "build": "pnpm -r --filter \"./apps/*\" build && node scripts/assemble.mjs",
-    "preview": "wrangler pages dev dist",
+    "preview": "wrangler dev --port 8788",
     "check": "pnpm -r --filter \"./apps/*\" check && prettier --check . && node --test \"scripts/*.test.mjs\"",
     "test": "node --test \"scripts/*.test.mjs\"",
     "format": "prettier --write .",

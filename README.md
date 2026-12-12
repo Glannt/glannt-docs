@@ -25,7 +25,7 @@ Cần Node ≥ 22.23.4 và pnpm 12 (`corepack enable`).
 | `pnpm dev`                   | Chạy mọi app; trang chủ ở cổng 4321, mỗi dự án ở cổng trong `projects.json` (acc-soft: 4322) |
 | `pnpm --filter acc-soft dev` | Chỉ chạy một dự án                                                                           |
 | `pnpm build`                 | Build mọi app và gộp vào `dist/`                                                             |
-| `pnpm preview`               | Xem `dist/` như trên Cloudflare Pages, ở http://localhost:8788                               |
+| `pnpm preview`               | Xem `dist/` như trên Cloudflare (`wrangler dev`), ở http://localhost:8788                    |
 | `pnpm check`                 | `astro check`, prettier, test các script                                                     |
 | `pnpm format`                | Định dạng lại mã                                                                             |
 | `pnpm new-project …`         | Thêm dự án (xem dưới)                                                                        |
@@ -101,9 +101,10 @@ Sau khi thêm, kiểm tra import `cn`: phải là `@glannt/theme/lib/utils`, và
 
 ## Deploy
 
-GitHub Actions (`.github/workflows/ci.yml`) chạy `check` và `build` cho mọi push và PR, rồi deploy `dist/` lên dự án Cloudflare Pages `glannt-docs`:
+Cloudflare Workers Builds gắn với repo này build và deploy, đọc `wrangler.jsonc` (Worker `glannt-docs`, tệp tĩnh trong `dist/`). Cài đặt trong Cloudflare:
 
-- push `main` → production;
-- push nhánh khác → bản xem trước `<nhánh>.glannt-docs.pages.dev`, link ghi trong Summary của lần chạy.
+- Build command: `pnpm build`
+- Deploy command: `npx wrangler deploy`
+- Thư mục gốc: `/` (gốc repo)
 
-Cần hai secret của repo: `CLOUDFLARE_API_TOKEN` (quyền Cloudflare Pages: Edit) và `CLOUDFLARE_ACCOUNT_ID`. Chưa có secret thì bước deploy được bỏ qua.
+GitHub Actions (`.github/workflows/ci.yml`) chỉ chạy `check` và `build` cho mọi push và PR, không deploy.

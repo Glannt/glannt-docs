@@ -69,7 +69,7 @@ glannt-docs/
 │  ├─ new-project.mjs
 │  └─ shots-pull.mjs       # chép ảnh chụp từ thư mục acc-soft xuất ra
 └─ .github/workflows/
-   └─ ci.yml               # check + build mọi push/PR; deploy khi push
+   └─ ci.yml               # check + build mọi push/PR (deploy: Cloudflare Workers Builds, wrangler.jsonc)
 ```
 
 ## 5. Layout và theme dùng chung
@@ -138,8 +138,9 @@ Mỗi mục từ 3 đến 6 trở đi dựng lại đúng quy trình v6 từng b
 ## 7. Build, deploy, preview, domain
 
 - `pnpm build` = `pnpm -r --filter "./apps/*" build` rồi `node scripts/assemble.mjs` → `dist/`.
-- Deploy bằng **GitHub Actions + `wrangler pages deploy`** (dự án Pages kiểu Direct Upload) ngay từ đầu, dù hướng dẫn sử dụng chưa cần token. Lý do: tài liệu kỹ thuật sau này phải đọc repo riêng tư trong CI, mà dự án Pages đã gắn Git không chuyển sang Direct Upload được (và ngược lại). Chọn một lần để khỏi migrate.
-- `main` → production. Nhánh khác → preview tại `<nhánh>.glannt-docs.pages.dev`; link ghi vào Summary của lần chạy CI.
+- Deploy bằng **Cloudflare Workers Builds** gắn với repo (chủ dự án chọn 12/12/2026, thay cho GitHub Actions + Pages Direct Upload ở bản trước): build `pnpm build`, deploy `npx wrangler deploy` theo `wrangler.jsonc` (Worker `glannt-docs`, tệp tĩnh trong `dist/`, trang 404 của từng app). Không cần secret trong GitHub.
+- Bản xem trước theo nhánh: dùng tính năng preview của Workers Builds nếu bật trong Cloudflare. GitHub Actions chỉ chạy `check` và `build`.
+- Hệ quả cho tài liệu kỹ thuật sau này (KT-01): build trên Cloudflare không đọc được repo acc-soft riêng tư; khi làm KT-01 phải chọn lại (token trong Cloudflare build, hoặc quay về deploy từ GitHub Actions).
 - Kiểm link: `starlight-links-validator` trong từng app; `assemble.mjs` báo trùng đường dẫn giữa các app.
 - Domain: `glannt-docs.pages.dev`, hoặc domain riêng nếu bạn chọn (Đ1).
 
