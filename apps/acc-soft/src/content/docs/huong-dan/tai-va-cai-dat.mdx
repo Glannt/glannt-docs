@@ -1,0 +1,70 @@
+---
+title: Tải, cài đặt và đăng nhập
+description: Cách nhận bản cài, cài app lên máy Windows, mở app lần đầu; đăng nhập bằng tài khoản sẽ có ở phiên bản sau.
+sidebar:
+  order: 1
+sources:
+  - acc-soft CR-020 §3.5, §3.6, Q-20.5, Q-20.15 (APPROVED 12/12/2026, chưa có giao diện)
+  - acc-soft tauri.conf.json (productName, identifier, version 0.2.0)
+  - acc-soft-user-guide-facts.md §2.1
+---
+
+import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import danhSach from '~/assets/shots/lam-quen/1-danh-sach-quy-trinh.webp';
+
+**Làm xong trang này:** app đã nằm trên máy của bạn và mở được tới màn hình **Quy trình**.
+
+**Trước khi bắt đầu:** một máy tính Windows, và quyền cài phần mềm trên máy đó (nếu máy của công ty, hỏi bộ phận IT).
+
+## Nhận bản cài
+
+Ở phiên bản hiện tại, app **chưa có trang tải công khai**. Người phụ trách phần mềm gửi cho bạn tệp cài đặt (đuôi `.msi` hoặc `.exe`), hoặc cài sẵn giúp bạn trên từng máy.
+
+<Aside type='caution'>
+  Chỉ chạy tệp cài đặt nhận trực tiếp từ người phụ trách. Nếu Windows hiện cảnh
+  báo khi mở tệp, dừng lại và hỏi người phụ trách trước khi tiếp tục.
+</Aside>
+
+## Cài đặt
+
+<Steps>
+
+1. Mở tệp cài đặt vừa nhận (bấm đúp).
+
+2. Làm theo các bước của trình cài đặt Windows cho tới khi báo cài xong.
+
+3. Mở app từ menu Start. Tên app trên máy là **So Cai**; cửa sổ app có tiêu đề **Sổ Cái — Đối soát KiotViet**.
+
+</Steps>
+
+## Mở app lần đầu
+
+Phiên bản hiện tại **không có đăng nhập**. App mở thẳng vào màn hình **Quy trình**; menu tài khoản ở góc dưới thanh bên ghi **Người dùng cục bộ**.
+
+<Screenshot
+  src={danhSach}
+  alt='Màn hình Quy trình, màn hình đầu tiên khi mở app'
+  caption='Màn hình đầu tiên khi mở app.'
+/>
+
+Dữ liệu của bạn (quy trình, cấu hình, các lần chạy) nằm trên chính máy này: chân trang ghi **Sổ cục bộ · dữ liệu không rời khỏi máy này**. Tệp Excel bạn chọn khi chạy chỉ được đọc, không bị sửa.
+
+Tiếp theo, đọc [Làm quen với màn hình](/acc-soft/huong-dan/lam-quen/).
+
+## Đăng nhập bằng tài khoản <Badge text='Sắp có' variant='caution' />
+
+<Aside>
+  Phần này mô tả cách đăng nhập **đã được duyệt** cho phiên bản sau. App hiện
+  tại chưa có các màn hình này. Khi phát hành, trang này sẽ được cập nhật kèm
+  ảnh chụp từng bước.
+</Aside>
+
+- **Tải và cài:** qua ứng dụng **PortableSoftwareHub**, chọn thẻ app rồi bấm cài hoặc cập nhật.
+- **Kích hoạt lần đầu trên một máy:** nhập **mã tài khoản** và **key** do người quản trị cấp, rồi **tự đặt mật khẩu** cho máy đó.
+- **Đăng nhập các lần sau:** tài khoản và mật khẩu. Có ô **Ghi nhớ đăng nhập trên máy này** để lần sau không phải gõ lại.
+- **Mật khẩu chỉ nằm trên máy của bạn**, không gửi đi đâu.
+- **Quên mật khẩu, hoặc đổi sang máy khác:** kích hoạt lại bằng key.
+- **Một máy dùng được nhiều tài khoản.** Menu tài khoản sẽ hiện tên của bạn thay cho "Người dùng cục bộ".
+- **Key hết hạn hoặc tài khoản bị chặn:** vẫn đăng nhập và xem được các kết quả cũ, nhưng không chạy, sửa hay xuất được.
+- Mỗi người chỉ thấy những nút mà tài khoản của mình được cấp quyền.

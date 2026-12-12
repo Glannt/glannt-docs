@@ -1,0 +1,70 @@
+---
+title: Mở lại và chạy lại lần chạy cũ
+description: Tìm một lần chạy đã lưu và chạy lại với đúng phiên bản, cấu hình và tệp đã dùng.
+sidebar:
+  order: 4
+sources:
+  - acc-soft-user-guide-facts.md §2.4 (thẻ Lịch sử, nút Lần chạy), §2.12
+  - spec.md WF-FR-003, FR-REVIEW-004
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import m1 from '~/assets/shots/su-dung/mo-lai-1-lan-chay.webp';
+import m2 from '~/assets/shots/su-dung/mo-lai-2-lich-su.webp';
+import m3 from '~/assets/shots/su-dung/mo-lai-3-chay-lai.webp';
+
+**Làm xong trang này:** bạn mở được kết quả của một ngày bán cũ, và chạy lại nó khi cần.
+
+**Trước khi bắt đầu:** quy trình đã có ít nhất một lần chạy được lưu.
+
+## Cách 1: từ sơ đồ
+
+<Steps>
+
+1. Ở thẻ **Sơ đồ**, bấm nút **Lần chạy** ở góc trên bên phải (1), số trước chữ là số lần chạy. Bấm một lần chạy trong danh sách (2): mỗi dòng ghi ngày bán, giờ chạy, phiên bản và cách chạy (Bấm chạy hoặc Chạy lại).
+
+   <Screenshot
+     src={m1}
+     alt='Nút Lần chạy số 1 và một lần chạy trong danh sách số 2'
+     caption='Danh sách lần chạy trên sơ đồ.'
+   />
+
+</Steps>
+
+## Cách 2: từ thẻ Lịch sử
+
+<Steps>
+
+1. Bấm thẻ **Lịch sử** (1). Tìm theo ngày bán hoặc phiên bản ở ô **Tìm ngày bán, phiên bản…** (2), lọc theo kết quả bằng **Bộ lọc** (3). Bấm **Mở** (4) ở dòng cần xem.
+
+   <Screenshot
+     src={m2}
+     alt='Thẻ Lịch sử số 1, ô tìm số 2, Bộ lọc số 3, nút Mở số 4'
+     caption='Thẻ Lịch sử.'
+   />
+
+</Steps>
+
+## Chạy lại
+
+<Steps>
+
+1. Ở trang lần chạy, dòng dưới tên quy trình (1) ghi phiên bản, ngày bán và các tệp đã dùng. Bấm **Chạy lại** (2) để chạy lại với đúng những gì lần này đã dùng.
+
+   <Screenshot
+     src={m3}
+     alt='Dòng thông tin lần chạy số 1, nút Chạy lại số 2'
+     caption='Chạy lại một lần chạy cũ.'
+   />
+
+2. Khi xong, app báo **Đã chạy lại** và lần chạy mới hiện trong danh sách với cách chạy là "Chạy lại".
+
+</Steps>
+
+## Lỗi thường gặp
+
+| Thông báo / hiện tượng                                                                         | Cách xử lý                                                                                              |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Nút **Chạy lại** bị tắt: "Lần chạy này được ghi trước khi lưu đầu vào nên không chạy lại được" | Lần chạy cũ vẫn xem được. Muốn chạy lại thì chạy mới với **Chạy v…** và chọn lại tệp.                   |
+| Chưa có lần chạy nào.                                                                          | Quy trình chưa có lần chạy được lưu. Xem [Chạy quy trình](/acc-soft/huong-dan/su-dung/chay-quy-trinh/). |

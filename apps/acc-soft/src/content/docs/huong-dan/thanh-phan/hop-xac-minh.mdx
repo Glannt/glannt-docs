@@ -1,0 +1,39 @@
+---
+title: Hộp chi tiết kết quả
+description: Xem một kết quả và ghi trạng thái xác minh.
+sidebar:
+  order: 13
+sources:
+  - acc-soft-user-guide-facts.md §2.13
+---
+
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/su-dung/xac-minh-2-chi-tiet.webp';
+import b from '~/assets/shots/su-dung/xac-minh-3-ghi-chu.webp';
+
+Cách mở: ở trang lần chạy, bấm một dòng trong danh sách **Kết quả lần chạy**. Ảnh minh họa từ lần chạy mẫu, dữ liệu giả.
+
+<Screenshot
+  src={a}
+  alt='Hộp chi tiết: thông tin kết quả số 1, Chuyển trạng thái số 2'
+  caption='Hộp chi tiết kết quả.'
+/>
+
+| Số  | Thành phần            | Làm gì                                                                                                                     |
+| --- | --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Thông tin kết quả     | **Quy tắc** (bộ tiêu chí và cấu hình đối soát nào, bản mấy), **Nguồn** (tệp · trang · dòng), **Ngày bán**, **Chênh lệch**. |
+| 2   | **Chuyển trạng thái** | Chọn trạng thái mới: **Mới phát hiện**, **Đang xác minh**, **Đã xử lý**, **Không phải sai lệch**.                          |
+
+<Screenshot
+  src={b}
+  alt='Chọn trạng thái số 1, Ghi chú số 2, Lưu xác minh số 3'
+  caption='Ghi xác minh.'
+/>
+
+| Số  | Thành phần         | Làm gì                                                                             |
+| --- | ------------------ | ---------------------------------------------------------------------------------- |
+| 1   | Trạng thái đã chọn | Trạng thái sẽ lưu.                                                                 |
+| 2   | **Ghi chú**        | Lý do, cách đã xử lý. Bắt buộc khi chọn **Đã xử lý** hoặc **Không phải sai lệch**. |
+| 3   | **Lưu xác minh**   | Lưu. Mỗi lần đổi được ghi vào lịch sử xác minh ở cuối hộp.                         |
+
+Cách dùng từng bước: xem [Xác minh một kết quả](/acc-soft/huong-dan/su-dung/xac-minh/).

@@ -1,0 +1,112 @@
+---
+title: 'Sửa quy trình: phiên bản và bản nháp'
+description: Sửa sơ đồ một quy trình đã có, lưu nháp, lưu, tạo phiên bản mới và khôi phục phiên bản cũ.
+sidebar:
+  order: 5
+sources:
+  - acc-soft-user-guide-facts.md §2.4, §2.5, §3.4
+  - CR-023 §7 (Lưu ghi đè phiên bản)
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import s1 from '~/assets/shots/su-dung/sua-1-phien-ban-va-sua.webp';
+import s2 from '~/assets/shots/su-dung/sua-2-thanh-luu.webp';
+import s3 from '~/assets/shots/su-dung/sua-3-ban-nhap.webp';
+import s4 from '~/assets/shots/su-dung/sua-4-co-ban-nhap.webp';
+import s5 from '~/assets/shots/su-dung/sua-5-khoi-phuc.webp';
+import s6 from '~/assets/shots/su-dung/sua-6-xac-nhan-khoi-phuc.webp';
+
+**Làm xong trang này:** bạn sửa được quy trình mà không làm mất phiên bản đang chạy, và biết khi nào chọn Lưu nháp, Lưu hay Tạo phiên bản mới.
+
+## Bốn nút lưu khác nhau thế nào
+
+| Nút                   | Làm gì                                                                                                           | Khi nào dùng                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| **Lưu nháp**          | Giữ bản đang sửa để làm tiếp sau, còn lỗi vẫn lưu được. Bản nháp **không** dùng khi chạy.                        | Sửa chưa xong, cần dừng giữa chừng.                     |
+| **Lưu**               | Ghi đè phiên bản đang sửa (ví dụ v2). Sơ đồ phải hết lỗi.                                                        | Sửa nhỏ, muốn lần chạy sau dùng luôn.                   |
+| **Tạo phiên bản mới** | Tạo phiên bản kế tiếp (ví dụ v3). Phiên bản cũ giữ nguyên cấu hình đang dùng; bản mới có bản sao cấu hình riêng. | Đổi cách đối soát hoặc tiêu chí mà vẫn muốn giữ bản cũ. |
+| **Bỏ bản nháp**       | Xóa bản nháp, quay về phiên bản đã lưu.                                                                          | Không muốn giữ những gì đã sửa.                         |
+
+<Aside type='caution'>
+  **Lưu** ghi đè phiên bản, kể cả phiên bản đã có lần chạy. **Chạy lại** một lần
+  chạy cũ sau đó có thể ra kết quả khác. Muốn giữ nguyên kết quả cũ thì dùng
+  **Tạo phiên bản mới**.
+</Aside>
+
+## Sửa một phiên bản
+
+<Steps>
+
+1. Mở quy trình, ở thẻ **Sơ đồ**. Ô (1) chọn phiên bản muốn xem. Bấm **Sửa** (2) để sửa phiên bản đó, hoặc **Tạo phiên bản mới** (3) để tạo ngay bản kế tiếp rồi sửa.
+
+   <Screenshot
+     src={s1}
+     alt='Ô chọn phiên bản số 1, nút Sửa số 2, Tạo phiên bản mới số 3'
+     caption='Chọn phiên bản và bấm Sửa.'
+   />
+
+2. Trình sửa mở ra, thanh trên có: **Ghi chú cho phiên bản** (1), **Chạy thử** (2) để chạy bản đang sửa mà không lưu, **Lưu nháp** (3), **Lưu** (4), **Tạo phiên bản mới** (5), **Hủy** (6) để thoát mà không lưu gì thêm.
+
+   <Screenshot
+     src={s2}
+     alt='Thanh lưu của trình sửa, sáu nút được đánh số từ 1 đến 6'
+     caption='Thanh lưu của trình sửa.'
+   />
+
+   Cách thêm, nối và cấu hình bước giống khi tạo quy trình mới: xem [Ví dụ: Hóa đơn chi tiết và Báo cáo cuối ngày](/acc-soft/huong-dan/vi-du-hdct-bc/).
+
+3. Đang sửa dở, bấm **Lưu nháp**. Nút **Bỏ bản nháp** (1) xuất hiện. Dòng cuối khung Thuộc tính (2) ghi giờ lưu nháp.
+
+   <Screenshot
+     src={s3}
+     alt='Nút Bỏ bản nháp số 1, dòng ghi giờ lưu nháp số 2'
+     caption='Đã lưu nháp.'
+   />
+
+4. Về màn quy trình, phiên bản có nháp mang nhãn **Có bản nháp** (1). Bấm **Sửa** để làm tiếp từ bản nháp.
+
+   <Screenshot
+     src={s4}
+     alt='Nhãn Có bản nháp số 1'
+     caption='Phiên bản có bản nháp.'
+   />
+
+5. Sửa xong và sơ đồ hết lỗi: bấm **Lưu** hoặc **Tạo phiên bản mới**. App báo "Đã lưu phiên bản v… Bấm Chạy… để chạy và lưu kết quả."
+
+</Steps>
+
+<Aside>
+  Khai báo cột, cấu hình đối soát và bộ tiêu chí lưu ngay khi bạn bấm **Lưu**
+  trong hộp của bước, không chờ nút Lưu của sơ đồ. Vì vậy app có thể báo "Sơ đồ
+  chưa khác v…": sơ đồ không đổi nhưng cấu hình đã được ghi.
+</Aside>
+
+## Khôi phục phiên bản cũ
+
+<Steps>
+
+1. Bấm thẻ **Phiên bản** (1). Mỗi dòng là một phiên bản, có **Sửa** (2) và **Khôi phục** (3).
+
+   <Screenshot
+     src={s5}
+     alt='Thẻ Phiên bản số 1, nút Sửa v2 số 2, nút Khôi phục v1 số 3'
+     caption='Thẻ Phiên bản.'
+   />
+
+2. Hộp xác nhận ghi rõ: phiên bản mới chép y nguyên sơ đồ của bản cũ; không phiên bản nào bị ghi đè hay xóa; các lần chạy cũ giữ nguyên. Bấm **Khôi phục v1** (1) để làm, hoặc **Hủy** (2).
+
+   <Screenshot
+     src={s6}
+     alt='Hộp xác nhận: Khôi phục v1 số 1, Hủy số 2'
+     caption='Xác nhận khôi phục.'
+   />
+
+</Steps>
+
+## Lỗi thường gặp
+
+| Thông báo                                                  | Cách xử lý                                                                                |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Còn … lỗi; xem ở nút trạng thái. Lưu nháp để làm tiếp sau. | Bấm nút trạng thái (nhãn đỏ ghi số lỗi) ở thanh trên để xem lỗi, sửa hết rồi mới **Lưu**. |
+| Sơ đồ chưa khác v…                                         | Không có gì để lưu ở sơ đồ. Cấu hình trong hộp của bước đã được ghi.                      |

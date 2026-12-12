@@ -1,0 +1,81 @@
+---
+title: Hộp Khai báo cột (Tệp Excel)
+description: Khai báo tệp Excel có những cột nào, kiểu gì, cột nào bắt buộc, giữ dòng nào.
+sidebar:
+  order: 7
+sources:
+  - acc-soft-user-guide-facts.md §3.3a
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/thanh-phan/hop-cot-1-phan-dau.webp';
+import b from '~/assets/shots/thanh-phan/hop-cot-2-bang-cot.webp';
+import c from '~/assets/shots/thanh-phan/hop-cot-3-loc-dong.webp';
+
+Cách mở: trong trình sửa, chọn bước **Tệp Excel**, bấm **Khai báo cột…** ở khung Thuộc tính.
+
+Khai báo cột cho app biết tệp có những cột nào và mỗi cột là gì. Mỗi lần chạy, app đọc tệp bạn chọn theo khai báo này.
+
+## Phần đầu hộp
+
+<Screenshot
+  src={a}
+  alt='Hộp Khai báo cột, mười thành phần được đánh số'
+  caption='Phần đầu hộp Khai báo cột.'
+/>
+
+| Số  | Thành phần          | Làm gì                                                                                                                                   |
+| --- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Nhãn trạng thái     | **Hợp lệ**, hoặc số lỗi còn lại. Danh sách lỗi ở chân hộp.                                                                               |
+| 2   | **Khai báo**        | Dùng lại một khai báo đã lưu, hoặc **Tạo khai báo mới**.                                                                                 |
+| 3   | **Tên tệp**         | Tên dễ hiểu, ví dụ "Hóa đơn chi tiết". Hiện trên sơ đồ và hộp chạy.                                                                      |
+| 4   | **Mã ngắn**         | 1–10 chữ in hoa hoặc số, ví dụ HDCT. Dùng để gọi tệp trong hộp đối soát và tiêu chí.                                                     |
+| 5   | **Mã lưu**          | Định danh của khai báo; không đổi sau khi lưu. App tự gợi ý.                                                                             |
+| 6   | **Chọn tệp Excel…** | Chọn một tệp mẫu để app liệt kê cột và gợi ý kiểu. Giá trị ví dụ chỉ để nhận ra cột, không được lưu.                                     |
+| 7   | **Cách đọc tệp**    | **Theo tên cột** (tệp có dòng tiêu đề), **Theo chữ cột** (A, B, C…), hoặc **Báo cáo cuối ngày KiotViet** (cách đọc sẵn, 19 cột cố định). |
+| 8   | Ô **Tìm cột**       | Tìm nhanh một cột trong bảng.                                                                                                            |
+| 9   | **Bộ lọc**          | Mở phần lọc dòng (ảnh cuối trang).                                                                                                       |
+| 10  | **Lưu**             | Lưu khai báo. Lưu ghi đè khai báo này, không tạo phiên bản; dùng ngay cho lần chạy sau.                                                  |
+
+## Bảng cột
+
+<Screenshot
+  src={b}
+  alt='Bảng cột: dòng tệp số 1, chọn tất cả số 2, Khóa số 3, Kiểu số 4, nhãn Gợi ý số 5, Bắt buộc số 6'
+  caption='Bảng cột sau khi chọn tệp mẫu.'
+/>
+
+| Số  | Thành phần               | Làm gì                                                                                         |
+| --- | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| 1   | Dòng tệp                 | Tên tệp mẫu, dòng tiêu đề và số cột app đọc được.                                              |
+| 2   | Ô **Dùng** (chọn tất cả) | Mỗi dòng một cột; đánh dấu những cột cần dùng. Ô ở đầu cột chọn hoặc bỏ tất cả.                |
+| 3   | **Khóa**                 | Tên kỹ thuật của cột, app tự đặt. Hai cột không được trùng khóa.                               |
+| 4   | **Kiểu**                 | **Chữ**, **Mã (hóa đơn, phiếu…)**, **Tiền (đồng)**, **Số lượng**, **Phần trăm**, **Ngày giờ**. |
+| 5   | Nhãn **Gợi ý**           | Kiểu do app gợi ý theo tên cột và số liệu. Kiểm tra lại và đổi nếu sai.                        |
+| 6   | **Bắt buộc**             | Ô trống ở cột này được báo khi chạy.                                                           |
+
+<Aside>
+  Gom các dòng cùng mã (ví dụ cùng mã hóa đơn) không làm ở đây: thêm bước **Gom
+  nhóm** sau tệp này trên sơ đồ.
+</Aside>
+
+## Lọc dòng
+
+Bấm **Bộ lọc** khi chỉ muốn giữ một loại dòng, ví dụ chỉ hóa đơn (mã bắt đầu bằng HD), bỏ phiếu trả hàng (TH).
+
+<Screenshot
+  src={c}
+  alt='Phần lọc dòng, năm thành phần được đánh số'
+  caption='Lọc dòng của tệp.'
+/>
+
+| Số  | Thành phần                | Làm gì                                                                                         |
+| --- | ------------------------- | ---------------------------------------------------------------------------------------------- |
+| 1   | **Chỉ giữ một loại dòng** | Bật để lọc. Tắt thì mọi dòng có số liệu đều được đọc.                                          |
+| 2   | **Cột lọc dòng**          | Cột dùng để lọc, ví dụ Mã chứng từ.                                                            |
+| 3   | **Điều kiện lọc dòng**    | **bắt đầu bằng** hoặc **có giá trị**.                                                          |
+| 4   | **Tiền tố cần giữ**       | Một hoặc nhiều tiền tố, cách nhau bằng dấu phẩy, ví dụ "HD, CHHD". Không phân biệt hoa thường. |
+| 5   | **Thử trên tệp mẫu**      | Cho biết tệp mẫu bị bỏ bao nhiêu dòng, dòng nào.                                               |
+
+Dòng bị bỏ không được kiểm tra tiêu chí và không vào đối soát, ở mọi quy trình dùng khai báo này.

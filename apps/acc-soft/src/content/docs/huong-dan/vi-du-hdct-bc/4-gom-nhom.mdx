@@ -1,0 +1,43 @@
+---
+title: 4. Gom dòng hàng theo hóa đơn
+description: Thêm bước Gom nhóm để mỗi hóa đơn còn một dòng trước khi đối soát.
+sidebar:
+  order: 4
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/vi-du/5-1-them-gom-nhom.webp';
+import b from '~/assets/shots/vi-du/5-2-cach-lay-cot.webp';
+
+Tệp Hóa đơn chi tiết có nhiều dòng cho một hóa đơn (mỗi mặt hàng một dòng). Báo cáo cuối ngày có một dòng cho mỗi chứng từ. Để so được, cần gom Hóa đơn chi tiết về một dòng mỗi hóa đơn.
+
+**Làm xong phần này:** sơ đồ có bước Gom nhóm nối từ tệp Hóa đơn chi tiết, gom theo Mã hóa đơn.
+
+<Steps>
+
+1. Ở dòng **Gom nhóm** (nhóm Bảng) bấm **Thêm**. Nối tệp **Hóa đơn chi tiết** với bước này: chọn bước Tệp Excel đầu tiên, ô **Nối tới…** chọn **Gom nhóm · Bảng từ tệp Excel**, bấm **Nối**. Sau đó chọn bước **Gom nhóm** (1) và bấm **Chọn cách gom…** (2).
+
+   <Screenshot
+     src={a}
+     alt='Bước Gom nhóm số 1, nút Chọn cách gom số 2'
+     caption='Thêm bước Gom nhóm.'
+   />
+
+2. Hộp liệt kê năm cột đã khai báo. Ở cột **Cách lấy** chọn:
+
+   - **Mã hóa đơn**: **Nhóm theo** (1);
+   - **Thành tiền**: **Cộng dồn** (2), vì mỗi dòng hàng có thành tiền riêng;
+   - **Tổng tiền hàng**, **Giảm giá hóa đơn**, **Thu khác**: **Lấy 1 lần** (3), vì các cột này ghi cùng số trên mọi dòng của một hóa đơn.
+
+   Bấm **Lưu** (4).
+
+   <Screenshot
+     src={b}
+     alt='Nhóm theo số 1, Cộng dồn số 2, Lấy 1 lần số 3, Lưu số 4'
+     caption='Chọn cách lấy từng cột.'
+   />
+
+</Steps>
+
+Nếu một cột **Lấy 1 lần** ghi khác nhau giữa các dòng của cùng hóa đơn, app báo ô đó không hợp lệ chứ không tự chọn một giá trị. Một dòng trống ở cột **Cộng dồn** làm tổng thành "chưa biết", không coi là 0. Xem thêm [Hộp Lọc bảng và Gom nhóm](/acc-soft/huong-dan/thanh-phan/hop-loc-gom/).

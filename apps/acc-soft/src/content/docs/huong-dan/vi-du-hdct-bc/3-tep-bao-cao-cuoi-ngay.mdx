@@ -1,0 +1,64 @@
+---
+title: 3. Thêm tệp Báo cáo cuối ngày
+description: Thêm bước Tệp Excel thứ hai cho Báo cáo cuối ngày, chỉ giữ dòng hóa đơn.
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/vi-du/4-1-them-tep-thu-hai.webp';
+import b from '~/assets/shots/vi-du/4-2-cach-doc.webp';
+import c from '~/assets/shots/vi-du/4-3-chon-tep.webp';
+import d from '~/assets/shots/vi-du/4-4-loc-dong.webp';
+
+**Làm xong phần này:** sơ đồ có bước Tệp Excel thứ hai tên "Báo cáo cuối ngày", nối từ Bấm chạy, chỉ giữ dòng có mã chứng từ bắt đầu bằng HD.
+
+<Steps>
+
+1. Bấm **Thêm** ở dòng **Tệp Excel** lần nữa, rồi nối **Bấm chạy** với bước mới như phần 2: chọn **Bấm chạy**, ô **Nối tới…** chọn **Tệp Excel · Tín hiệu** của bước thứ hai (trong danh sách, bước thêm sau đứng sau), bấm **Nối**. Bước mới (1) được nối từ Bấm chạy.
+
+   <Screenshot
+     src={a}
+     alt='Bước Tệp Excel thứ hai số 1, đã nối từ Bấm chạy'
+     caption='Thêm và nối tệp thứ hai.'
+   />
+
+2. Chọn bước mới, bấm **Khai báo cột…**. Gõ **Tên tệp** "Báo cáo cuối ngày" (1), **Mã ngắn** "BC" (2). Ở **Cách đọc tệp** chọn **Báo cáo cuối ngày KiotViet** (3): app có sẵn cách đọc 19 cột cố định của báo cáo này, không cần chọn cột.
+
+   <Screenshot
+     src={b}
+     alt='Ô Tên tệp số 1, Mã ngắn số 2, cách đọc Báo cáo cuối ngày KiotViet số 3'
+     caption='Chọn cách đọc Báo cáo cuối ngày KiotViet.'
+   />
+
+3. Bấm **Chọn tệp Excel…** và chọn tệp Báo cáo cuối ngày. Nút đổi thành **Chọn tệp khác…** (1). App liệt kê các dòng tổng và tiêu đề nhóm thanh toán mà nó không đưa vào đối soát.
+
+   <Screenshot
+     src={c}
+     alt='Nút Chọn tệp khác số 1 sau khi đã chọn tệp'
+     caption='Đã chọn tệp Báo cáo cuối ngày.'
+   />
+
+4. Báo cáo cuối ngày có cả dòng hóa đơn (HD) và dòng trả hàng (TH). Ví dụ này chỉ đối soát hóa đơn. Bấm nút lọc cạnh **Lọc dòng của báo cáo**, rồi:
+
+   - bật **Chỉ giữ một loại dòng** (1);
+   - chọn cột **Mã chứng từ** (2), điều kiện **bắt đầu bằng**;
+   - gõ **HD** vào ô tiền tố (3);
+   - bấm **Thử trên tệp mẫu** (4) để xem tệp mẫu bị bỏ những dòng nào.
+
+   <Screenshot
+     src={d}
+     alt='Công tắc Chỉ giữ một loại dòng số 1, cột Mã chứng từ số 2, tiền tố HD số 3, Thử trên tệp mẫu số 4'
+     caption='Chỉ giữ dòng hóa đơn.'
+   />
+
+5. Bấm nút lọc lần nữa để đóng bảng lọc, rồi bấm **Lưu** ở chân hộp. App báo "Đã lưu khai báo cột “Báo cáo cuối ngày” v1".
+
+</Steps>
+
+<Aside type='caution'>
+  Cấu hình mẫu đi kèm app chỉ giữ tiền tố HD. Chứng từ có tiền tố khác (ví dụ
+  TH, CHHD) bị bỏ, không vào đối soát. Muốn đối soát thêm loại chứng từ nào, hỏi
+  người phụ trách kế toán trước rồi gõ thêm tiền tố, cách nhau bằng dấu phẩy.
+</Aside>

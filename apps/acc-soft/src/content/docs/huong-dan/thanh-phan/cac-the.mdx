@@ -1,0 +1,84 @@
+---
+title: Các thẻ của quy trình
+description: Thẻ Sơ đồ, Tổng quan, Phiên bản và Lịch sử của một quy trình.
+sidebar:
+  order: 4
+---
+
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/thanh-phan/the-1-so-do.webp';
+import b from '~/assets/shots/thanh-phan/the-2-lan-chay.webp';
+import c from '~/assets/shots/thanh-phan/the-3-tong-quan.webp';
+import d from '~/assets/shots/thanh-phan/the-4-phien-ban.webp';
+import e from '~/assets/shots/thanh-phan/the-5-lich-su.webp';
+
+## Thẻ Sơ đồ
+
+Xem sơ đồ của một phiên bản (chỉ xem, không sửa được ở đây).
+
+<Screenshot
+  src={a}
+  alt='Thẻ Sơ đồ, sáu thành phần được đánh số'
+  caption='Thẻ Sơ đồ.'
+/>
+
+| Số  | Thành phần            | Làm gì                                                            |
+| --- | --------------------- | ----------------------------------------------------------------- |
+| 1   | Ô **Phiên bản sơ đồ** | Chọn phiên bản để xem (v1, v2…, kèm ghi chú).                     |
+| 2   | **Sửa**               | Mở trình sửa cho phiên bản đang chọn.                             |
+| 3   | **Tạo phiên bản mới** | Tạo phiên bản kế tiếp rồi mở trình sửa.                           |
+| 4   | **Lần chạy**          | Số lần chạy và danh sách lần chạy (ảnh dưới).                     |
+| 5   | Thu phóng             | Phóng to, thu nhỏ, **Vừa khung**.                                 |
+| 6   | Khung bên phải        | Bấm một bước trên sơ đồ để xem bước đó làm gì, dùng cấu hình nào. |
+
+Bấm **Lần chạy** để mở danh sách. Mỗi dòng (1) ghi ngày bán, giờ chạy, phiên bản, cách chạy và kết quả. Bấm để mở trang lần chạy.
+
+<Screenshot
+  src={b}
+  alt='Danh sách lần chạy, một dòng được khoanh số 1'
+  caption='Danh sách lần chạy.'
+/>
+
+## Thẻ Tổng quan
+
+<Screenshot
+  src={c}
+  alt='Thẻ Tổng quan: Thông tin chung số 1, Lần chạy số 2'
+  caption='Thẻ Tổng quan.'
+/>
+
+| Số  | Khung               | Ghi gì                                                                                                            |
+| --- | ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 1   | **Thông tin chung** | Mã, trạng thái, mô tả, ngày tạo, người tạo, phiên bản mới nhất, số phiên bản.                                     |
+| 2   | **Lần chạy**        | Số lần chạy; số lần **Hoàn tất**, **Một phần**, **Không lưu được**; thời gian chạy trung bình; lần chạy gần nhất. |
+
+## Thẻ Phiên bản
+
+<Screenshot
+  src={d}
+  alt='Thẻ Phiên bản, năm thành phần được đánh số'
+  caption='Thẻ Phiên bản.'
+/>
+
+| Số  | Thành phần    | Làm gì                                                                               |
+| --- | ------------- | ------------------------------------------------------------------------------------ |
+| 1   | **Mới nhất**  | Phiên bản đã lưu gần nhất.                                                           |
+| 2   | **Đã lưu**    | Phiên bản cũ hơn. Phiên bản có nháp mang thêm nhãn **Có bản nháp**.                  |
+| 3   | **Xem**       | Mở thẻ Sơ đồ ở phiên bản đó.                                                         |
+| 4   | **Sửa**       | Mở trình sửa cho phiên bản đó.                                                       |
+| 5   | **Khôi phục** | Tạo phiên bản mới chép y nguyên phiên bản cũ. Không ghi đè, không xóa phiên bản nào. |
+
+## Thẻ Lịch sử
+
+<Screenshot
+  src={e}
+  alt='Thẻ Lịch sử, bốn thành phần được đánh số'
+  caption='Thẻ Lịch sử.'
+/>
+
+| Số  | Thành phần         | Làm gì                                     |
+| --- | ------------------ | ------------------------------------------ |
+| 1   | Ô **Tìm lần chạy** | Tìm theo ngày bán hoặc phiên bản.          |
+| 2   | **Bộ lọc**         | Mở bảng lọc.                               |
+| 3   | **Kết quả**        | Chỉ xem lần chạy có một kết quả nhất định. |
+| 4   | **Mở**             | Mở trang lần chạy.                         |

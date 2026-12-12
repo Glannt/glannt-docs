@@ -43,6 +43,8 @@ UG-06 đến UG-09 làm song song được sau UG-05.
 
 **Cập nhật 12/12/2026 (plan §6.4):** chụp ảnh chuyển sang glannt-docs: `scripts/shots.mjs` + `apps/acc-soft/shots.config.mjs` (`pnpm shots acc-soft`). Vì vậy UG-04 làm trong glannt-docs (IN_PROGRESS: đã chụp được 5 ảnh trang "Làm quen"), UG-05 bỏ (ảnh ghi thẳng vào `src/assets/shots/`), UG-02 không còn cần cho việc chụp ảnh. UG-06 IN_PROGRESS: đã viết "Giới thiệu" và "Làm quen với màn hình" bằng quy trình mẫu có sẵn; các trang dựng lại v6 vẫn chờ Đ2.
 
+**Cập nhật 12/12/2026 (lần 2):** UG-06…UG-09 IN_REVIEW, viết theo cách mới thay cho mục 1–10 cũ: "Tải, cài đặt và đăng nhập" (đăng nhập ghi "Sắp có" theo CR-020), ví dụ đầu–cuối "Hóa đơn chi tiết và Báo cáo cuối ngày" (7 trang, 30 ảnh, quy trình mới dựng từ đầu), "Sử dụng hằng ngày" (7 trang), "Thành phần giao diện" (14 trang, đánh số và giải thích từng thành phần), "Câu hỏi thường gặp", "Thuật ngữ". UG-04 DONE trong glannt-docs (ảnh: lam-quen 5, thanh-phan 30, su-dung 30, vi-du 30). Còn lại: UG-10 (rà ảnh, chủ dự án ký), kết quả chạy với tệp thật chụp trên app desktop, và dựng quy trình v6 khi có Đ2.
+
 ## C. Làm sau
 
 | Mã    | Việc                                                                                              |

@@ -1,0 +1,72 @@
+---
+title: 'Cài đặt: cấu hình dùng chung'
+description: Xem, sửa hoặc tạo cấu hình đối soát và bộ tiêu chí kiểm tra ngoài quy trình.
+sidebar:
+  order: 7
+sources:
+  - acc-soft-user-guide-facts.md §2.14, §3.7
+  - CR-006 (bước chọn cấu hình theo tên)
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import c1 from '~/assets/shots/su-dung/cai-dat-1-mo.webp';
+import c2 from '~/assets/shots/su-dung/cai-dat-2-chon-cau-hinh.webp';
+import c3 from '~/assets/shots/su-dung/cai-dat-3-tieu-chi.webp';
+
+**Cài đặt** là nơi xem và sửa **cấu hình đối soát** và **bộ tiêu chí kiểm tra** mà không cần mở quy trình. Các bước Đối soát và Kiểm tra trong mọi quy trình chọn được chúng theo tên.
+
+Cài đặt không có khai báo cột: khai báo cột chỉ tạo ở bước **Tệp Excel** trong trình sửa.
+
+## Mở Cài đặt
+
+Bấm **Cài đặt** ở thanh bên, hoặc bấm **Người dùng cục bộ** ở cuối thanh bên rồi chọn **Cài đặt**.
+
+## Cấu hình đối soát
+
+<Steps>
+
+1. Bên trái có hai mục: **Cấu hình đối soát** (1) và **Bộ tiêu chí kiểm tra** (2). Ở mục **Cấu hình đối soát**, chọn khai báo cột của **Tệp bên trái** (3) và **Tệp bên phải** (4), ví dụ Hóa đơn chi tiết (HDCT) và Báo cáo cuối ngày (BC).
+
+   <Screenshot
+     src={c1}
+     alt='Cài đặt: mục Cấu hình đối soát số 1, Bộ tiêu chí kiểm tra số 2, Tệp bên trái số 3, Tệp bên phải số 4'
+     caption='Cài đặt, mục Cấu hình đối soát.'
+   />
+
+2. Ô **Cấu hình** hiện các cấu hình đã lưu cho cặp tệp này (1). Chọn một cấu hình để xem và sửa, hoặc chọn tạo mới. Phần còn lại giống hộp **Cấu hình đối soát** của bước Đối soát: xem [Hộp Cấu hình đối soát](/acc-soft/huong-dan/thanh-phan/hop-doi-soat/).
+
+   <Screenshot
+     src={c2}
+     alt='Danh sách cấu hình đối soát đã lưu, một mục được khoanh số 1'
+     caption='Chọn cấu hình đối soát.'
+   />
+
+3. Bấm **Lưu**. App báo "Đã lưu cấu hình đối soát “…” v…".
+
+</Steps>
+
+## Bộ tiêu chí kiểm tra
+
+<Steps>
+
+1. Bấm mục **Bộ tiêu chí kiểm tra**. Chọn bộ tiêu chí đọc từ đâu: **Một tệp Excel** (1) hoặc **Bảng đối soát của hai tệp** (2). Với bảng đối soát, chọn thêm **Cấu hình đối soát** (3) và hai tệp.
+
+   <Screenshot
+     src={c3}
+     alt='Mục Bộ tiêu chí kiểm tra: Một tệp Excel số 1, Bảng đối soát của hai tệp số 2, Cấu hình đối soát số 3'
+     caption='Chọn dữ liệu bộ tiêu chí đọc.'
+   />
+
+2. Chọn bộ tiêu chí đã lưu hoặc tạo mới. Cách thêm tiêu chí và quy tắc: xem [Hộp Bộ tiêu chí kiểm tra](/acc-soft/huong-dan/thanh-phan/hop-tieu-chi/).
+
+3. Bấm **Lưu**. App báo "Đã lưu bộ tiêu chí “…” v…".
+
+</Steps>
+
+<Aside type='caution'>
+  Lưu trong Cài đặt **ghi đè** cấu hình đó, không tạo phiên bản. Mọi quy trình
+  đang dùng cấu hình này sẽ dùng bản mới ở lần chạy sau. Muốn đổi cho riêng một
+  quy trình thì ở quy trình đó dùng **Tạo phiên bản mới**: phiên bản mới có bản
+  sao cấu hình riêng.
+</Aside>

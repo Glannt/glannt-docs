@@ -1,0 +1,77 @@
+---
+title: 7. Lưu, chạy và đọc kết quả
+description: Lưu quy trình thành v1, chạy với hai tệp của một ngày bán và đọc kết quả.
+sidebar:
+  order: 7
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/vi-du/8-1-so-do-hop-le.webp';
+import b from '~/assets/shots/vi-du/8-2-da-luu-v1.webp';
+import c from '~/assets/shots/vi-du/8-3-hop-chay.webp';
+import k1 from '~/assets/shots/su-dung/ket-qua-1-bang-theo-don.webp';
+import k5 from '~/assets/shots/su-dung/ket-qua-5-danh-sach.webp';
+
+**Làm xong phần này:** quy trình đã lưu thành v1 và có một lần chạy đã lưu.
+
+<Steps>
+
+1. Sơ đồ đủ sáu bước, không còn viền đỏ. Nút trạng thái ghi **Hợp lệ** (1). Bấm **Lưu** (2).
+
+   <Screenshot
+     src={a}
+     alt='Nút trạng thái Hợp lệ số 1, nút Lưu số 2'
+     caption='Sơ đồ hợp lệ, sẵn sàng lưu.'
+   />
+
+2. App báo "Đã lưu phiên bản v1" và chuyển về màn quy trình. Bấm **Chạy v1…** (1).
+
+   <Screenshot
+     src={b}
+     alt='Màn quy trình sau khi lưu, nút Chạy v1 số 1'
+     caption='Đã lưu v1.'
+   />
+
+3. Trong hộp **Chạy quy trình**: chọn **Ngày bán** (1). Dòng **Hóa đơn chi tiết** bấm **Chọn tệp…**, chọn tệp Hóa đơn chi tiết của ngày đó (2). Dòng **Báo cáo cuối ngày** chọn tệp báo cáo cùng ngày (3). Bấm **Chạy** (4).
+
+   <Screenshot
+     src={c}
+     alt='Ngày bán số 1, tệp Hóa đơn chi tiết số 2, tệp Báo cáo cuối ngày số 3, nút Chạy số 4'
+     caption='Chọn ngày bán và hai tệp.'
+   />
+
+4. Chạy xong, hộp hiện tóm tắt. Bấm **Lưu lần đối soát** (nếu chưa bật **Luôn lưu khi chạy**), rồi **Xem và xác minh kết quả**.
+
+</Steps>
+
+<Aside type='caution'>
+  Chọn đúng tệp cho đúng dòng. Chọn nhầm tệp thì bước đó không đọc được cột đã
+  khai báo, và app báo bước lỗi hoặc thiếu dữ liệu.
+</Aside>
+
+## Đọc kết quả
+
+Hai ảnh dưới là ảnh minh họa từ lần chạy mẫu, dữ liệu giả.
+
+**Bảng kết quả theo đơn**: mỗi mã hóa đơn một dòng, cột HDCT và BC đặt cạnh nhau cho từng phép so, kèm chênh lệch (bên trái − bên phải). Đếm đơn lệch ở (1), tìm ở (2), lọc ở (3); ô (4) là một chênh lệch. Bấm một dòng để xem dòng nguồn ở cả hai tệp.
+
+<Screenshot
+  src={k1}
+  alt='Bảng kết quả theo đơn: đếm đơn lệch số 1, ô tìm số 2, Bộ lọc số 3, ô chênh lệch số 4'
+  caption='Bảng kết quả theo đơn (ảnh minh họa từ lần chạy mẫu).'
+/>
+
+**Danh sách kết quả lần chạy**: mỗi đơn không đạt quy tắc "Đơn lệch giữa HDCT và BC" là một dòng mức Cảnh báo. Ô đếm (1), tìm (2), lọc (3).
+
+<Screenshot
+  src={k5}
+  alt='Danh sách kết quả lần chạy: ô đếm số 1, ô tìm số 2, Bộ lọc số 3'
+  caption='Danh sách kết quả (ảnh minh họa từ lần chạy mẫu).'
+/>
+
+## Việc tiếp theo
+
+- Kiểm tra từng đơn lệch với chứng từ nguồn, rồi ghi xác minh: [Xác minh một kết quả](/acc-soft/huong-dan/su-dung/xac-minh/).
+- Các ngày sau chỉ cần làm bước 2–4 ở trên: [Chạy quy trình và lưu lần chạy](/acc-soft/huong-dan/su-dung/chay-quy-trinh/).
+- Muốn đổi phép so hoặc tiêu chí: [Sửa quy trình](/acc-soft/huong-dan/su-dung/sua-quy-trinh/).

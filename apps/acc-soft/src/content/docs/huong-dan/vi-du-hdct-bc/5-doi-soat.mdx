@@ -1,0 +1,91 @@
+---
+title: 5. Đối soát hai tệp
+description: Thêm bước Đối soát, ghép hai tệp theo mã hóa đơn và tạo hai phép so tiền.
+sidebar:
+  order: 5
+sources:
+  - seeds/hdct-bc-theo-don.json → reconcile_sets.hdct_bc_theo_don
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/vi-du/6-1-them-doi-soat.webp';
+import b from '~/assets/shots/vi-du/6-2-noi-ben-phai.webp';
+import c from '~/assets/shots/vi-du/6-3-cot-khoa.webp';
+import c2 from '~/assets/shots/vi-du/6-3b-cong-dong.webp';
+import d from '~/assets/shots/vi-du/6-4-phep-so-1.webp';
+import e from '~/assets/shots/vi-du/6-5-phep-so-2.webp';
+import f from '~/assets/shots/vi-du/6-6-xem-bang-doi-soat.webp';
+
+**Làm xong phần này:** bước Đối soát nhận Hóa đơn chi tiết (đã gom) bên trái, Báo cáo cuối ngày bên phải, với cấu hình "HDCT ↔ BC theo đơn" gồm hai phép so.
+
+<Steps>
+
+1. Ở dòng **Đối soát** bấm **Thêm**. Nối **Gom nhóm** vào bên trái: chọn bước Gom nhóm, ô **Nối tới…** chọn **Đối soát · Bảng từ tệp Excel (bên trái)**, bấm **Nối**. Bước Đối soát (1) đã có bên trái.
+
+   <Screenshot
+     src={a}
+     alt='Bước Đối soát số 1, đã nối từ Gom nhóm'
+     caption='Thêm bước Đối soát và nối bên trái.'
+   />
+
+2. Nối tệp **Báo cáo cuối ngày** vào bên phải: chọn bước Tệp Excel thứ hai, ô **Nối tới…** chọn **Đối soát · Bảng từ tệp Excel (bên phải)**, bấm **Nối**. Hai bên đã đủ nên app tự mở hộp **Cấu hình đối soát**. Gõ **Tên cấu hình** "HDCT ↔ BC theo đơn" (1).
+
+   <Screenshot
+     src={b}
+     alt='Hộp Cấu hình đối soát, ô Tên cấu hình số 1'
+     caption='Hộp Cấu hình đối soát tự mở.'
+   />
+
+3. Ở **Cột khóa để ghép**: bên HDCT chọn **Mã hóa đơn** (1), bên BC chọn **Mã chứng từ** (2). Giữ **Bỏ khoảng trắng hai đầu**.
+
+   <Screenshot
+     src={c}
+     alt='Cột khóa HDCT Mã hóa đơn số 1, cột khóa BC Mã chứng từ số 2'
+     caption='Chọn cột khóa để ghép.'
+   />
+
+4. Ở **Mỗi tệp đem ra so thế nào**: bên Hóa đơn chi tiết (1) app ghi đã gom ở bước Gom nhóm, không cần chọn gì. Bên Báo cáo cuối ngày chọn **Cộng các dòng cùng mã** (2).
+
+   <Screenshot
+     src={c2}
+     alt='Phần Hóa đơn chi tiết số 1, lựa chọn Cộng các dòng cùng mã số 2'
+     caption='Cách đem mỗi tệp ra so.'
+   />
+
+5. Phép so thứ nhất, "Tổng đơn": bấm **Thêm phép so**. Gõ **Mã phép so** "tong_don" (1), **Tên phép so** "Tổng đơn". **Bên HDCT** chọn **Thành tiền** (2). **Bên BC** chọn **Thực thu**, bấm **+ cột** rồi chọn **Ghi nợ** (3).
+
+   <Screenshot
+     src={d}
+     alt='Mã phép so số 1, cột HDCT Thành tiền số 2, cột BC Ghi nợ số 3'
+     caption='Phép so Tổng đơn: Thành tiền = Thực thu + Ghi nợ.'
+   />
+
+6. Phép so thứ hai, "Sau giảm giá": bấm **Thêm phép so** lần nữa. Mã "sau_giam_gia" (1), tên "Sau giảm giá".
+
+   - **Bên HDCT**: **Tổng tiền hàng**; **+ cột** **Giảm giá hóa đơn**, đổi dấu thành **−** (2); **+ cột** **Thu khác**.
+   - **Bên BC**: **Thực thu** và **+ cột** **Ghi nợ**.
+
+   <Screenshot
+     src={e}
+     alt='Mã phép so thứ hai số 1, dấu trừ của Giảm giá hóa đơn số 2'
+     caption='Phép so Sau giảm giá: Tổng tiền hàng − Giảm giá hóa đơn + Thu khác = Thực thu + Ghi nợ.'
+   />
+
+7. Thử trước khi lưu: ở **Thử trên tệp mẫu**, bấm **Tệp mẫu HDCT…** và **Tệp mẫu BC…** chọn hai tệp, rồi bấm **Xem bảng đối soát** (1). Bảng hiện mỗi mã một dòng, kèm số đơn lệch (2). Thấy hợp lý thì bấm **Lưu** (3).
+
+   <Screenshot
+     src={f}
+     alt='Xem bảng đối soát số 1, dòng đếm đơn lệch số 2, Lưu số 3'
+     caption='Thử cấu hình trên tệp mẫu, rồi lưu.'
+   />
+
+</Steps>
+
+<Aside type='caution'>
+  Phép so phải bằng nhau đúng từng đồng; không có mức chênh lệch cho phép. Hai
+  phép so này lấy theo cấu hình mẫu của app; người phụ trách kế toán cần xác
+  nhận trước khi dùng thật.
+</Aside>
+
+Mỗi phép so có thêm **Khi không khớp thì báo** và phần **Đơn chỉ có ở một tệp**. Ví dụ này để trống chúng và báo đơn lệch ở bước Kiểm tra (phần 6). Giải thích từng ô: xem [Hộp Cấu hình đối soát](/acc-soft/huong-dan/thanh-phan/hop-doi-soat/).

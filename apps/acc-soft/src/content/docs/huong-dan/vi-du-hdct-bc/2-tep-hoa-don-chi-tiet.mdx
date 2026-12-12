@@ -1,0 +1,90 @@
+---
+title: 2. Thêm tệp Hóa đơn chi tiết
+description: Thêm bước Tệp Excel, nối với Bấm chạy và khai báo cột của tệp Hóa đơn chi tiết.
+sidebar:
+  order: 2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/vi-du/3-1-them-tep-excel.webp';
+import b from '~/assets/shots/vi-du/3-2-noi-day.webp';
+import c from '~/assets/shots/vi-du/3-3-mo-khai-bao-cot.webp';
+import d from '~/assets/shots/vi-du/3-4-ten-va-chon-tep.webp';
+import e from '~/assets/shots/vi-du/3-5-danh-sach-cot.webp';
+import f from '~/assets/shots/vi-du/3-6-chon-cot.webp';
+import g from '~/assets/shots/vi-du/3-7-da-khai-bao.webp';
+
+**Làm xong phần này:** sơ đồ có bước Tệp Excel tên "Hóa đơn chi tiết", nối từ Bấm chạy, đã khai báo cột.
+
+<Steps>
+
+1. Trong **Danh mục bước**, ở dòng **Tệp Excel**, bấm **Thêm** (1). Bước mới (2) hiện trên sơ đồ, viền đỏ vì chưa nối và chưa khai báo cột. Có thể kéo bước tới chỗ dễ nhìn.
+
+   <Screenshot
+     src={a}
+     alt='Nút Thêm của Tệp Excel số 1, bước Tệp Excel mới trên sơ đồ số 2'
+     caption='Thêm bước Tệp Excel.'
+   />
+
+2. Nối **Bấm chạy** với **Tệp Excel**: bấm bước **Bấm chạy** (1). Ở khung Thuộc tính, mục **Gửi dữ liệu**, ô **Nối tới…** chọn **Tệp Excel · Tín hiệu** (2), rồi bấm **Nối** (3).
+
+   <Screenshot
+     src={b}
+     alt='Bước Bấm chạy số 1, ô Nối tới chọn Tệp Excel · Tín hiệu số 2, nút Nối số 3'
+     caption='Nối Bấm chạy với Tệp Excel.'
+   />
+
+   Cách khác: kéo từ chấm bên phải của **Bấm chạy** thả vào bước **Tệp Excel**.
+
+3. Bấm bước **Tệp Excel** (1). Ở khung Thuộc tính, bấm **Khai báo cột…** (2).
+
+   <Screenshot
+     src={c}
+     alt='Bước Tệp Excel số 1, nút Khai báo cột số 2'
+     caption='Mở hộp Khai báo cột.'
+   />
+
+4. Gõ **Tên tệp** "Hóa đơn chi tiết" (1) và **Mã ngắn** "HDCT" (2). **Mã lưu** app tự điền. Giữ **Cách đọc tệp** là **Theo tên cột**. Bấm **Chọn tệp Excel…** (3) và chọn tệp Hóa đơn chi tiết đã xuất từ KiotViet.
+
+   <Screenshot
+     src={d}
+     alt='Ô Tên tệp số 1, Mã ngắn số 2, nút Chọn tệp Excel số 3'
+     caption='Đặt tên và chọn tệp mẫu.'
+   />
+
+5. App đọc tệp và liệt kê mọi cột (1), kèm kiểu gợi ý. Chưa cột nào được chọn.
+
+   <Screenshot
+     src={e}
+     alt='Bảng cột của tệp Hóa đơn chi tiết số 1'
+     caption='Danh sách cột app đọc được.'
+   />
+
+6. Ở cột **Dùng**, đánh dấu năm cột: **Mã hóa đơn**, **Thành tiền**, **Tổng tiền hàng**, **Giảm giá hóa đơn**, **Thu khác** (1 là ô của Mã hóa đơn). Dòng **Mã hóa đơn** đánh dấu thêm **Bắt buộc** (2). Kiểm tra cột **Kiểu**: Mã hóa đơn là **Mã (hóa đơn, phiếu…)**, bốn cột còn lại là **Tiền (đồng)**. Bấm **Lưu** (3).
+
+   - Gõ tên cột vào ô tìm để tìm nhanh.
+   - Nhãn **Gợi ý** cạnh kiểu là app đoán; sai thì đổi.
+
+   <Screenshot
+     src={f}
+     alt='Ô Dùng của Mã hóa đơn số 1, ô Bắt buộc số 2, nút Lưu số 3'
+     caption='Chọn cột và lưu khai báo.'
+   />
+
+7. App báo "Đã lưu khai báo cột “Hóa đơn chi tiết” v1". Trên sơ đồ, bước Tệp Excel (1) mang nhãn ◆ **Hóa đơn chi tiết** và hết viền đỏ.
+
+   <Screenshot
+     src={g}
+     alt='Bước Tệp Excel đã khai báo, nhãn Hóa đơn chi tiết số 1'
+     caption='Tệp Hóa đơn chi tiết đã khai báo.'
+   />
+
+</Steps>
+
+<Aside>
+  Tệp mẫu chỉ dùng để app liệt kê cột; app không lưu số liệu của tệp. Mỗi lần
+  chạy bạn chọn tệp của ngày cần đối soát.
+</Aside>
+
+Giải thích từng ô của hộp: xem [Hộp Khai báo cột](/acc-soft/huong-dan/thanh-phan/hop-khai-bao-cot/).

@@ -1,0 +1,87 @@
+---
+title: Đổi tên, nhân bản, lưu trữ
+description: Quản lý quy trình bằng menu “…” ở màn quy trình.
+sidebar:
+  order: 6
+sources:
+  - acc-soft-user-guide-facts.md §2.3, §2.4, §3.4
+  - spec.md WF-FR-015 (không xóa quy trình, chỉ lưu trữ)
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import q1 from '~/assets/shots/su-dung/quan-ly-1-menu.webp';
+import q2 from '~/assets/shots/su-dung/quan-ly-2-doi-ten.webp';
+import q3 from '~/assets/shots/su-dung/quan-ly-3-nhan-ban.webp';
+import q4 from '~/assets/shots/su-dung/quan-ly-4-hien-luu-tru.webp';
+import q5 from '~/assets/shots/su-dung/quan-ly-5-hien-lai.webp';
+
+App không xóa quy trình. Quy trình không dùng nữa thì **Lưu trữ**: nó ẩn khỏi danh sách, các lần chạy cũ vẫn mở được.
+
+## Mở menu “…”
+
+Mở quy trình, bấm nút **…** ở góc trên bên phải. Menu có **Đổi tên…** (1), **Nhân bản thành quy trình mới…** (2), **Tạo phiên bản mới** và **Lưu trữ** (3).
+
+<Screenshot
+  src={q1}
+  alt='Menu thao tác với quy trình: Đổi tên số 1, Nhân bản số 2, Lưu trữ số 3'
+  caption='Menu “…” của quy trình.'
+/>
+
+## Đổi tên
+
+<Steps>
+
+1. Chọn **Đổi tên…**. Gõ tên mới vào ô **Tên mới của quy trình** (1), bấm **Đổi tên** (2).
+
+   <Screenshot
+     src={q2}
+     alt='Ô tên mới số 1, nút Đổi tên số 2'
+     caption='Đổi tên quy trình.'
+   />
+
+2. App báo **Đã đổi tên**. Mã quy trình không đổi.
+
+</Steps>
+
+## Nhân bản
+
+Dùng khi muốn làm một quy trình mới dựa trên quy trình đang có, mà không đụng tới quy trình cũ.
+
+<Steps>
+
+1. Chọn **Nhân bản thành quy trình mới…**. App gợi ý tên "… (bản sao)" trong ô (1); sửa tên nếu cần rồi bấm **Nhân bản** (2).
+
+   <Screenshot
+     src={q3}
+     alt='Ô tên quy trình mới số 1, nút Nhân bản số 2'
+     caption='Nhân bản quy trình.'
+   />
+
+2. App báo **Đã nhân bản thành quy trình mới** và mở quy trình mới. Quy trình mới chép sơ đồ của phiên bản đang xem; không chép lần chạy.
+
+</Steps>
+
+## Lưu trữ và hiện lại
+
+<Steps>
+
+1. Chọn **Lưu trữ**. Quy trình ẩn khỏi danh sách.
+
+2. Muốn thấy lại: ở danh sách **Quy trình**, bật **Hiện quy trình đã lưu trữ** (1). Quy trình đã lưu trữ mang nhãn **Đã lưu trữ** (2).
+
+   <Screenshot
+     src={q4}
+     alt='Ô Hiện quy trình đã lưu trữ số 1, nhãn Đã lưu trữ số 2'
+     caption='Hiện quy trình đã lưu trữ.'
+   />
+
+3. Mở quy trình đó, bấm **…** và chọn **Hiện lại** (1). Quy trình về lại danh sách.
+
+   <Screenshot
+     src={q5}
+     alt='Mục Hiện lại trong menu số 1'
+     caption='Hiện lại quy trình đã lưu trữ.'
+   />
+
+</Steps>

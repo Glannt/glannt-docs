@@ -1,0 +1,39 @@
+---
+title: Hộp Chạy quy trình
+description: Chọn ngày bán và tệp cho mỗi bước Tệp Excel, rồi chạy.
+sidebar:
+  order: 11
+sources:
+  - acc-soft-user-guide-facts.md §2.11
+---
+
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/su-dung/chay-2-ngay-ban-chon-tep.webp';
+import b from '~/assets/shots/su-dung/chay-3-chay.webp';
+
+Cách mở: ở màn quy trình, bấm **Chạy v…**.
+
+<Screenshot
+  src={a}
+  alt='Hộp Chạy quy trình: Ngày bán số 1, hai nút Chọn tệp số 2 và 3'
+  caption='Hộp Chạy quy trình trước khi chọn tệp.'
+/>
+
+| Số  | Thành phần             | Làm gì                                                                                                                |
+| --- | ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Ngày bán**           | Ngày của dữ liệu trong tệp. Bắt buộc. Lần chạy được lưu và tìm theo ngày này.                                         |
+| 2–3 | **Chọn tệp…** mỗi dòng | Mỗi bước Tệp Excel của quy trình có một dòng, ghi tên khai báo (ví dụ Hóa đơn chi tiết). Chọn đúng tệp cho từng dòng. |
+
+<Screenshot
+  src={b}
+  alt='Hộp Chạy quy trình đã chọn tệp: Xem chi tiết số 1, Luôn lưu khi chạy số 2, Chạy số 3'
+  caption='Hộp Chạy quy trình đã chọn tệp.'
+/>
+
+| Số  | Thành phần            | Làm gì                                                                                  |
+| --- | --------------------- | --------------------------------------------------------------------------------------- |
+| 1   | **Xem chi tiết**      | Xem app đọc tệp thế nào: số dòng, cột, cảnh báo.                                        |
+| 2   | **Luôn lưu khi chạy** | Bật thì mỗi lần chạy được lưu ngay. Tắt thì sau khi chạy phải bấm **Lưu lần đối soát**. |
+| 3   | **Chạy**              | Chạy quy trình. Kết quả hiện ngay trong hộp.                                            |
+
+Cách dùng từng bước: xem [Chạy quy trình và lưu lần chạy](/acc-soft/huong-dan/su-dung/chay-quy-trinh/).

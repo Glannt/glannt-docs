@@ -1,0 +1,61 @@
+---
+title: Hộp Lọc bảng và Gom nhóm
+description: Giữ cột và dòng cần dùng; gom các dòng cùng mã thành một dòng.
+sidebar:
+  order: 8
+sources:
+  - acc-soft-user-guide-facts.md §3.3c, §3.3d
+---
+
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/thanh-phan/hop-loc-gom-1-loc-bang.webp';
+import b from '~/assets/shots/thanh-phan/hop-loc-gom-2-gom-nhom.webp';
+
+## Lọc bảng
+
+Cách mở: chọn bước **Lọc bảng**, bấm **Chọn cột và dòng…**. Bước này cần nối từ một Tệp Excel đã khai báo cột (hoặc một bước Lọc bảng / Gom nhóm khác).
+
+<Screenshot
+  src={a}
+  alt='Hộp Lọc bảng, tám thành phần được đánh số'
+  caption='Hộp Lọc bảng.'
+/>
+
+| Số  | Thành phần                             | Làm gì                                                                                                                     |
+| --- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Cột giữ lại**                        | Đếm số cột đang giữ trên tổng số cột.                                                                                      |
+| 2   | **Chọn tất cả**                        | Giữ mọi cột.                                                                                                               |
+| 3   | **Bỏ tất cả**                          | Bỏ mọi cột, rồi chọn lại từng cột.                                                                                         |
+| 4   | **Chọn tệp mẫu để xem dữ liệu…**       | Xem dữ liệu thật của tệp để chọn cho đúng. Tệp mẫu chỉ để xem, không lưu.                                                  |
+| 5   | Ô **Tìm cột**                          | Tìm nhanh một cột.                                                                                                         |
+| 6   | Ô chọn từng cột                        | Đánh dấu cột cần giữ. Cần ít nhất một cột.                                                                                 |
+| 7   | **Lọc dòng theo cột (không bắt buộc)** | Chọn cột và gõ các giá trị cần giữ, mỗi dòng một giá trị. So đúng chữ, không phân biệt hoa thường. Để trống: giữ mọi dòng. |
+| 8   | **Xong**                               | Đóng hộp. Cài đặt lọc lưu cùng sơ đồ khi bạn bấm Lưu.                                                                      |
+
+Để tách một bảng thành nhiều bảng (ví dụ Hóa đơn và Trả hàng), dùng nhiều bước Lọc bảng nối từ cùng một bảng.
+
+## Gom nhóm
+
+Cách mở: chọn bước **Gom nhóm**, bấm **Chọn cách gom…**.
+
+<Screenshot
+  src={b}
+  alt='Hộp Gom nhóm, năm thành phần được đánh số'
+  caption='Hộp Gom nhóm.'
+/>
+
+| Số  | Thành phần            | Làm gì                                                                |
+| --- | --------------------- | --------------------------------------------------------------------- |
+| 1   | Phần giải thích       | Nhắc ý nghĩa từng cách lấy (bảng dưới).                               |
+| 2   | Ô **Tìm cột**         | Tìm nhanh một cột.                                                    |
+| 3   | **Cách lấy** cột mã   | Chọn **Nhóm theo** cho cột mã, ví dụ Mã hóa đơn. Có thể chọn 1–3 cột. |
+| 4   | **Cách lấy** cột tiền | Ví dụ **Cộng dồn** cho Thành tiền.                                    |
+| 5   | **Lưu**               | Lưu cách gom.                                                         |
+
+| Cách lấy      | Dùng cho                                                                  | Ghi chú                                                                              |
+| ------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Nhóm theo** | Cột mã để gom, ví dụ Mã hóa đơn                                           | Dòng trống ở cột này không vào nhóm nào và được liệt kê khi chạy.                    |
+| **Lấy 1 lần** | Cột giống nhau ở mọi dòng của đơn, ví dụ Tổng tiền hàng, Giảm giá hóa đơn | Nếu các dòng ghi khác nhau, ô đó bị báo không hợp lệ; app không tự chọn một giá trị. |
+| **Cộng dồn**  | Cột tiền hoặc số lượng của từng dòng, ví dụ Thành tiền                    | Một dòng trống thì tổng là "chưa biết", không coi là 0.                              |
+| **Gộp chữ**   | Cột chữ, ví dụ Tên hàng                                                   | Nối các chữ khác nhau bằng dấu phẩy, để tiêu chí như "có chứa SALE" xét được cả đơn. |
+| **Bỏ**        | Cột không cần                                                             | Không đưa sang bước sau.                                                             |

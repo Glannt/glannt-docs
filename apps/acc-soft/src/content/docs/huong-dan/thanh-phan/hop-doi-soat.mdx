@@ -1,0 +1,66 @@
+---
+title: Hộp Cấu hình đối soát
+description: Ghép hai tệp theo cột khóa và so các cột tiền.
+sidebar:
+  order: 9
+sources:
+  - acc-soft-user-guide-facts.md §3.3e
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/thanh-phan/hop-doi-soat-1-phan-dau.webp';
+import b from '~/assets/shots/thanh-phan/hop-doi-soat-2-phep-so.webp';
+import c from '~/assets/shots/thanh-phan/hop-doi-soat-3-thu-tep-mau.webp';
+
+Cách mở: chọn bước **Đối soát**, bấm **Cấu hình đối soát…**. Bước này cần nối hai bước Tệp Excel (hoặc Gom nhóm) đã khai báo cột vào bên trái và bên phải. Cũng mở được từ [Cài đặt](/acc-soft/huong-dan/su-dung/cai-dat/).
+
+Đầu hộp có **Cấu hình** (chọn cấu hình đã lưu hoặc tạo mới), **Tên cấu hình** và **Mã lưu**.
+
+## Cột khóa và cách đem ra so
+
+<Screenshot
+  src={a}
+  alt='Hộp Cấu hình đối soát: Cột khóa để ghép số 1, Mỗi tệp đem ra so thế nào số 2, Lưu số 3'
+  caption='Cột khóa và cách đem ra so.'
+/>
+
+| Số  | Thành phần                    | Làm gì                                                                                                                                                                   |
+| --- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | **Cột khóa để ghép**          | Cột dùng để ghép hai tệp, ví dụ Mã hóa đơn ↔ Mã chứng từ. Có tùy chọn **Bỏ khoảng trắng hai đầu**, **Không phân biệt hoa thường**, và **+ cặp cột khóa** (tối đa 5 cặp). |
+| 2   | **Mỗi tệp đem ra so thế nào** | Khi một mã có nhiều dòng: **Báo mã lặp, không cộng** hoặc **Cộng các dòng cùng mã**. Bên nào đã đi qua Gom nhóm thì không cần chọn.                                      |
+| 3   | **Lưu**                       | Lưu cấu hình. Lưu ghi đè cấu hình này, không tạo phiên bản; dùng ngay cho lần chạy sau.                                                                                  |
+
+## Phép so
+
+Mỗi phép so: tổng các cột bên trái so với tổng các cột bên phải, phải bằng nhau đúng từng đồng. Chênh lệch = trái − phải.
+
+<Screenshot
+  src={b}
+  alt='Phần phép so: Mã phép so số 1, Thêm phép so số 2, Thêm phép so chữ số 3'
+  caption='Phép so.'
+/>
+
+| Số  | Thành phần           | Làm gì                                                                                                                                  |
+| --- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Mã phép so**       | Mã ngắn (chữ thường, số, dấu gạch dưới), cùng **Tên phép so** dễ hiểu. Mỗi bên chọn cột, dấu **+** hoặc **−**, thêm cột bằng **+ cột**. |
+| 2   | **Thêm phép so**     | Thêm phép so tiền. Tối đa 20 phép so.                                                                                                   |
+| 3   | **Thêm phép so chữ** | So một cột Chữ hoặc Mã mỗi bên, Trái = Phải.                                                                                            |
+
+Mỗi phép so còn có: **Ô trống tính là 0** (mặc định ô trống là "chưa biết"), và **Khi không khớp thì báo** kèm mức (Lỗi / Cảnh báo / Thông tin). Dưới phép so có **Nhóm phép so** (gom phép so cùng mục đích để có kết quả riêng từng nhóm) và **Đơn chỉ có ở một tệp** (báo mã có ở tệp này mà không có ở tệp kia).
+
+## Thử trên tệp mẫu
+
+<Screenshot
+  src={c}
+  alt='Phần thử: tệp mẫu HDCT số 1, tệp mẫu BC số 2, Xem bảng đối soát số 3'
+  caption='Thử cấu hình trên tệp mẫu.'
+/>
+
+| Số  | Thành phần            | Làm gì                                                                 |
+| --- | --------------------- | ---------------------------------------------------------------------- |
+| 1   | Tệp mẫu bên trái      | Chọn một tệp mẫu cho bên trái (nút ghi tên tệp sau khi chọn).          |
+| 2   | Tệp mẫu bên phải      | Chọn một tệp mẫu cho bên phải.                                         |
+| 3   | **Xem bảng đối soát** | Dựng bảng đối soát từ hai tệp mẫu, để kiểm tra cấu hình trước khi lưu. |
+
+<Aside>Thử trên tệp mẫu chỉ để xem, không lưu kết quả nào.</Aside>

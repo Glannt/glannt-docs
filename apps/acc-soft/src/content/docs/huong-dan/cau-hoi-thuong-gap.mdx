@@ -1,0 +1,75 @@
+---
+title: Câu hỏi thường gặp
+description: Những thắc mắc hay gặp khi dùng acc-soft.
+sidebar:
+  order: 6
+sources:
+  - acc-soft-user-guide-facts.md §1, §3.3–3.6, §7
+  - spec.md §1.1, §5.2, §12.2; AGENTS.md §3, §8
+---
+
+## Dữ liệu và an toàn
+
+**App có sửa tệp Excel của tôi không?**
+
+Không. Tệp chỉ được đọc. Hộp chạy ghi rõ: "Tệp chỉ được đọc, không bị sửa."
+
+**Dữ liệu có bị gửi lên mạng không?**
+
+Không. Quy trình, cấu hình và các lần chạy lưu trên chính máy của bạn; chân trang ghi **Sổ cục bộ · dữ liệu không rời khỏi máy này**.
+
+**App có sửa dữ liệu trên KiotViet, hay xuất hóa đơn không?**
+
+Không. App chỉ đọc tệp Excel bạn xuất ra và chỉ ra chỗ cần kiểm tra.
+
+## Kết quả
+
+**Một kết quả có nghĩa là có sai sót không?**
+
+Chưa chắc. Mỗi kết quả là **chênh lệch cần kiểm tra** theo quy tắc bạn đã cấu hình, cần xác minh với chứng từ nguồn. Sau khi xem, ghi kết quả xác minh vào chính kết quả đó.
+
+**"Không đủ dữ liệu" khác "Không khớp" thế nào?**
+
+"Không khớp" là có số liệu ở cả hai bên và chúng lệch nhau. "Không đủ dữ liệu" là app không đủ căn cứ để nói khớp hay lệch, ví dụ ô trống hoặc không đọc được.
+
+**Báo cáo chỉ có số tổng, app có chỉ ra hóa đơn nào gây lệch không?**
+
+Không. Khi một bên chỉ có số tổng, app không tự gán chênh lệch cho một hóa đơn cụ thể.
+
+**Một mã chỉ có ở một tệp thì sao?**
+
+Bảng kết quả ghi ở cột **Có ở** là "Chỉ …" kèm tên tệp. Dùng bộ lọc **Chỉ có ở một tệp** để xem riêng các mã này.
+
+**Ô tiền để trống có được tính là 0 không?**
+
+Mặc định thì không: ở bước **Gom nhóm**, một dòng trống khiến tổng thành "chưa biết". Trong phép so của **Cấu hình đối soát** có tùy chọn **Ô trống tính là 0** nếu bạn muốn.
+
+## Quy trình và phiên bản
+
+**Chạy thử khác chạy thật thế nào?**
+
+**Chạy thử** (trong trình sửa) chạy bản đang sửa và không lưu gì. **Chạy v…** (ở màn quy trình) chạy phiên bản đã lưu; kết quả chỉ được giữ khi bạn bấm **Lưu lần đối soát**, hoặc bật sẵn **Luôn lưu khi chạy**.
+
+**Tại sao nút Lưu bị tắt?**
+
+Lý do hiện ngay trên nút và trong khung **Thuộc tính**. Thường là sơ đồ còn lỗi (bấm nhãn số lỗi, ví dụ **2 lỗi**, để xem từng lỗi), hoặc sơ đồ chưa khác phiên bản đang sửa. Muốn giữ bản đang làm dở thì bấm **Lưu nháp**.
+
+**Tôi bấm Lưu trong hộp cấu hình rồi bấm Hủy ở trình sửa, thay đổi có mất không?**
+
+Không mất. **Lưu** trong hộp khai báo cột, cấu hình đối soát hoặc bộ tiêu chí ghi đè ngay và dùng cho lần chạy sau. **Hủy** ở trình sửa chỉ bỏ các thay đổi trên sơ đồ.
+
+**Làm sao quay về phiên bản cũ?**
+
+Ở thẻ **Phiên bản**, bấm **Khôi phục** ở dòng phiên bản cũ. App tạo một phiên bản mới chép y nguyên bản cũ; không phiên bản nào bị ghi đè hay xóa.
+
+**Có xóa được quy trình không?**
+
+Không. Dùng **Lưu trữ** trong menu **…** để ẩn quy trình khỏi danh sách; các lần chạy cũ vẫn mở được.
+
+**Một hóa đơn có nhiều dòng hàng thì đối soát thế nào?**
+
+Thêm bước **Gom nhóm** sau tệp đó, nhóm theo mã hóa đơn, để mỗi hóa đơn còn một dòng trước khi đối soát. Xem [Làm quen với màn hình](/acc-soft/huong-dan/lam-quen/) và phần ví dụ trong mục lục.
+
+**Có xuất kết quả ra Excel được không?**
+
+Phiên bản hiện tại chưa có nút xuất.

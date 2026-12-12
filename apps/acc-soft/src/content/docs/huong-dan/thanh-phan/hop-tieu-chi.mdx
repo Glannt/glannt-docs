@@ -1,0 +1,88 @@
+---
+title: Hộp Bộ tiêu chí kiểm tra
+description: Tạo tiêu chí đúng / sai trên từng dòng và ghép thành quy tắc.
+sidebar:
+  order: 10
+sources:
+  - acc-soft-user-guide-facts.md §3.3f
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/thanh-phan/hop-tieu-chi-1-tong-the.webp';
+import b from '~/assets/shots/vi-du/7-2-tieu-chi.webp';
+import c from '~/assets/shots/vi-du/7-3-quy-tac.webp';
+import d from '~/assets/shots/vi-du/7-4-xem-ket-qua.webp';
+
+Cách mở: chọn bước **Kiểm tra**, bấm **Bộ tiêu chí…**. Bước này cần nối đúng một nguồn: một Tệp Excel đã khai báo cột (hoặc Lọc bảng / Gom nhóm), hoặc một bước Đối soát đã có cấu hình. Cũng mở được từ [Cài đặt](/acc-soft/huong-dan/su-dung/cai-dat/).
+
+Đầu hộp có **Bộ tiêu chí** (chọn bộ đã lưu hoặc tạo mới), **Tên bộ tiêu chí** và **Mã lưu**. Mỗi dòng của bảng vào được xét riêng; muốn xét theo đơn thì thêm bước Gom nhóm trước bước này.
+
+## Hai bước: tiêu chí rồi quy tắc
+
+<Screenshot
+  src={a}
+  alt='Hộp Bộ tiêu chí: 1. Tiêu chí số 1, Thêm tiêu chí số 2, 2. Quy tắc số 3, Thêm quy tắc số 4'
+  caption='Hộp Bộ tiêu chí kiểm tra.'
+/>
+
+| Số  | Thành phần        | Làm gì                                                                                                        |
+| --- | ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| 1   | **1. Tiêu chí**   | Các câu hỏi đúng / sai trên từng dòng, ví dụ "Tên hàng có chứa SALE".                                         |
+| 2   | **Thêm tiêu chí** | Mở hộp **Thêm tiêu chí**. Tối đa 50 tiêu chí.                                                                 |
+| 3   | **2. Quy tắc**    | Ghép tiêu chí thành câu kiểm tra. Dòng không thỏa quy tắc thì app báo để người xem kiểm tra lại.              |
+| 4   | **Thêm quy tắc**  | Mở hộp **Thêm quy tắc** (cần có tiêu chí trước). Quy tắc trên được xét trước; kéo ⠿ hoặc ↑ / ↓ để đổi thứ tự. |
+
+## Hộp Thêm tiêu chí
+
+<Screenshot
+  src={b}
+  alt='Hộp Thêm tiêu chí: Tên tiêu chí số 1, cột số 2, phép số 3, Thêm số 4'
+  caption='Hộp Thêm tiêu chí.'
+/>
+
+| Số  | Thành phần          | Làm gì                                                                                             |
+| --- | ------------------- | -------------------------------------------------------------------------------------------------- |
+| 1   | **Tên tiêu chí**    | Tên dễ hiểu, ví dụ "Sau giảm giá bị lệch".                                                         |
+| 2   | Cột (vế trái)       | Cột cần xét.                                                                                       |
+| 3   | **Phép** và vế phải | Ví dụ **bằng**, **lớn hơn**, **có chứa**, **là một trong**, **trống**… rồi giá trị hoặc cột để so. |
+| 4   | **Thêm**            | Thêm tiêu chí vào bộ.                                                                              |
+
+Ô **Ô trống** chọn cách xử lý ô trống: **không xác định (dừng, báo lỗi)**, **tính là sai** hoặc **tính là đúng**.
+
+## Hộp Thêm quy tắc
+
+<Screenshot
+  src={c}
+  alt='Hộp Thêm quy tắc: Tên quy tắc số 1, Mức độ số 2, Câu báo số 3, Thêm số 4'
+  caption='Hộp Thêm quy tắc.'
+/>
+
+| Số  | Thành phần                | Làm gì                                                                       |
+| --- | ------------------------- | ---------------------------------------------------------------------------- |
+| 1   | **Tên quy tắc**           | Tên hiện trong danh sách kết quả.                                            |
+| 2   | **Mức độ khi không đạt**  | **Lỗi**, **Cảnh báo** hoặc **Thông tin**.                                    |
+| 3   | **Câu báo khi không đạt** | Câu hiện cho người xem. Viết trung tính, ví dụ "Chênh lệch cần kiểm tra: …". |
+| 4   | **Thêm**                  | Thêm quy tắc vào bộ.                                                         |
+
+Một quy tắc đọc là: **Nếu** [tiêu chí] đúng **thì** [tiêu chí] **phải đúng** (hoặc **phải sai**); **ngược lại thì** …
+
+- **phải đúng**: tiêu chí sai thì báo.
+- **phải sai**: tiêu chí đúng thì báo.
+- Bỏ trống **Nếu**: áp dụng cho mọi dòng ("Luôn luôn").
+- Nhiều điều kiện nối bằng **VÀ** / **HOẶC**; VÀ được xét trước HOẶC.
+
+## Xem trước trên tệp mẫu
+
+<Screenshot
+  src={d}
+  alt='Phần xem trước: Xem kết quả số 1, Lưu số 2'
+  caption='Xem trước bộ tiêu chí trên tệp mẫu.'
+/>
+
+Chọn tệp mẫu rồi bấm **Xem kết quả** (1). Mỗi dòng ghi **Đạt**, **Không đạt**, hoặc **Dừng, báo chỗ lỗi** (ô không xác định). Bấm **Lưu** (2) để lưu bộ tiêu chí; lưu ghi đè bộ này, không tạo phiên bản.
+
+<Aside type='caution'>
+  Bộ tiêu chí dạng cũ chỉ xem được. Bấm **Tạo bản mới theo cách mới** để chép
+  sang dạng tiêu chí và quy tắc rồi sửa.
+</Aside>

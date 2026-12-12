@@ -1,0 +1,51 @@
+---
+title: Danh sách quy trình
+description: Màn đầu tiên khi mở app, liệt kê các quy trình.
+sidebar:
+  order: 2
+---
+
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/thanh-phan/danh-sach-1-tong-the.webp';
+import b from '~/assets/shots/thanh-phan/danh-sach-2-da-luu-tru.webp';
+import c from '~/assets/shots/thanh-phan/danh-sach-3-quy-trinh-moi.webp';
+
+Một **quy trình** là chuỗi bước app làm mỗi lần chạy: đọc tệp Excel, gom, đối soát, kiểm tra. Danh sách là nơi tạo và mở quy trình.
+
+<Screenshot
+  src={a}
+  alt='Danh sách quy trình, chín thành phần được đánh số'
+  caption='Danh sách quy trình.'
+/>
+
+| Số  | Thành phần             | Làm gì                                                  |
+| --- | ---------------------- | ------------------------------------------------------- |
+| 1   | Tiêu đề **Quy trình**  | Cho biết bạn đang ở danh sách.                          |
+| 2   | **Quy trình mới**      | Tạo quy trình mới (xem ảnh cuối trang).                 |
+| 3   | Ô **Tìm quy trình**    | Tìm theo tên hoặc mã.                                   |
+| 4   | Thẻ quy trình          | Bấm để mở quy trình.                                    |
+| 5   | **Mã**                 | Mã của quy trình, không đổi khi đổi tên.                |
+| 6   | **Phiên bản mới nhất** | Phiên bản đã lưu gần nhất (v1, v2…), hoặc **Chưa lưu**. |
+| 7   | **Lần chạy gần nhất**  | Ngày giờ lần chạy gần nhất, hoặc **Chưa chạy**.         |
+| 8   | Nhãn kết quả           | Kết quả lần chạy gần nhất, ví dụ **Hoàn tất**.          |
+| 9   | **Số lần chạy**        | Tổng số lần chạy đã lưu.                                |
+
+## Quy trình đã lưu trữ
+
+Khi có quy trình đã lưu trữ, ô **Hiện quy trình đã lưu trữ** (1) xuất hiện. Bật nó để thấy các quy trình đó, mang nhãn **Đã lưu trữ** (2).
+
+<Screenshot
+  src={b}
+  alt='Ô Hiện quy trình đã lưu trữ số 1, nhãn Đã lưu trữ số 2'
+  caption='Hiện quy trình đã lưu trữ.'
+/>
+
+## Tạo quy trình mới
+
+Bấm **Quy trình mới**. Gõ tên vào ô **Tên quy trình mới** (1), bấm **Tạo và mở sơ đồ** (2) để mở trình sửa, hoặc **Hủy** (3). Quy trình chỉ được tạo thật khi bạn bấm **Lưu** trong trình sửa.
+
+<Screenshot
+  src={c}
+  alt='Ô Tên quy trình mới số 1, Tạo và mở sơ đồ số 2, Hủy số 3'
+  caption='Tạo quy trình mới.'
+/>

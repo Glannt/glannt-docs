@@ -2,7 +2,8 @@
 // Takes the guide screenshots of a project from its running browser preview,
 // as listed in apps/<slug>/shots.config.mjs, into apps/<slug>/src/assets/shots/.
 // Uses the installed Chrome (no browser download).
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -61,9 +62,9 @@ function checkConfig(config) {
   const dup = files.find((f, i) => files.indexOf(f) !== i);
   if (dup) throw new Error(`Two shots write ${dup}`);
   for (const f of files) {
-    if (!/^[a-z0-9-]+\/[a-z0-9-]+\.png$/.test(f)) {
+    if (!/^[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(f)) {
       throw new Error(
-        `Shot file "${f}" must look like <trang>/<so-buoc-mo-ta>.png`,
+        `Shot file "${f}" must look like <trang>/<so-buoc-mo-ta>.webp`,
       );
     }
   }
@@ -81,12 +82,25 @@ async function main() {
   const { default: config } = await import(
     pathToFileURL(join(app, 'shots.config.mjs')).href
   );
+  // Shot lists: one module per page group in apps/<slug>/shots/; _*.mjs are helpers.
+  config.shots = [];
+  const lists = (await readdir(join(app, 'shots')))
+    .filter((f) => f.endsWith('.mjs') && !f.startsWith('_'))
+    .sort();
+  for (const f of lists) {
+    const { default: list } = await import(
+      pathToFileURL(join(app, 'shots', f)).href
+    );
+    config.shots.push(...list);
+  }
   checkConfig(config);
   const baseUrl = values.url ?? config.baseUrl;
   const shots = config.shots.filter(
     (s) => !values.only || s.file.includes(values.only),
   );
 
+  // sharp is already a dependency of every docs app (Astro images).
+  const sharp = createRequire(join(app, 'package.json'))('sharp');
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     for (const shot of shots) {
@@ -102,11 +116,13 @@ async function main() {
       if (config.hideCss) await page.addStyleTag({ content: config.hideCss });
       const targets = (await shot.steps(page)) ?? [];
       await page.evaluate(() => document.fonts.ready);
+      if (config.beforeShot) await config.beforeShot(page);
       await mark(page, targets);
       const path = join(app, 'src', 'assets', 'shots', shot.file);
       await mkdir(dirname(path), { recursive: true });
       const clip = shot.clip ? await shot.clip(page) : undefined;
-      await (clip ?? page).screenshot({ path, animations: 'disabled' });
+      const png = await (clip ?? page).screenshot({ animations: 'disabled' });
+      await sharp(png).webp({ lossless: true }).toFile(path);
       console.log(`✓ ${shot.file}`);
       await context.close();
     }

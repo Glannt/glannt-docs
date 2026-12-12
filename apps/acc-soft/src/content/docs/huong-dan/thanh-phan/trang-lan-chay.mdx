@@ -1,0 +1,63 @@
+---
+title: Trang lần chạy
+description: Sơ đồ của lần chạy, bảng kết quả theo đơn và danh sách kết quả.
+sidebar:
+  order: 12
+sources:
+  - acc-soft-user-guide-facts.md §2.12, §3.6
+---
+
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/su-dung/mo-lai-3-chay-lai.webp';
+import b from '~/assets/shots/su-dung/ket-qua-1-bang-theo-don.webp';
+import c from '~/assets/shots/su-dung/ket-qua-5-danh-sach.webp';
+
+Cách mở: nút **Lần chạy** ở thẻ Sơ đồ, nút **Mở** ở thẻ Lịch sử, hoặc **Xem và xác minh kết quả** ngay sau khi lưu. Ảnh minh họa từ lần chạy mẫu, dữ liệu giả.
+
+## Đầu trang
+
+<Screenshot
+  src={a}
+  alt='Đầu trang lần chạy: dòng thông tin số 1, Chạy lại số 2'
+  caption='Đầu trang lần chạy.'
+/>
+
+| Số  | Thành phần     | Làm gì                                                                    |
+| --- | -------------- | ------------------------------------------------------------------------- |
+| 1   | Dòng thông tin | Phiên bản, ngày bán, cách chạy (Bấm chạy / Chạy lại) và từng tệp đã dùng. |
+| 2   | **Chạy lại**   | Chạy lại với đúng phiên bản và tệp lần này đã dùng.                       |
+
+Bên trái là sơ đồ của lần chạy: bấm một bước để xem bước đó chạy ra sao (**Chạy xong**, **Lỗi**, **Bỏ qua**, **Thiếu dữ liệu**) và vì sao. Kéo vạch giữa để đổi độ rộng hai khung. Esc để thoát toàn màn hình hoặc bỏ chọn bước.
+
+## Bảng kết quả theo đơn
+
+<Screenshot
+  src={b}
+  alt='Bảng kết quả theo đơn: đếm đơn lệch số 1, ô tìm số 2, Bộ lọc số 3, ô chênh lệch số 4'
+  caption='Bảng kết quả theo đơn.'
+/>
+
+| Số  | Thành phần                      | Làm gì                                                  |
+| --- | ------------------------------- | ------------------------------------------------------- |
+| 1   | **Đơn lệch (có ít nhất một ✗)** | Số mã có ít nhất một phép so lệch.                      |
+| 2   | Ô **Tìm mã, giá trị…**          | Tìm theo mã hoặc số tiền.                               |
+| 3   | **Bộ lọc**                      | Chỉ đơn lệch, chỉ có ở một tệp, mã trùng, theo phép so. |
+| 4   | Ô chênh lệch                    | Chênh lệch của một phép so = bên trái − bên phải.       |
+
+Bấm một dòng để xem tệp, trang, dòng nguồn ở cả hai bên. Ý nghĩa cột **Kết quả**: xem [Đọc kết quả](/acc-soft/huong-dan/su-dung/doc-ket-qua/).
+
+## Danh sách kết quả lần chạy
+
+<Screenshot
+  src={c}
+  alt='Danh sách kết quả: ô đếm số 1, ô tìm số 2, Bộ lọc số 3'
+  caption='Danh sách kết quả lần chạy.'
+/>
+
+| Số  | Thành phần        | Làm gì                                              |
+| --- | ----------------- | --------------------------------------------------- |
+| 1   | Ô đếm             | **Lỗi cần xử lý**, **Thông tin**, **Tổng kết quả**. |
+| 2   | Ô **Tìm kết quả** | Tìm theo mã, quy tắc, nội dung.                     |
+| 3   | **Bộ lọc**        | Chỉ lỗi, theo quy tắc, theo trạng thái xác minh.    |
+
+Bấm một dòng để mở [Hộp chi tiết kết quả](/acc-soft/huong-dan/thanh-phan/hop-xac-minh/).

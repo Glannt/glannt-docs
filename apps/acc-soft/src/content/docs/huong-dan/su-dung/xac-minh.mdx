@@ -1,0 +1,79 @@
+---
+title: Xác minh một kết quả
+description: Ghi trạng thái và ghi chú cho một kết quả sau khi kiểm tra chứng từ nguồn.
+sidebar:
+  order: 3
+sources:
+  - acc-soft-user-guide-facts.md §2.13
+  - spec.md FR-REVIEW-002, FR-REVIEW-003 (giao diện có 4 trạng thái)
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import x1 from '~/assets/shots/su-dung/xac-minh-1-mo-ket-qua.webp';
+import x2 from '~/assets/shots/su-dung/xac-minh-2-chi-tiet.webp';
+import x3 from '~/assets/shots/su-dung/xac-minh-3-ghi-chu.webp';
+import x4 from '~/assets/shots/su-dung/xac-minh-4-lich-su.webp';
+
+**Làm xong trang này:** kết quả có trạng thái xác minh và ghi chú lý do, ai xem lại cũng biết đã xử lý thế nào.
+
+**Trước khi bắt đầu:** đang mở trang lần chạy (xem [Đọc kết quả](/acc-soft/huong-dan/su-dung/doc-ket-qua/)), và đã kiểm tra chứng từ nguồn của kết quả cần xác minh.
+
+Ảnh minh họa từ lần chạy mẫu, dữ liệu giả.
+
+## Bốn trạng thái xác minh
+
+- **Mới phát hiện**: chưa ai xem.
+- **Đang xác minh**: đang kiểm tra.
+- **Đã xử lý**: đã kiểm tra và xử lý xong (ví dụ đã sửa trên KiotViet). Bắt buộc ghi chú.
+- **Không phải sai lệch**: đã kiểm tra, chênh lệch có lý do hợp lệ. Bắt buộc ghi chú.
+
+## Các bước
+
+<Steps>
+
+1. Trong danh sách **Kết quả lần chạy**, bấm vào dòng cần xác minh (1).
+
+   <Screenshot
+     src={x1}
+     alt='Danh sách kết quả lần chạy, một dòng được khoanh số 1'
+     caption='Mở một kết quả.'
+   />
+
+2. Hộp chi tiết mở ra. Phần trên (1) cho biết quy tắc nào báo, nguồn (tệp, trang, dòng), ngày bán và chênh lệch. Ô **Chuyển trạng thái** (2) để đổi trạng thái.
+
+   <Screenshot
+     src={x2}
+     alt='Hộp chi tiết kết quả: thông tin kết quả số 1, ô Chuyển trạng thái số 2'
+     caption='Chi tiết một kết quả.'
+   />
+
+3. Chọn trạng thái mới (1). Gõ **Ghi chú** (2): lý do và cách đã xử lý, ví dụ "Đã đối chiếu bản gốc, sửa trên KiotViet". Bấm **Lưu xác minh** (3).
+
+   <Screenshot
+     src={x3}
+     alt='Chọn trạng thái số 1, ô Ghi chú số 2, nút Lưu xác minh số 3'
+     caption='Ghi trạng thái và ghi chú.'
+   />
+
+4. Trạng thái mới hiện ở đầu hộp (1). Phần lịch sử (2) ghi mỗi lần đổi, dạng "A → B", kèm thời gian và ghi chú. Bấm **Đóng** để quay lại.
+
+   <Screenshot
+     src={x4}
+     alt='Nhãn trạng thái mới số 1, lịch sử xác minh số 2'
+     caption='Lịch sử xác minh.'
+   />
+
+</Steps>
+
+## Kết quả mong đợi
+
+Cột **Xác minh** trong danh sách kết quả hiện trạng thái mới. Lọc **Trạng thái xác minh** để xem những kết quả còn chưa xử lý.
+
+## Lỗi thường gặp
+
+| Thông báo                                                                | Cách xử lý                               |
+| ------------------------------------------------------------------------ | ---------------------------------------- |
+| Cần ghi chú lý do khi chuyển sang "Đã xử lý" hoặc "Không phải sai lệch". | Gõ ghi chú rồi bấm lại **Lưu xác minh**. |
+
+Xác minh không sửa tệp nguồn hay kết quả của lần chạy; nó chỉ ghi lại việc bạn đã kiểm tra.

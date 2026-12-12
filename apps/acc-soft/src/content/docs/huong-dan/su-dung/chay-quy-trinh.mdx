@@ -1,0 +1,81 @@
+---
+title: Chạy quy trình và lưu lần chạy
+description: Chạy một phiên bản quy trình cho một ngày bán, rồi lưu kết quả để xem lại và xác minh.
+sidebar:
+  order: 1
+sources:
+  - acc-soft-user-guide-facts.md §2.11, §3.5
+  - spec.md WF-FR-003; CR-023 §3.2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import s1 from '~/assets/shots/su-dung/chay-1-nut-chay.webp';
+import s2 from '~/assets/shots/su-dung/chay-2-ngay-ban-chon-tep.webp';
+import s3 from '~/assets/shots/su-dung/chay-3-chay.webp';
+
+**Làm xong trang này:** bạn có một lần chạy đã lưu cho ngày bán, xem và xác minh được ở thẻ **Lịch sử**.
+
+**Trước khi bắt đầu:** quy trình đã có ít nhất một phiên bản đã lưu (v1). Bạn đã xuất từ KiotViet các tệp Excel mà quy trình cần, ví dụ tệp hóa đơn chi tiết và báo cáo cuối ngày của ngày đó.
+
+## Các bước
+
+<Steps>
+
+1. Mở quy trình từ danh sách. Bấm **Chạy v1…** (1) ở góc trên bên phải. Số sau chữ "v" là phiên bản sẽ chạy.
+
+   <Screenshot
+     src={s1}
+     alt='Màn quy trình, nút Chạy v1… được khoanh số 1'
+     caption='Nút chạy phiên bản đang dùng.'
+   />
+
+2. Hộp **Chạy quy trình** mở ra. Chọn **Ngày bán** (1). Với mỗi bước Tệp Excel của quy trình có một dòng; bấm **Chọn tệp…** (2), (3) ở từng dòng và chọn đúng tệp cho dòng đó.
+
+   <Screenshot
+     src={s2}
+     alt='Hộp Chạy quy trình: ô Ngày bán số 1, hai nút Chọn tệp số 2 và 3'
+     caption='Chọn ngày bán và tệp cho từng bước Tệp Excel.'
+   />
+
+3. Kiểm tra tên tệp hiện trên từng dòng. Muốn xem app đọc tệp thế nào thì bấm **Xem chi tiết** (1). Bật **Luôn lưu khi chạy** (2) nếu muốn mỗi lần chạy đều được lưu ngay. Bấm **Chạy** (3).
+
+   <Screenshot
+     src={s3}
+     alt='Hộp chạy đã chọn tệp: Xem chi tiết số 1, Luôn lưu khi chạy số 2, nút Chạy số 3'
+     caption='Sẵn sàng chạy.'
+   />
+
+4. Khi chạy xong, hộp hiện tóm tắt và bảng kết quả. Nếu chưa bật **Luôn lưu khi chạy**, hộp ghi **Chưa lưu**: bấm **Lưu lần đối soát** để giữ kết quả. Đóng hộp mà chưa lưu thì kết quả mất.
+
+5. Sau khi lưu, hộp ghi "Đã lưu lần chạy ngày …". Bấm **Xem và xác minh kết quả** để mở trang lần chạy (xem [Đọc kết quả](/acc-soft/huong-dan/su-dung/doc-ket-qua/)).
+
+</Steps>
+
+<Aside type='caution'>
+  Lần chạy được lưu ghi lại dấu vân tay (mã SHA-256) của từng tệp. Nếu tệp đã bị
+  sửa sau khi chạy, app từ chối lưu: chạy lại với tệp hiện tại.
+</Aside>
+
+## Chạy thử khác chạy thật
+
+|               | Chạy thử                                 | Chạy thật                                                             |
+| ------------- | ---------------------------------------- | --------------------------------------------------------------------- |
+| Nút           | **Chạy thử** trong trình sửa             | **Chạy v1…** ở màn quy trình                                          |
+| Chạy bản nào  | Bản đang sửa, chưa lưu                   | Phiên bản đã lưu                                                      |
+| Sơ đồ còn lỗi | Không chạy được                          | —                                                                     |
+| Lưu kết quả   | Không bao giờ; không ghi vào **Lịch sử** | Khi bấm **Lưu lần đối soát**, hoặc ngay nếu bật **Luôn lưu khi chạy** |
+
+## Kết quả mong đợi
+
+- Không có chênh lệch: hộp ghi **✓ Không phát hiện sai sót** — "Mọi bước chạy xong, không có chênh lệch nào theo quy tắc đã cấu hình."
+- Có chênh lệch: dòng tóm tắt "Chạy xong mọi bước · n kết quả" và bảng các kết quả (Mức, Quy tắc, Bản ghi, Nguồn, Nội dung).
+
+## Lỗi thường gặp
+
+| Thông báo                                          | Cách xử lý                                                                                                     |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Chưa chọn tệp                                      | Một bước Tệp Excel chưa có tệp. Bấm **Chọn tệp…** ở dòng đó.                                                   |
+| Không đọc được tệp                                 | Tệp đang mở trong Excel, bị hỏng hoặc không phải tệp Excel. Đóng Excel rồi chọn lại tệp.                       |
+| Có bước không chạy · Bước "…": lỗi / thiếu dữ liệu | Bấm bước đó trên sơ đồ kết quả để xem lý do. Thường do chọn nhầm tệp cho bước, hoặc tệp thiếu cột đã khai báo. |
+| Không chạy được                                    | Đọc lý do ngay dưới dòng thông báo. Nếu sơ đồ còn lỗi, bấm **Sửa** để xem danh sách lỗi.                       |

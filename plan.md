@@ -57,7 +57,7 @@ glannt-docs/
 │     ├─ astro.config.mjs  # dùng preset từ packages/theme
 │     └─ src/
 │        ├─ content/docs/huong-dan/*.mdx
-│        └─ assets/shots/<trang>/<bước>.png
+│        └─ assets/shots/<trang>/<bước>.webp
 ├─ packages/
 │  └─ theme/               # dùng chung cho mọi app
 │     ├─ starlight.ts      # preset Starlight: locale vi, logo, header, footer, customCss
@@ -134,7 +134,9 @@ Mỗi mục từ 3 đến 6 trở đi dựng lại đúng quy trình v6 từng b
 - Khoanh vị trí cần bấm: `mark()` vẽ viền đỏ + số thứ tự lên phần tử trước khi chụp. Ô có thể chứa dữ liệu nhạy cảm thì che lại.
 - Cỡ cố định 1280×800, `deviceScaleFactor: 2` cho ảnh nét; giao diện sáng. Trang hiển thị ảnh bằng `<Screenshot>`, bấm để phóng to.
 - **Ảnh được commit** vào glannt-docs (repo công khai), nên chỉ được chứa dữ liệu giả.
-- Quy trình v6 thật chưa có trong dữ liệu mẫu (Đ2): trước mắt các trang dùng quy trình mẫu có sẵn trong bản xem trước.
+- Kịch bản chụp: `apps/<slug>/shots/*.mjs` (tệp bắt đầu bằng `_` là hàm dùng chung), mỗi tệp một nhóm trang. `shots.config.mjs` có `beforeShot` chạy trước mỗi ảnh: ẩn chữ chỉ bản xem trước mới có và làm mờ các mã có thể lấy từ tệp thật.
+- Ví dụ đầu–cuối (`vi-du-hdct-bc`) dựng một quy trình mới từ đầu trong bản xem trước. Bản xem trước không đọc được tệp Excel thật, nên ảnh kết quả chạy lấy từ lần chạy mẫu và ghi rõ "ảnh minh họa từ lần chạy mẫu". Cấu hình đối soát và bộ tiêu chí trong ví dụ chép theo mẫu `hdct-bc-theo-don` đi kèm app.
+- Quy trình v6 thật chưa có trong dữ liệu mẫu (Đ2).
 - Chưa chụp trong CI của glannt-docs, vì CI cần đọc repo acc-soft riêng tư. Có thể làm sau, cùng lúc với tài liệu kỹ thuật.
 
 ## 7. Build, deploy, preview, domain

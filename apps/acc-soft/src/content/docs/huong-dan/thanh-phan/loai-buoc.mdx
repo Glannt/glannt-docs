@@ -1,0 +1,43 @@
+---
+title: Các loại bước
+description: Mỗi loại bước trên sơ đồ làm gì, nhận và gửi dữ liệu gì.
+sidebar:
+  order: 6
+sources:
+  - acc-soft-user-guide-facts.md §3.2 (cổng), §3.3, §3.3g (bước cũ)
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/thanh-phan/loai-buoc-1-tren-so-do.webp';
+
+<Screenshot
+  src={a}
+  alt='Sơ đồ mẫu, các loại bước được đánh số 1 đến 7'
+  caption='Các loại bước trên sơ đồ của quy trình mẫu.'
+/>
+
+| Số  | Bước                 | Làm gì                                                                                           | Nhận                                  | Gửi                             |
+| --- | -------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------- | ------------------------------- |
+| 1   | **Bấm chạy**         | Điểm bắt đầu: quy trình chạy khi bạn bấm **Chạy** và chọn tệp. Không cần cấu hình.               | —                                     | Tín hiệu                        |
+| 2   | **Tệp Excel**        | Đọc một tệp Excel theo khai báo cột. Mỗi lần chạy, bạn chọn tệp cho từng bước Tệp Excel.         | Tín hiệu                              | Bảng từ tệp Excel               |
+| 3   | **Gom nhóm**         | Gom các dòng cùng mã thành một dòng, ví dụ các dòng hàng của một hóa đơn thành một dòng hóa đơn. | Một bảng                              | Bảng đã gom                     |
+| 4   | **Đối soát**         | Ghép hai bảng theo cột khóa và so các cột tiền; ra bảng đối soát mỗi mã một dòng.                | Bảng bên trái + bảng bên phải         | Bảng đối soát; Kết quả đối soát |
+| 5   | **Kiểm tra**         | Xét từng dòng của một bảng theo bộ tiêu chí; dòng không đạt thành kết quả cần xem.               | Đúng một bảng, hoặc một bảng đối soát | Kết quả đối soát                |
+| 6   | **Gộp kết quả**      | Bước cũ, chỉ còn ở phiên bản cũ.                                                                 | —                                     | —                               |
+| 7   | **Lưu lần đối soát** | Bước cũ, chỉ còn ở phiên bản cũ.                                                                 | —                                     | —                               |
+
+Ngoài ra còn bước **Lọc bảng** (nhóm Bảng): giữ một số cột và chỉ giữ những dòng có giá trị cho trước, ví dụ chỉ dòng "Hóa đơn". Nhận một bảng, gửi một bảng. Không có trong ảnh trên.
+
+<Aside>
+  **Gộp kết quả** và **Lưu lần đối soát** không còn trong danh mục bước. App tự
+  gom kết quả của mọi bước và lưu khi bạn lưu lần chạy, nên quy trình mới không
+  cần hai bước này.
+</Aside>
+
+Mỗi bước có hộp cấu hình riêng:
+
+- Tệp Excel: [Hộp Khai báo cột](/acc-soft/huong-dan/thanh-phan/hop-khai-bao-cot/)
+- Lọc bảng và Gom nhóm: [Hộp Lọc bảng và Gom nhóm](/acc-soft/huong-dan/thanh-phan/hop-loc-gom/)
+- Đối soát: [Hộp Cấu hình đối soát](/acc-soft/huong-dan/thanh-phan/hop-doi-soat/)
+- Kiểm tra: [Hộp Bộ tiêu chí kiểm tra](/acc-soft/huong-dan/thanh-phan/hop-tieu-chi/)

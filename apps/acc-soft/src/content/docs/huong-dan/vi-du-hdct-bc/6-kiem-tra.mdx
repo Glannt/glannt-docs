@@ -1,0 +1,63 @@
+---
+title: 6. Kiểm tra đơn lệch
+description: Thêm bước Kiểm tra với bộ tiêu chí báo các đơn có phép so Sau giảm giá bị lệch.
+sidebar:
+  order: 6
+sources:
+  - seeds/hdct-bc-theo-don.json → criteria_sets.lech_hdct_bc (rút gọn còn một tiêu chí)
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/vi-du/7-1-mo-bo-tieu-chi.webp';
+import b from '~/assets/shots/vi-du/7-2-tieu-chi.webp';
+import c from '~/assets/shots/vi-du/7-3-quy-tac.webp';
+import d from '~/assets/shots/vi-du/7-4-xem-ket-qua.webp';
+
+**Làm xong phần này:** bước Kiểm tra đọc bảng đối soát và báo mức **Cảnh báo** cho mỗi đơn có phép so "Sau giảm giá" lệch.
+
+<Steps>
+
+1. Ở dòng **Kiểm tra** bấm **Thêm**. Nối **Đối soát** với bước này: chọn bước Đối soát, ô **Nối tới…** của cổng **Bảng đối soát** chọn **Kiểm tra · Bảng đối soát**, bấm **Nối**. App tự mở hộp **Bộ tiêu chí kiểm tra**. Gõ **Tên bộ tiêu chí** "Đơn lệch giữa HDCT và BC" (1), rồi bấm **Thêm tiêu chí** (2).
+
+   <Screenshot
+     src={a}
+     alt='Ô Tên bộ tiêu chí số 1, nút Thêm tiêu chí số 2'
+     caption='Hộp Bộ tiêu chí kiểm tra.'
+   />
+
+2. Trong hộp **Thêm tiêu chí**: **Tên tiêu chí** "Sau giảm giá bị lệch" (1). Cột chọn **Sau giảm giá · kết quả** (2). **Phép** chọn **là một trong** (3) và đánh dấu **Lệch**. Bấm **Thêm** (4).
+
+   <Screenshot
+     src={b}
+     alt='Tên tiêu chí số 1, cột Sau giảm giá kết quả số 2, phép là một trong số 3, Thêm số 4'
+     caption='Tiêu chí: Sau giảm giá bị lệch.'
+   />
+
+3. Bấm **Thêm quy tắc**. **Tên quy tắc** "Đơn lệch giữa HDCT và BC" (1), **Mức độ khi không đạt** chọn **Cảnh báo** (2). Bỏ trống **Nếu** (quy tắc áp dụng cho mọi đơn). Ở **Thì**, chọn tiêu chí "Sau giảm giá bị lệch" và **phải sai — Không đạt khi tiêu chí đúng**. Gõ câu báo (3), ví dụ "Chênh lệch cần kiểm tra: Tổng tiền hàng − Giảm giá hóa đơn + Thu khác của đơn khác Thực thu + Ghi nợ". Bấm **Thêm** (4).
+
+   <Screenshot
+     src={c}
+     alt='Tên quy tắc số 1, mức Cảnh báo số 2, câu báo số 3, Thêm số 4'
+     caption='Quy tắc: Sau giảm giá bị lệch thì báo.'
+   />
+
+4. Ở **Xem trước trên tệp mẫu**, chọn hai tệp mẫu rồi bấm **Xem kết quả** (1). Mỗi đơn ghi **Đạt** hoặc **Không đạt** kèm câu báo. Bấm **Lưu** (2).
+
+   <Screenshot
+     src={d}
+     alt='Xem kết quả số 1, Lưu số 2'
+     caption='Xem trước bộ tiêu chí, rồi lưu.'
+   />
+
+</Steps>
+
+Quy tắc đọc là: "Luôn luôn thì Sau giảm giá bị lệch phải sai". Đơn nào có phép so Sau giảm giá lệch thì tiêu chí đúng, quy tắc không đạt, app báo.
+
+<Aside>
+  Bộ mẫu đi kèm app còn một tiêu chí nữa: báo cả đơn **chỉ có ở một tệp**. Ví dụ
+  này bỏ qua cho gọn. Đơn chỉ có ở một tệp vẫn hiện trong bảng kết quả theo đơn
+  với kết quả **Không đủ dữ liệu**.
+</Aside>
+
+Giải thích từng ô: xem [Hộp Bộ tiêu chí kiểm tra](/acc-soft/huong-dan/thanh-phan/hop-tieu-chi/).

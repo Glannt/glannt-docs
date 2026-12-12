@@ -1,0 +1,109 @@
+---
+title: Đọc kết quả
+description: Đọc bảng kết quả theo đơn và danh sách kết quả của một lần chạy.
+sidebar:
+  order: 2
+sources:
+  - acc-soft-user-guide-facts.md §2.12, §3.6
+  - spec.md §9.1, §9.3; AGENTS.md §7, §8
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import k1 from '~/assets/shots/su-dung/ket-qua-1-bang-theo-don.webp';
+import k2 from '~/assets/shots/su-dung/ket-qua-2-cot-ket-qua.webp';
+import k3 from '~/assets/shots/su-dung/ket-qua-3-bo-loc.webp';
+import k4 from '~/assets/shots/su-dung/ket-qua-4-dong-nguon.webp';
+import k5 from '~/assets/shots/su-dung/ket-qua-5-danh-sach.webp';
+import k6 from '~/assets/shots/su-dung/ket-qua-6-loc-danh-sach.webp';
+
+**Làm xong trang này:** bạn biết đơn nào lệch, lệch bao nhiêu, nằm ở dòng nào của tệp nào, để kiểm tra lại với chứng từ nguồn.
+
+**Trước khi bắt đầu:** đã có một lần chạy được lưu. Mở nó bằng **Xem và xác minh kết quả** ngay sau khi chạy, hoặc từ thẻ **Lịch sử** (xem [Mở lại lần chạy cũ](/acc-soft/huong-dan/su-dung/mo-lai-lan-chay/)).
+
+Ảnh trong trang là ảnh minh họa từ lần chạy mẫu, dữ liệu giả.
+
+## Bảng kết quả theo đơn
+
+Bảng này có khi quy trình có bước **Đối soát**: mỗi mã (ví dụ mỗi mã hóa đơn) một dòng, hai tệp đặt cạnh nhau.
+
+<Steps>
+
+1. Nhìn dòng đếm **Đơn lệch (có ít nhất một ✗)** (1) để biết có bao nhiêu mã cần xem. Gõ mã hoặc số tiền vào ô **Tìm mã, giá trị…** (2) để tìm nhanh. Nút **Bộ lọc** (3) để lọc. Ô (4) là chênh lệch của một phép so: số bên trái trừ số bên phải.
+
+   <Screenshot
+     src={k1}
+     alt='Bảng kết quả theo đơn: dòng đếm đơn lệch số 1, ô tìm số 2, Bộ lọc số 3, ô chênh lệch số 4'
+     caption='Bảng kết quả theo đơn.'
+   />
+
+2. Kéo bảng sang phải tới cột **Kết quả** (1). Mỗi dòng có một trong bốn kết quả, kèm màu và ký hiệu:
+
+   - **Khớp hết** (✓): mọi phép so đều bằng nhau.
+   - **Khớp một phần**: có phép so khớp, có phép so lệch.
+   - **Không khớp** (✗): phép so lệch.
+   - **Không đủ dữ liệu** (?): thiếu số liệu để so, ví dụ mã chỉ có ở một tệp hoặc ô trống. Đây không phải là lệch.
+
+   <Screenshot
+     src={k2}
+     alt='Cột Kết quả của bảng kết quả theo đơn được khoanh số 1'
+     caption='Cột Kết quả.'
+   />
+
+3. Bấm **Bộ lọc** và bật những gì muốn xem riêng: **Chỉ đơn lệch** (1), **Chỉ có ở một tệp** (2), **Mã trùng** (3) (một mã có nhiều dòng trong cùng tệp), hoặc chọn một **Phép so** (4). Nút đổi thành "Bộ lọc (1 đang bật)" để nhắc bạn đang lọc.
+
+   <Screenshot
+     src={k3}
+     alt='Bảng chọn Bộ lọc: Chỉ đơn lệch số 1, Chỉ có ở một tệp số 2, Mã trùng số 3, Phép so số 4'
+     caption='Bộ lọc của bảng kết quả.'
+   />
+
+4. Bấm vào một dòng (1). Bên dưới hiện tệp, trang và số dòng nguồn ở cả hai tệp (2). Mở đúng tệp Excel đó, tới đúng dòng đó để kiểm tra.
+
+   <Screenshot
+     src={k4}
+     alt='Một dòng được chọn số 1, khung nguồn hai bên số 2'
+     caption='Xem dòng nguồn của một mã.'
+   />
+
+</Steps>
+
+## Danh sách kết quả lần chạy
+
+Dưới bảng là danh sách **Kết quả lần chạy**: mỗi dòng một kết quả theo quy tắc bạn đã cấu hình.
+
+<Steps>
+
+1. Các ô số (1) đếm **Lỗi cần xử lý**, **Thông tin** (thiếu dữ liệu, cần xem thêm) và **Tổng kết quả**. Ô **Tìm kết quả** (2) tìm theo mã, quy tắc, nội dung. Nút **Bộ lọc** (3) để lọc.
+
+   <Screenshot
+     src={k5}
+     alt='Danh sách kết quả lần chạy: ô số 1, ô tìm số 2, Bộ lọc số 3'
+     caption='Danh sách kết quả lần chạy.'
+   />
+
+2. Trong **Bộ lọc**: **Chỉ lỗi** (1) để chỉ xem mức Lỗi, chọn một **Quy tắc** (2), hoặc lọc theo **Trạng thái xác minh** (3), ví dụ chỉ xem những kết quả còn **Mới phát hiện**.
+
+   <Screenshot
+     src={k6}
+     alt='Bộ lọc danh sách kết quả: Chỉ lỗi số 1, Quy tắc số 2, Trạng thái xác minh số 3'
+     caption='Lọc danh sách kết quả.'
+   />
+
+3. Bấm một dòng để mở chi tiết và xác minh: xem [Xác minh một kết quả](/acc-soft/huong-dan/su-dung/xac-minh/).
+
+</Steps>
+
+<Aside>
+  Mỗi kết quả là **chênh lệch cần kiểm tra** theo quy tắc bạn đã cấu hình, không
+  phải kết luận. Mức **Lỗi**, **Cảnh báo**, **Thông tin** là mức bạn chọn khi
+  tạo quy tắc.
+</Aside>
+
+## Lỗi thường gặp
+
+| Thông báo                                                           | Cách xử lý                                                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Không có mã nào theo bộ lọc này.                                    | Tắt bớt bộ lọc.                                                                                        |
+| Lần chạy này không lưu được lần đối soát nên không có bảng kết quả. | Lần chạy đó không giữ bảng đối soát. Chạy lại ngày bán đó và bấm **Lưu lần đối soát**.                 |
+| Dòng trống hoặc không hợp lệ ở cột khóa, không ghép: …              | Các dòng này thiếu mã ở cột khóa nên không vào bảng. Mở tệp nguồn ở các dòng được liệt kê để kiểm tra. |

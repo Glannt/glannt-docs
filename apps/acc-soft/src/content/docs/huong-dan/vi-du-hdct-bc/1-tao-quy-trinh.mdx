@@ -1,0 +1,44 @@
+---
+title: 1. Tạo quy trình mới
+description: Đặt tên và mở trình sửa sơ đồ cho quy trình mới.
+sidebar:
+  order: 1
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/vi-du/2-1-quy-trinh-moi.webp';
+import b from '~/assets/shots/vi-du/2-2-dat-ten.webp';
+import c from '~/assets/shots/vi-du/2-3-trinh-sua.webp';
+
+**Làm xong phần này:** trình sửa sơ đồ mở ra với một bước **Bấm chạy**.
+
+<Steps>
+
+1. Mở Sổ Cái. Ở danh sách **Quy trình**, bấm **Quy trình mới** (1) ở góc trên bên phải.
+
+   <Screenshot
+     src={a}
+     alt='Danh sách quy trình, nút Quy trình mới số 1'
+     caption='Bấm Quy trình mới.'
+   />
+
+2. Gõ tên vào ô **Tên quy trình mới** (1), ví dụ "Đối soát HĐCT với Báo cáo cuối ngày". Bấm **Tạo và mở sơ đồ** (2).
+
+   <Screenshot
+     src={b}
+     alt='Ô Tên quy trình mới số 1, nút Tạo và mở sơ đồ số 2'
+     caption='Đặt tên quy trình.'
+   />
+
+3. Trình sửa mở ra với ba vùng: **Danh mục bước** bên trái (1), **sơ đồ** ở giữa (2) đã có sẵn bước **Bấm chạy**, và khung **Thuộc tính** bên phải (3).
+
+   <Screenshot
+     src={c}
+     alt='Trình sửa: Danh mục bước số 1, sơ đồ số 2, khung Thuộc tính số 3'
+     caption='Trình sửa của quy trình mới.'
+   />
+
+</Steps>
+
+Quy trình chưa được lưu cho tới khi bạn bấm **Lưu** ở phần 7. Bấm **Hủy** lúc này thì không lưu gì. Giải thích từng nút của trình sửa: xem [Trình sửa sơ đồ](/acc-soft/huong-dan/thanh-phan/trinh-sua/).

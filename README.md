@@ -49,7 +49,7 @@ Lệnh này chép `templates/project/` sang `apps/<slug>/` và thêm dự án v�
 ```mdx
 import { Steps } from '@astrojs/starlight/components';
 import Screenshot from '@glannt/theme/components/Screenshot.astro';
-import buoc1 from '~/assets/shots/tao-quy-trinh/1-nut-tao.png';
+import buoc1 from '~/assets/shots/tao-quy-trinh/1-nut-tao.webp';
 
 <Steps>
 

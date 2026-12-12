@@ -1,0 +1,80 @@
+---
+title: Tổng quan ví dụ
+description: Dựng từ đầu một quy trình đối soát tệp Hóa đơn chi tiết với Báo cáo cuối ngày của KiotViet, rồi chạy và đọc kết quả.
+sidebar:
+  order: 0
+sources:
+  - seeds/hdct-bc-theo-don.json (cấu hình mẫu đi kèm app)
+  - acc-soft-user-guide-facts.md §3.1–3.5
+---
+
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import done from '~/assets/shots/vi-du/8-2-da-luu-v1.webp';
+
+Ví dụ này dựng một quy trình **mới hoàn toàn**, từng bước một, mỗi thao tác một ảnh. Làm xong, bạn có quy trình như ảnh dưới: mỗi ngày chọn hai tệp, bấm chạy, app chỉ ra đơn nào có số tiền giữa hai tệp không khớp.
+
+<Screenshot
+  src={done}
+  alt='Sơ đồ quy trình hoàn chỉnh: Bấm chạy, hai Tệp Excel, Gom nhóm, Đối soát, Kiểm tra'
+  caption='Quy trình làm xong trong ví dụ này.'
+/>
+
+## Quy trình này làm gì
+
+1. Đọc tệp **Hóa đơn chi tiết** (mỗi dòng là một dòng hàng của hóa đơn).
+2. Đọc tệp **Báo cáo cuối ngày**, chỉ giữ dòng hóa đơn (mã bắt đầu bằng HD).
+3. **Gom** các dòng hàng của Hóa đơn chi tiết thành một dòng mỗi hóa đơn.
+4. **Đối soát** hai tệp theo mã hóa đơn, so hai phép tính tiền.
+5. **Kiểm tra** bảng đối soát: đơn nào lệch thì báo để người xem kiểm tra lại.
+
+## Chuẩn bị
+
+- Sổ Cái đã cài và mở được (xem [Tải, cài đặt và đăng nhập](/acc-soft/huong-dan/tai-va-cai-dat/)).
+- Hai tệp xuất từ KiotViet **cùng một ngày bán**: tệp Hóa đơn chi tiết (.xlsx) và tệp Báo cáo cuối ngày (.xls). Dùng một ngày ít đơn để thử trước.
+- Khoảng 20 phút.
+
+<Aside
+  type='caution'
+  title='Phép so trong ví dụ'
+>
+  Hai phép so tiền lấy theo cấu hình mẫu "HDCT ↔ BC theo đơn" đi kèm app. Trước
+  khi dùng kết quả cho công việc thật, người phụ trách kế toán cần xác nhận phép
+  so phù hợp với cách cửa hàng ghi sổ.
+</Aside>
+
+<Aside title='Về ảnh trong ví dụ'>
+  Ảnh chụp từ bản xem trước, dữ liệu giả; tên tệp và số tiền chỉ để minh họa.
+  Bảng kết quả trong ảnh có thể khác bảng bạn thấy với tệp thật.
+</Aside>
+
+## Các phần
+
+<LinkCard
+  title='1. Tạo quy trình mới'
+  href='/acc-soft/huong-dan/vi-du-hdct-bc/1-tao-quy-trinh/'
+/>
+<LinkCard
+  title='2. Thêm tệp Hóa đơn chi tiết'
+  href='/acc-soft/huong-dan/vi-du-hdct-bc/2-tep-hoa-don-chi-tiet/'
+/>
+<LinkCard
+  title='3. Thêm tệp Báo cáo cuối ngày'
+  href='/acc-soft/huong-dan/vi-du-hdct-bc/3-tep-bao-cao-cuoi-ngay/'
+/>
+<LinkCard
+  title='4. Gom dòng hàng theo hóa đơn'
+  href='/acc-soft/huong-dan/vi-du-hdct-bc/4-gom-nhom/'
+/>
+<LinkCard
+  title='5. Đối soát hai tệp'
+  href='/acc-soft/huong-dan/vi-du-hdct-bc/5-doi-soat/'
+/>
+<LinkCard
+  title='6. Kiểm tra đơn lệch'
+  href='/acc-soft/huong-dan/vi-du-hdct-bc/6-kiem-tra/'
+/>
+<LinkCard
+  title='7. Lưu, chạy và đọc kết quả'
+  href='/acc-soft/huong-dan/vi-du-hdct-bc/7-luu-va-chay/'
+/>

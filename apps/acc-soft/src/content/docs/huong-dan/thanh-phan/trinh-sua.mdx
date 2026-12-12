@@ -1,0 +1,124 @@
+---
+title: Trình sửa sơ đồ
+description: Thanh lưu, danh mục bước, sơ đồ và khung Thuộc tính của trình sửa.
+sidebar:
+  order: 5
+sources:
+  - acc-soft-user-guide-facts.md §2.5, §3.2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/thanh-phan/trinh-sua-1-thanh-luu.webp';
+import b from '~/assets/shots/thanh-phan/trinh-sua-2-ba-vung.webp';
+import c from '~/assets/shots/thanh-phan/trinh-sua-3-buoc-va-day.webp';
+import d from '~/assets/shots/thanh-phan/trinh-sua-4-thuoc-tinh-buoc.webp';
+import e from '~/assets/shots/thanh-phan/trinh-sua-6-kiem-tra-so-do.webp';
+import f from '~/assets/shots/thanh-phan/trinh-sua-7-ban-nhap.webp';
+
+Trình sửa mở khi bạn tạo quy trình mới, hoặc bấm **Sửa** / **Tạo phiên bản mới** ở màn quy trình.
+
+## Thanh trên
+
+<Screenshot
+  src={a}
+  alt='Thanh trên của trình sửa, mười bốn thành phần được đánh số'
+  caption='Thanh trên của trình sửa.'
+/>
+
+| Số  | Thành phần                   | Làm gì                                                                                         |
+| --- | ---------------------------- | ---------------------------------------------------------------------------------------------- |
+| 1   | Tên quy trình                | Tên đang sửa.                                                                                  |
+| 2   | Nút bút **Sửa tên và mô tả** | Mở hộp **Tên và mô tả**. Tên và mô tả lưu cùng sơ đồ khi bấm Lưu nháp hoặc Lưu.                |
+| 3   | **Sửa v…**                   | Phiên bản đang sửa. Quy trình mới ghi "Quy trình mới, chưa lưu".                               |
+| 4   | Nút trạng thái               | **Hợp lệ** khi sơ đồ không còn lỗi, hoặc nhãn đỏ ghi số lỗi. Bấm để mở hộp **Kiểm tra sơ đồ**. |
+| 5   | **Hoàn tác**                 | Bỏ thao tác vừa làm (Ctrl+Z).                                                                  |
+| 6   | **Làm lại**                  | Làm lại thao tác vừa hoàn tác (Ctrl+Y).                                                        |
+| 7   | **Giải thích**               | Mở hộp **Cách sửa sơ đồ**: cách thêm, nối, di chuyển, phím tắt.                                |
+| 8   | **Kỹ thuật**                 | Hiện thêm mã kỹ thuật.                                                                         |
+| 9   | **Ghi chú cho phiên bản**    | Ghi chú ngắn, hiện cạnh số phiên bản, ví dụ "Thêm phép so sau giảm giá".                       |
+| 10  | **Chạy thử**                 | Chạy bản đang sửa với tệp bạn chọn, không lưu gì. Sơ đồ còn lỗi thì không chạy thử được.       |
+| 11  | **Lưu nháp**                 | Giữ bản đang sửa để làm tiếp sau; còn lỗi vẫn lưu được. Không dùng khi chạy.                   |
+| 12  | **Lưu**                      | Quy trình mới: tạo v1. Quy trình đã có: ghi đè phiên bản đang sửa. Cần sơ đồ hết lỗi.          |
+| 13  | **Tạo phiên bản mới**        | Lưu thành phiên bản kế tiếp; phiên bản cũ giữ nguyên.                                          |
+| 14  | **Hủy**                      | Thoát, không lưu thay đổi từ lần lưu gần nhất.                                                 |
+
+Chi tiết từng cách lưu: xem [Sửa quy trình: phiên bản và bản nháp](/acc-soft/huong-dan/su-dung/sua-quy-trinh/).
+
+## Ba vùng làm việc
+
+<Screenshot
+  src={b}
+  alt='Trình sửa: Danh mục bước số 1, nút Thêm số 2, Thu gọn danh mục số 3, sơ đồ số 4, thu phóng số 5, Thuộc tính số 6'
+  caption='Ba vùng của trình sửa.'
+/>
+
+| Số  | Thành phần                | Làm gì                                                                                                       |
+| --- | ------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 1   | **Danh mục bước**         | Các loại bước, chia nhóm Kích hoạt, Nguồn dữ liệu, Đối soát, Kiểm tra, Bảng. Kéo một bước vào sơ đồ để thêm. |
+| 2   | **Thêm**                  | Thêm bước vào giữa sơ đồ (thay cho kéo thả).                                                                 |
+| 3   | **Thu gọn danh mục bước** | Ẩn danh mục để có thêm chỗ.                                                                                  |
+| 4   | Sơ đồ đang sửa            | Nơi đặt và nối các bước. Kéo chỗ trống để di chuyển sơ đồ.                                                   |
+| 5   | Thu phóng                 | Thu nhỏ, phóng to, **Vừa khung** (Ctrl+0), toàn màn hình. Ctrl + lăn chuột cũng thu phóng được.              |
+| 6   | **Thuộc tính**            | Bấm một bước hoặc một đường nối để xem và sửa ở đây.                                                         |
+
+## Bước và đường nối
+
+<Screenshot
+  src={c}
+  alt='Sơ đồ: bước Bấm chạy số 1, chấm cổng số 2, dây nối số 3, bước Tệp Excel số 4, bước có lỗi số 5, nhãn Có lỗi số 6, nút trạng thái số 7'
+  caption='Bước và đường nối trên sơ đồ.'
+/>
+
+| Số  | Thành phần      | Làm gì                                                                                                                           |
+| --- | --------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Một bước        | Mỗi khung là một bước. Dòng nhỏ phía trên là nhóm (Kích hoạt, Nguồn dữ liệu…), dòng đậm là tên bước.                             |
+| 2   | Chấm cổng ra    | Chấm bên phải: kéo từ đây tới bước khác để nối. Chấm bên trái là cổng vào.                                                       |
+| 3   | Đường nối       | Dây mang dữ liệu từ bước này sang bước kia. Chỉ nối được khi cùng loại dữ liệu.                                                  |
+| 4   | Nhãn cấu hình   | Dưới tên bước Tệp Excel, Đối soát, Kiểm tra là tên cấu hình đang dùng, hoặc nhắc **Chưa khai báo cột** / **Chưa chọn cấu hình**. |
+| 5   | Bước còn lỗi    | Khung viền đỏ: bước chưa đủ điều kiện, ví dụ chưa nối cổng vào.                                                                  |
+| 6   | Nhãn **Có lỗi** | Bấm bước để đọc lỗi ở khung Thuộc tính.                                                                                          |
+| 7   | Nút trạng thái  | Tổng số lỗi của sơ đồ.                                                                                                           |
+
+<Aside title='Phím tắt'>
+  Tab tới từng bước, phím mũi tên để dời (giữ Shift dời xa hơn), Delete để xóa
+  bước, Ctrl+Z / Ctrl+Y hoàn tác / làm lại.
+</Aside>
+
+## Khung Thuộc tính của một bước
+
+<Screenshot
+  src={d}
+  alt='Khung Thuộc tính của bước Đối soát, bảy thành phần được đánh số'
+  caption='Khung Thuộc tính khi chọn bước Đối soát.'
+/>
+
+| Số  | Thành phần       | Làm gì                                                                                                                                |
+| --- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Nút cấu hình     | Mở hộp cấu hình của bước: **Khai báo cột…**, **Chọn cột và dòng…**, **Chọn cách gom…**, **Cấu hình đối soát…** hoặc **Bộ tiêu chí…**. |
+| 2   | **Nhận dữ liệu** | Các cổng vào: loại dữ liệu, có bắt buộc không, đang nối từ bước nào.                                                                  |
+| 3   | **Gỡ**           | Gỡ đường nối vào cổng đó.                                                                                                             |
+| 4   | **Gửi dữ liệu**  | Các cổng ra và bước đang nhận.                                                                                                        |
+| 5   | Ô **Nối tới…**   | Chọn bước nhận để nối mà không cần kéo dây.                                                                                           |
+| 6   | **Nối**          | Nối tới bước đã chọn ở ô (5).                                                                                                         |
+| 7   | **Xóa bước này** | Xóa bước khỏi sơ đồ.                                                                                                                  |
+
+## Hộp Kiểm tra sơ đồ
+
+Bấm nút trạng thái để mở. Hộp (1) liệt kê từng lỗi, ví dụ "Cổng “Tín hiệu” của bước “Tệp Excel” chưa nối." Sơ đồ hết lỗi thì hộp ghi không có lỗi.
+
+<Screenshot
+  src={e}
+  alt='Hộp Kiểm tra sơ đồ được khoanh số 1'
+  caption='Hộp Kiểm tra sơ đồ.'
+/>
+
+## Khi có bản nháp
+
+Sau khi bấm **Lưu nháp**: nút trạng thái (1) vẫn báo lỗi nếu còn, **Lưu** (2) chỉ bấm được khi hết lỗi, **Bỏ bản nháp** (3) xuất hiện, và dòng cuối khung Thuộc tính (4) ghi giờ lưu nháp.
+
+<Screenshot
+  src={f}
+  alt='Nút trạng thái số 1, Lưu số 2, Bỏ bản nháp số 3, dòng giờ lưu nháp số 4'
+  caption='Trình sửa khi có bản nháp.'
+/>

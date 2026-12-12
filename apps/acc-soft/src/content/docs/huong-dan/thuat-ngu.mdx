@@ -1,0 +1,38 @@
+---
+title: Thuật ngữ
+description: Các từ trên giao diện acc-soft và nghĩa của chúng.
+sidebar:
+  order: 7
+sources:
+  - acc-soft-user-guide-facts.md §4
+  - spec.md WF-FR-001…015, FR-REVIEW-001…004
+---
+
+Các từ dưới đây viết đúng như trên giao diện.
+
+| Từ                                   | Nghĩa                                                                                                                          |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Quy trình**                        | Chuỗi các bước app làm mỗi lần chạy: đọc tệp, lọc, gom, đối soát, kiểm tra. Có tên, mã và các phiên bản.                       |
+| **Bước**                             | Một ô trên sơ đồ, làm một việc: **Bấm chạy**, **Tệp Excel**, **Lọc bảng**, **Gom nhóm**, **Đối soát**, **Kiểm tra**.           |
+| **Đường nối**                        | Dây chuyển dữ liệu từ bước này sang bước kia. Chỉ nối được hai cổng cùng loại dữ liệu.                                         |
+| **Danh mục bước**                    | Danh sách các bước bên trái trình sửa, để kéo hoặc **Thêm** vào sơ đồ.                                                         |
+| **Phiên bản** (v1, v2…)              | Một bản đã lưu của sơ đồ. Chỉ **Tạo phiên bản mới** mới tạo thêm; phiên bản không bị xóa.                                      |
+| **Bản nháp**                         | Bản đang sửa được giữ tạm bằng **Lưu nháp**. Không dùng khi chạy.                                                              |
+| **Khai báo cột**                     | Cách đọc một loại tệp Excel: tên, mã ngắn, cách đọc, các cột và kiểu của từng cột.                                             |
+| **Mã ngắn**                          | Mã 1–10 chữ in hoa hoặc số đặt cho một loại tệp, ví dụ HDCT, BC.                                                               |
+| **Cột khóa**                         | Cột dùng để ghép hai tệp với nhau, ví dụ mã hóa đơn.                                                                           |
+| **Cấu hình đối soát**                | Cách ghép hai tệp và các phép so giữa chúng.                                                                                   |
+| **Phép so**                          | So tổng các cột bên trái với tổng các cột bên phải (hoặc so chữ). **Nhóm phép so** gom vài phép so để có kết quả riêng.        |
+| **Bảng đối soát**                    | Kết quả ghép hai tệp, mỗi mã một dòng.                                                                                         |
+| **Bộ tiêu chí**                      | Tập các **tiêu chí** (câu hỏi đúng / sai trên từng dòng) và **quy tắc** (câu "Nếu … thì … ngược lại thì …" ghép các tiêu chí). |
+| **Mức độ**                           | **Lỗi**, **Cảnh báo** hoặc **Thông tin**, do bạn chọn cho từng quy tắc.                                                        |
+| **Chạy thử**                         | Chạy bản đang sửa trên tệp thật, không lưu kết quả, không ghi vào Lịch sử.                                                     |
+| **Lần chạy**                         | Một lần chạy một phiên bản quy trình cho một ngày bán.                                                                         |
+| **Lưu lần đối soát**                 | Ghi kết quả của lần chạy để xem lại và xác minh sau.                                                                           |
+| **Chạy lại**                         | Chạy lại một lần cũ với đúng phiên bản, cấu hình và tệp đã dùng.                                                               |
+| **Kết quả**                          | Một dòng cần người xem kiểm tra lại. Không phải kết luận.                                                                      |
+| **Không đủ dữ liệu / Thiếu dữ liệu** | App không đủ căn cứ để nói khớp hay lệch. Khác với lệch.                                                                       |
+| **Xác minh**                         | Ghi trạng thái (**Mới phát hiện**, **Đang xác minh**, **Đã xử lý**, **Không phải sai lệch**) và ghi chú cho một kết quả.       |
+| **Lưu trữ**                          | Ẩn quy trình khỏi danh sách. Không xóa; mở lại bằng **Hiện lại**.                                                              |
+| **Kỹ thuật**                         | Nút hiện thêm mã bước, mã lỗi. Không thay đổi dữ liệu.                                                                         |
+| **Quy tắc do bạn tạo**               | Nhãn trên mọi kết quả: kết quả theo cấu hình của bạn, không phải quy tắc kế toán đã được duyệt sẵn.                            |

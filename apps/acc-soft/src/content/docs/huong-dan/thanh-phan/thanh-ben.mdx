@@ -1,0 +1,49 @@
+---
+title: Thanh bên
+description: Thanh điều hướng bên trái của Sổ Cái.
+sidebar:
+  order: 1
+---
+
+import Screenshot from '@glannt/theme/components/Screenshot.astro';
+import a from '~/assets/shots/thanh-phan/thanh-ben-1-tong-the.webp';
+import b from '~/assets/shots/thanh-phan/thanh-ben-2-menu-tai-khoan.webp';
+import c from '~/assets/shots/thanh-phan/thanh-ben-3-thu-gon.webp';
+
+Thanh bên luôn hiện ở cạnh trái, ở mọi màn hình.
+
+<Screenshot
+  src={a}
+  alt='Thanh bên, bảy thành phần được đánh số'
+  caption='Thanh bên.'
+/>
+
+| Số  | Thành phần                                     | Làm gì                                                                                 |
+| --- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 1   | Tên app **Rà soát hóa đơn**                    | Cho biết bạn đang ở Sổ Cái.                                                            |
+| 2   | Nút **Thu gọn thanh bên**                      | Thu thanh bên lại chỉ còn biểu tượng, để có thêm chỗ cho sơ đồ.                        |
+| 3   | **Quy trình**                                  | Mở danh sách quy trình.                                                                |
+| 4   | **Cài đặt**                                    | Mở Cài đặt: cấu hình đối soát và bộ tiêu chí dùng chung.                               |
+| 5   | **Người dùng cục bộ**                          | Menu tài khoản. Hiện app chưa có đăng nhập; mọi việc ghi dưới tên "Người dùng cục bộ". |
+| 6   | **Sổ cục bộ · dữ liệu không rời khỏi máy này** | Nhắc rằng dữ liệu chỉ lưu trên máy này, không gửi đi đâu.                              |
+| 7   | **UTC+7 · VND**                                | Múi giờ và đơn vị tiền app dùng khi đọc ngày và số tiền.                               |
+
+## Menu tài khoản
+
+Bấm **Người dùng cục bộ** (5). Menu có một mục **Cài đặt** (1), giống nút Cài đặt ở thanh bên.
+
+<Screenshot
+  src={b}
+  alt='Menu tài khoản, mục Cài đặt số 1'
+  caption='Menu tài khoản.'
+/>
+
+## Thanh bên thu gọn
+
+Khi đã thu gọn, bấm **Mở rộng thanh bên** (1) để mở lại.
+
+<Screenshot
+  src={c}
+  alt='Thanh bên thu gọn, nút Mở rộng thanh bên số 1'
+  caption='Thanh bên thu gọn.'
+/>
