@@ -1,0 +1,72 @@
+---
+title: Cài đặt
+description: Chạy PortableSoftwareHub lần đầu, đăng nhập, rồi cài phần mềm từ trang Ứng dụng.
+sidebar:
+  order: 2
+sources:
+  - PortableSoftwareHub app/src/config.rs (thư mục cấu hình, PortableHub mặc định)
+  - PortableSoftwareHub app/ui/pages/apps.slint, app/ui/components/app-tile.slint, app/ui/pages/app-detail.slint
+  - PortableSoftwareHub app/src/application/portal/install.rs (luồng cài)
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Làm xong trang này:** hub chạy được, bạn đã đăng nhập, và đã cài một phần mềm.
+
+## Chạy hub lần đầu
+
+Hub chạy thẳng từ tệp `portable-software-hub.exe`, không cần trình cài đặt.
+
+<Steps>
+
+1. Chép `portable-software-hub.exe` vào một thư mục cố định, ví dụ `Documents\PortableSoftwareHub`. Tránh để ở thư mục **Downloads** vì dễ bị xóa nhầm.
+
+2. Bấm đúp vào tệp để mở. Lần đầu, hub mở ở giữa màn hình. Các lần sau hub nhớ kích thước và vị trí cửa sổ.
+
+3. Màn hình **Trang chủ** hiện **Chào mừng đến Portable Software Hub**. Ô **Tình trạng hệ thống** ghi **Hoạt động bình thường** là hub đã sẵn sàng.
+
+</Steps>
+
+Lần chạy đầu, hub tự tạo:
+
+- `%APPDATA%\PortableSoftwareHub\`: cấu hình và dữ liệu của hub.
+- `%USERPROFILE%\PortableHub\`: các thư mục tải về, bộ nhớ đệm, sao lưu, nhật ký. Đổi được ở **Cài đặt** → **Thư mục lưu trữ**, rồi bấm **Lưu cấu hình**. Đường dẫn phải đầy đủ, ví dụ `D:\PortableHub\Downloads`.
+
+## Đăng nhập
+
+<Steps>
+
+1. Bấm **Ứng dụng** ở thanh bên trái.
+
+2. Nhập **Tài khoản** và **Mật khẩu** do người quản trị cấp, rồi bấm **Đăng nhập**.
+
+3. Danh sách **Ứng dụng của bạn** hiện ra. Thanh trên cùng ghi ngày tài khoản **Hết hạn**.
+
+</Steps>
+
+<Aside>
+  Hub chỉ kết nối tới máy chủ cấp phép của Glannt và các địa chỉ có trong tài
+  liệu đã ký. Nếu danh sách trống, tài khoản của bạn chưa được cấp phần mềm nào:
+  hỏi người quản trị.
+</Aside>
+
+## Cài một phần mềm
+
+<Steps>
+
+1. Ở trang **Ứng dụng**, tìm thẻ phần mềm cần cài, ví dụ **Sổ Cái**.
+
+2. Bấm **Cài** trên thẻ, hoặc bấm vào thẻ để mở trang chi tiết rồi bấm **Cài**.
+
+3. Chờ tới khi trạng thái hết **Đang xử lý…**. Hub tải bộ cài, kiểm tra rồi cài tự động, không hiện thêm cửa sổ nào. Không đóng hub trong lúc này.
+
+4. Khi xong, thẻ ghi **Đã cài** kèm số phiên bản và có nút **Mở**.
+
+</Steps>
+
+Trên trang chi tiết, mục **Thông tin** cho biết **Phiên bản đã cài**, **Phiên bản mới nhất** và **Thư mục cài đặt** của phần mềm.
+
+<Aside type='note'>
+  Phần mềm được cài cho tài khoản Windows đang dùng, không cần quyền quản trị
+  máy. Người khác đăng nhập Windows trên cùng máy sẽ không thấy phần mềm này.
+</Aside>

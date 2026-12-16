@@ -1,0 +1,64 @@
+---
+title: Câu hỏi thường gặp
+description: Lỗi hay gặp khi đăng nhập, cài, cập nhật, gỡ phần mềm qua PortableSoftwareHub, và cách xử lý.
+sidebar:
+  order: 5
+sources:
+  - PortableSoftwareHub app/src/view_model.rs (thông báo lỗi theo mã)
+  - PortableSoftwareHub app/src/application/portal/install.rs (thông báo khi cài, gỡ)
+  - PortableSoftwareHub app/src/ui_bridge/shell.rs (chặn đóng khi đang xử lý)
+---
+
+## Đăng nhập
+
+**"Sai tài khoản hoặc mật khẩu."**
+Gõ lại, chú ý chữ hoa, chữ thường. Quên mật khẩu thì hỏi người quản trị.
+
+**"Đăng nhập tạm thời bị khóa. Hãy thử lại sau."**
+Bạn đã nhập sai nhiều lần. Chờ một lúc rồi thử lại.
+
+**"Tài khoản đã bị chặn. Hãy liên hệ quản trị viên."**
+Chỉ người quản trị mở lại được tài khoản.
+
+**"Không kết nối được máy chủ cấp phép. Hãy thử lại sau."**
+Kiểm tra Internet. Ở mạng công ty có tường lửa, hỏi bộ phận IT.
+
+**Đăng xuất hub có đăng xuất các phần mềm đang mở không?**
+Không. **Đăng xuất** chỉ xóa phiên đăng nhập của hub.
+
+## Cài và cập nhật
+
+**Danh sách "Ứng dụng của bạn" trống.**
+Tài khoản chưa được cấp phần mềm nào. Hỏi người quản trị.
+
+**"Cài đặt không hoàn tất. Hãy thử lại."**
+Đóng phần mềm đó nếu đang mở, kiểm tra Internet, rồi bấm lại. Lỗi lặp lại thì gửi cho người phụ trách tệp nhật ký `hub.log` trong thư mục `PortableHub\Logs`.
+
+**"Dữ liệu tải về không hợp lệ nên đã bị bỏ qua."**
+Hub phát hiện dữ liệu tải về không đúng chữ ký của Glannt và đã bỏ đi để bảo vệ máy. Bấm **Làm mới** sau ít phút. Lỗi lặp lại thì báo người phụ trách.
+
+**Hub có kiểm tra bộ cài trước khi chạy không?**
+Có. Bộ cài phải khớp mã kiểm tra SHA-256 do Glannt công bố, và chữ ký số (nếu có) không được hỏng. Sai một trong hai, hub không chạy bộ cài.
+
+**Không có nút Cài trên thẻ phần mềm.**
+Phần mềm đó chưa có bộ cài cho Windows, hoặc tài khoản của bạn không có quyền dùng nó.
+
+**Đã có bản mới nhưng hub chưa báo.**
+Bấm **Làm mới** ở thanh trên cùng.
+
+**Phần mềm được cài vào đâu?**
+Mở trang chi tiết của phần mềm, xem dòng **Thư mục cài đặt** trong mục **Thông tin**.
+
+## Gỡ và đóng hub
+
+**"Gỡ cài đặt không hoàn tất. Hãy thử lại."**
+Đóng phần mềm đó rồi thử lại. Vẫn lỗi thì gỡ bằng **Settings** → **Apps** của Windows.
+
+**Không đóng được hub, hiện "Đang xử lý, hãy chờ xong rồi đóng."**
+Hub đang cài, cập nhật hoặc gỡ. Đóng lúc này có thể làm hỏng phần mềm đang cài. Chờ xong rồi đóng.
+
+**Hub có gửi dữ liệu sử dụng đi không?**
+Mặc định là không. Xem **Cài đặt** → **Quyền riêng tư**.
+
+**Lỗi khác dạng "Đã có lỗi (mã). Hãy thử lại."**
+Thử lại một lần. Vẫn lỗi thì gửi mã lỗi và tệp `hub.log` cho người phụ trách.
