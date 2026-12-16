@@ -5,49 +5,59 @@ sidebar:
   order: 3
 ---
 
+import { Aside } from '@astrojs/starlight/components';
 import Screenshot from '@glannt/theme/components/Screenshot.astro';
 import a from '~/assets/shots/thanh-phan/man-quy-trinh-1-thanh-tren.webp';
 import b from '~/assets/shots/thanh-phan/man-quy-trinh-2-menu.webp';
 import c from '~/assets/shots/thanh-phan/man-quy-trinh-3-nhan-ban.webp';
 
-Bấm một quy trình trong danh sách để mở màn này.
+Bấm một quy trình trong danh sách để mở màn này. Trên màn này, dải biểu tượng bên trái ẩn đi để sơ đồ có thêm chỗ.
+
+<Aside type='caution'>
+  Ảnh chụp từ phiên bản trước; giao diện hiện tại có thể khác.
+</Aside>
 
 <Screenshot
   src={a}
-  alt='Thanh trên của màn quy trình, sáu thành phần được đánh số'
+  alt='Thanh trên của màn quy trình'
   caption='Thanh trên của màn quy trình.'
 />
 
-| Số  | Thành phần                 | Làm gì                                                                                                                      |
-| --- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Về danh sách quy trình** | Quay lại danh sách.                                                                                                         |
-| 2   | Tên, mã và trạng thái      | Tên quy trình, mã, và nhãn **Đang dùng** hoặc **Đã lưu trữ**.                                                               |
-| 3   | Các thẻ                    | **Tổng quan**, **Sơ đồ**, **Phiên bản**, **Lịch sử**: xem [Các thẻ của quy trình](/acc-soft/huong-dan/thanh-phan/cac-the/). |
-| 4   | **Kỹ thuật**               | Bật để hiện thêm mã kỹ thuật (mã bước, mã cột). Người dùng thường không cần bật.                                            |
-| 5   | **Chạy v…**                | Chạy phiên bản đang chọn: xem [Hộp Chạy quy trình](/acc-soft/huong-dan/thanh-phan/hop-chay/).                               |
-| 6   | Nút **…**                  | Menu thao tác với quy trình (ảnh dưới).                                                                                     |
+Từ trái sang phải, thanh trên có:
 
-## Menu “…”
+| Thành phần                       | Làm gì                                                                                                                        |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Nút ← **Về danh sách quy trình** | Quay lại danh sách.                                                                                                           |
+| Tên, mã và trạng thái            | Tên quy trình, mã, và nhãn **Đang dùng** hoặc **Đã lưu trữ**.                                                                 |
+| Các thẻ                          | **Tổng quan**, **Sơ đồ**, **Phiên bản**, **Lịch sử**: xem [Các thẻ của quy trình](/acc-soft/huong-dan/thanh-phan/cac-the/).   |
+| **Kỹ thuật**                     | Bật để hiện thêm mã kỹ thuật (mã bước, mã cột). Người dùng thường không cần bật.                                              |
+| Ô **Phiên bản sơ đồ**            | Chọn phiên bản để xem (v1, v2…, kèm ghi chú).                                                                                 |
+| Nút ▶                            | Chạy phiên bản đang chọn (di chuột lên thấy **Chạy v…**): xem [Hộp Chạy quy trình](/acc-soft/huong-dan/thanh-phan/hop-chay/). |
+| Nút **⋯**                        | Menu thao tác với quy trình (ảnh dưới).                                                                                       |
+| Nút tài khoản                    | Menu tài khoản: **Cài đặt**, **Giấy phép**, **Đăng xuất**.                                                                    |
+
+## Menu “⋯”
 
 <Screenshot
   src={b}
-  alt='Menu thao tác: bốn mục được đánh số'
+  alt='Menu thao tác với quy trình'
   caption='Menu thao tác với quy trình.'
 />
 
-| Số  | Mục                               | Làm gì                                                                                    |
-| --- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 1   | **Đổi tên…**                      | Đổi tên quy trình; mã giữ nguyên.                                                         |
-| 2   | **Nhân bản thành quy trình mới…** | Tạo quy trình mới chép sơ đồ của phiên bản đang xem.                                      |
-| 3   | **Tạo phiên bản mới**             | Tạo phiên bản kế tiếp; phiên bản cũ giữ nguyên.                                           |
-| 4   | **Lưu trữ** (hoặc **Hiện lại**)   | Ẩn quy trình khỏi danh sách, không xóa. Quy trình đã lưu trữ thì mục này là **Hiện lại**. |
+| Mục                               | Làm gì                                                                                    |
+| --------------------------------- | ----------------------------------------------------------------------------------------- |
+| **Sửa**                           | Mở trình sửa cho phiên bản đang chọn.                                                     |
+| **Đổi tên…**                      | Đổi tên quy trình; mã giữ nguyên.                                                         |
+| **Nhân bản thành quy trình mới…** | Tạo quy trình mới chép sơ đồ của phiên bản đang xem.                                      |
+| **Tạo phiên bản mới**             | Tạo phiên bản kế tiếp rồi mở trình sửa; phiên bản cũ giữ nguyên.                          |
+| **Lưu trữ** (hoặc **Hiện lại**)   | Ẩn quy trình khỏi danh sách, không xóa. Quy trình đã lưu trữ thì mục này là **Hiện lại**. |
 
 ## Ô đổi tên / nhân bản
 
-Khi chọn **Đổi tên…** hoặc **Nhân bản…**, một ô hiện ngay dưới thanh trên: ô tên (1), nút làm (2) và **Hủy** (3). Khi nhân bản, app gợi ý tên "… (bản sao)".
+Khi chọn **Đổi tên…** hoặc **Nhân bản…**, một ô hiện ngay dưới thanh trên: ô tên, nút làm (**Đổi tên** hoặc **Nhân bản**) và **Hủy**. Ô tên ghi **Tên mới** khi đổi tên, **Tên quy trình mới, sao chép từ v…** khi nhân bản. Khi nhân bản, app gợi ý tên "… (bản sao)".
 
 <Screenshot
   src={c}
-  alt='Ô tên số 1, nút Nhân bản số 2, Hủy số 3'
+  alt='Ô nhân bản quy trình: ô tên, nút Nhân bản, Hủy'
   caption='Ô nhân bản quy trình.'
 />

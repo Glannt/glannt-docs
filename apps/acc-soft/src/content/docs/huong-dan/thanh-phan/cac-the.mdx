@@ -5,6 +5,7 @@ sidebar:
   order: 4
 ---
 
+import { Aside } from '@astrojs/starlight/components';
 import Screenshot from '@glannt/theme/components/Screenshot.astro';
 import a from '~/assets/shots/thanh-phan/the-1-so-do.webp';
 import b from '~/assets/shots/thanh-phan/the-2-lan-chay.webp';
@@ -14,30 +15,24 @@ import e from '~/assets/shots/thanh-phan/the-5-lich-su.webp';
 
 ## Thẻ Sơ đồ
 
-Xem sơ đồ của một phiên bản (chỉ xem, không sửa được ở đây).
+Xem sơ đồ của một phiên bản (chỉ xem, không sửa được ở đây). Chọn phiên bản ở ô **Phiên bản sơ đồ** trên thanh trên. Sửa hoặc tạo phiên bản mới qua menu **⋯**: xem [Màn quy trình](/acc-soft/huong-dan/thanh-phan/man-quy-trinh/).
+
+<Aside type='caution'>
+  Ảnh chụp từ phiên bản trước; giao diện hiện tại có thể khác.
+</Aside>
 
 <Screenshot
   src={a}
-  alt='Thẻ Sơ đồ, sáu thành phần được đánh số'
+  alt='Thẻ Sơ đồ'
   caption='Thẻ Sơ đồ.'
 />
 
-| Số  | Thành phần            | Làm gì                                                            |
-| --- | --------------------- | ----------------------------------------------------------------- |
-| 1   | Ô **Phiên bản sơ đồ** | Chọn phiên bản để xem (v1, v2…, kèm ghi chú).                     |
-| 2   | **Sửa**               | Mở trình sửa cho phiên bản đang chọn.                             |
-| 3   | **Tạo phiên bản mới** | Tạo phiên bản kế tiếp rồi mở trình sửa.                           |
-| 4   | **Lần chạy**          | Số lần chạy và danh sách lần chạy (ảnh dưới).                     |
-| 5   | Thu phóng             | Phóng to, thu nhỏ, **Vừa khung**.                                 |
-| 6   | Khung bên phải        | Bấm một bước trên sơ đồ để xem bước đó làm gì, dùng cấu hình nào. |
+| Thành phần     | Làm gì                                                            |
+| -------------- | ----------------------------------------------------------------- |
+| Thu phóng      | **Thu nhỏ**, **Phóng to**, **Vừa khung**.                         |
+| Khung bên phải | Bấm một bước trên sơ đồ để xem bước đó làm gì, dùng cấu hình nào. |
 
-Bấm **Lần chạy** để mở danh sách. Mỗi dòng (1) ghi ngày bán, giờ chạy, phiên bản, cách chạy và kết quả. Bấm để mở trang lần chạy.
-
-<Screenshot
-  src={b}
-  alt='Danh sách lần chạy, một dòng được khoanh số 1'
-  caption='Danh sách lần chạy.'
-/>
+Thẻ Sơ đồ không có danh sách lần chạy. Mở một lần chạy từ thẻ Lịch sử (xem dưới).
 
 ## Thẻ Tổng quan
 
@@ -60,13 +55,13 @@ Bấm **Lần chạy** để mở danh sách. Mỗi dòng (1) ghi ngày bán, gi
   caption='Thẻ Phiên bản.'
 />
 
-| Số  | Thành phần    | Làm gì                                                                               |
-| --- | ------------- | ------------------------------------------------------------------------------------ |
-| 1   | **Mới nhất**  | Phiên bản đã lưu gần nhất.                                                           |
-| 2   | **Đã lưu**    | Phiên bản cũ hơn. Phiên bản có nháp mang thêm nhãn **Có bản nháp**.                  |
-| 3   | **Xem**       | Mở thẻ Sơ đồ ở phiên bản đó.                                                         |
-| 4   | **Sửa**       | Mở trình sửa cho phiên bản đó.                                                       |
-| 5   | **Khôi phục** | Tạo phiên bản mới chép y nguyên phiên bản cũ. Không ghi đè, không xóa phiên bản nào. |
+| Số  | Thành phần    | Làm gì                                                                                                          |
+| --- | ------------- | --------------------------------------------------------------------------------------------------------------- |
+| 1   | **Mới nhất**  | Phiên bản đã lưu gần nhất.                                                                                      |
+| 2   | **Đã lưu**    | Phiên bản cũ hơn. Phiên bản có nháp mang thêm nhãn **Có bản nháp**.                                             |
+| 3   | **Xem**       | Mở thẻ Sơ đồ ở phiên bản đó.                                                                                    |
+| 4   | **Sửa**       | Chỉ có ở phiên bản mới nhất. Mở trình sửa cho phiên bản đó.                                                     |
+| 5   | **Khôi phục** | Chỉ có ở phiên bản cũ hơn. Tạo phiên bản mới chép y nguyên phiên bản cũ. Không ghi đè, không xóa phiên bản nào. |
 
 ## Thẻ Lịch sử
 

@@ -1,10 +1,11 @@
 ---
 title: Tải, cài đặt và đăng nhập
-description: Cách nhận bản cài, cài app lên máy Windows, mở app lần đầu; đăng nhập bằng tài khoản sẽ có ở phiên bản sau.
+description: Cách nhận bản cài, cài app lên máy Windows và đăng nhập lần đầu bằng tài khoản được cấp.
 sidebar:
   order: 1
 sources:
-  - acc-soft CR-020 §3.5, §3.6, Q-20.5, Q-20.15 (APPROVED 12/12/2026, chưa có giao diện)
+  - acc-soft CR-020 v3 (đăng nhập bằng mã tài khoản + mật khẩu, máy chủ kiểm tra)
+  - acc-soft apps/desktop/src/components/LoginScreen.tsx, components/Sidebar.tsx, lib/license.ts
   - acc-soft tauri.conf.json (productName, identifier, version 0.2.0)
   - acc-soft-user-guide-facts.md §2.1
 ---
@@ -13,9 +14,9 @@ import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 import Screenshot from '@glannt/theme/components/Screenshot.astro';
 import danhSach from '~/assets/shots/lam-quen/1-danh-sach-quy-trinh.webp';
 
-**Làm xong trang này:** app đã nằm trên máy của bạn và mở được tới màn hình **Quy trình**.
+**Làm xong trang này:** app đã nằm trên máy của bạn, bạn đã đăng nhập và mở được tới màn hình **Quy trình**.
 
-**Trước khi bắt đầu:** một máy tính Windows, và quyền cài phần mềm trên máy đó (nếu máy của công ty, hỏi bộ phận IT).
+**Trước khi bắt đầu:** một máy tính Windows có mạng, quyền cài phần mềm trên máy đó (nếu máy của công ty, hỏi bộ phận IT), và **mã tài khoản** cùng **mật khẩu** do quản trị viên cấp.
 
 ## Nhận bản cài
 
@@ -38,33 +39,47 @@ import danhSach from '~/assets/shots/lam-quen/1-danh-sach-quy-trinh.webp';
 
 </Steps>
 
-## Mở app lần đầu
+## Đăng nhập lần đầu
 
-Phiên bản hiện tại **không có đăng nhập**. App mở thẳng vào màn hình **Quy trình**; menu tài khoản ở góc dưới thanh bên ghi **Người dùng cục bộ**.
+<Steps>
+
+1. Mở app. Màn hình **Đăng nhập** hiện ra.
+
+2. Nhập **Mã tài khoản** và **Mật khẩu** do quản trị viên cấp, rồi bấm **Đăng nhập**. Máy cần có mạng ở bước này.
+
+3. App mở màn hình **Quy trình**. Menu tài khoản ở thanh bên ghi tên của bạn.
+
+</Steps>
 
 <Screenshot
   src={danhSach}
-  alt='Màn hình Quy trình, màn hình đầu tiên khi mở app'
-  caption='Màn hình đầu tiên khi mở app.'
+  alt='Màn hình Quy trình, màn hình đầu tiên sau khi đăng nhập'
+  caption='Màn hình đầu tiên sau khi đăng nhập. Ảnh chụp từ phiên bản trước; thanh bên hiện tại khác.'
 />
 
-Dữ liệu của bạn (quy trình, cấu hình, các lần chạy) nằm trên chính máy này: chân trang ghi **Sổ cục bộ · dữ liệu không rời khỏi máy này**. Tệp Excel bạn chọn khi chạy chỉ được đọc, không bị sửa.
+Thông báo có thể gặp khi đăng nhập:
+
+| Thông báo                                                   | Cách xử lý                                           |
+| ----------------------------------------------------------- | ---------------------------------------------------- |
+| Mã tài khoản hoặc mật khẩu không đúng.                      | Gõ lại; quên mật khẩu thì nhờ quản trị viên đặt lại. |
+| Tài khoản tạm khóa do đăng nhập sai nhiều lần. Thử lại sau. | Chờ một lúc rồi thử lại.                             |
+| Tài khoản đang bị chặn. Liên hệ quản trị viên.              | Liên hệ quản trị viên.                               |
+| Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.      | Kiểm tra mạng.                                       |
+
+## Dữ liệu của bạn ở đâu
+
+Quy trình, cấu hình và các lần chạy nằm trên chính máy này: chân trang ghi **Sổ cục bộ · dữ liệu không rời khỏi máy này**. Tệp Excel bạn chọn khi chạy chỉ được đọc, không bị sửa. Chỉ việc đăng nhập và làm mới vé đăng nhập mới liên lạc với máy chủ giấy phép.
 
 Tiếp theo, đọc [Làm quen với màn hình](/acc-soft/huong-dan/lam-quen/).
 
-## Đăng nhập bằng tài khoản <Badge text='Sắp có' variant='caution' />
+## Tài khoản và giấy phép
 
-<Aside>
-  Phần này mô tả cách đăng nhập **đã được duyệt** cho phiên bản sau. App hiện
-  tại chưa có các màn hình này. Khi phát hành, trang này sẽ được cập nhật kèm
-  ảnh chụp từng bước.
-</Aside>
+- **Mật khẩu** do máy chủ kiểm tra. **Quên mật khẩu:** nhờ quản trị viên đặt lại.
+- Sau khi đăng nhập, app giữ một vé đăng nhập có hạn 7 ngày, tự làm mới khi máy có mạng.
+- **Vé hết hạn hoặc tài khoản bị chặn:** app vào **Chế độ chỉ xem**. Bạn vẫn xem được các lần chạy cũ và giấy phép, nhưng không chạy hay sửa được. Kết nối mạng để làm mới vé.
+- Xem giấy phép, quyền của bạn, hoặc bấm **Làm mới**: menu tài khoản → **Giấy phép**. Thoát tài khoản: menu tài khoản → **Đăng xuất**.
+- Mỗi người chỉ dùng được những nút mà tài khoản của mình được cấp quyền.
 
-- **Tải và cài:** qua ứng dụng **PortableSoftwareHub**, chọn thẻ app rồi bấm cài hoặc cập nhật.
-- **Kích hoạt lần đầu trên một máy:** nhập **mã tài khoản** và **key** do người quản trị cấp, rồi **tự đặt mật khẩu** cho máy đó.
-- **Đăng nhập các lần sau:** tài khoản và mật khẩu. Có ô **Ghi nhớ đăng nhập trên máy này** để lần sau không phải gõ lại.
-- **Mật khẩu chỉ nằm trên máy của bạn**, không gửi đi đâu.
-- **Quên mật khẩu, hoặc đổi sang máy khác:** kích hoạt lại bằng key.
-- **Một máy dùng được nhiều tài khoản.** Menu tài khoản sẽ hiện tên của bạn thay cho "Người dùng cục bộ".
-- **Key hết hạn hoặc tài khoản bị chặn:** vẫn đăng nhập và xem được các kết quả cũ, nhưng không chạy, sửa hay xuất được.
-- Mỗi người chỉ thấy những nút mà tài khoản của mình được cấp quyền.
+## Cài qua PortableSoftwareHub <Badge text='Sắp có' variant='caution' />
+
+Sổ Cái sẽ cài và cập nhật được qua [PortableSoftwareHub](/portable-software-hub/huong-dan/): trên trang **Ứng dụng** của hub, bấm **Cài** hoặc **Cập nhật lên** trên thẻ **Sổ Cái**. Trang này sẽ được cập nhật khi tính năng phát hành.
