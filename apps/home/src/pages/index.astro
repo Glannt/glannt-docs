@@ -7,15 +7,14 @@ import Steps from '../components/landing/Steps.astro';
 import DocsLinks from '../components/landing/DocsLinks.astro';
 import Faq from '../components/landing/Faq.astro';
 import Footer from '../components/landing/Footer.astro';
+import Launcher from '../components/landing/Launcher.astro';
 import Products from '../components/landing/Products.astro';
 import ProductDetail from '../components/landing/ProductDetail.astro';
 import SoCai from '../components/illustrations/SoCai.astro';
 import ImageConverter from '../components/illustrations/ImageConverter.astro';
 import Newic from '../components/illustrations/Newic.astro';
 import { appHref } from '@glannt/theme/lib/projects';
-import { PSH_DOWNLOAD } from '../data/landing';
 
-const pshDocs = appHref('portable-software-hub', import.meta.env.DEV);
 const soCaiDocs = appHref('acc-soft', import.meta.env.DEV);
 
 const description =
@@ -64,55 +63,10 @@ const description =
     <Header />
     <main>
       <Hero />
+      <Launcher />
       <Products />
       <ProductDetail
-        id='psh'
-        title='PortableSoftwareHub'
-        status='Hub chính'
-      >
-        <p>
-          App cho Windows giúp bạn cài, cập nhật, mở và gỡ các phần mềm của
-          Glannt ở một chỗ. Hub chỉ hiện những phần mềm mà tài khoản của bạn
-          được dùng.
-        </p>
-        <ul>
-          <li>Đăng nhập một lần cho mọi phần mềm mở từ hub.</li>
-          <li>Kích hoạt tài khoản mới bằng key do người quản trị cấp.</li>
-          <li>
-            Cài phần mềm từ danh sách Ứng dụng của bạn, chỉ với một nút bấm.
-          </li>
-          <li>
-            Kiểm tra bản mới khi mở hub, 6 giờ một lần khi hub đang mở, và khi
-            bạn bấm Làm mới.
-          </li>
-          <li>Cập nhật, mở và gỡ phần mềm đã cài.</li>
-          <li>
-            Kiểm tra bộ cài trước khi chạy: bộ cài phải khớp mã kiểm tra và chữ
-            ký số không được hỏng, nếu không hub dừng lại.
-          </li>
-          <li>
-            Quản trị tài khoản, key kích hoạt và sản phẩm, cho người được cấp
-            quyền.
-          </li>
-        </ul>
-        <div class='detail-actions'>
-          <a
-            class='btn btn-primary'
-            href={PSH_DOWNLOAD}
-          >
-            Tải PSH
-          </a>
-          <a
-            class='btn btn-ghost'
-            href={`${pshDocs}huong-dan/`}
-          >
-            Tài liệu
-          </a>
-        </div>
-      </ProductDetail>
-      <ProductDetail
         id='so-cai'
-        flip
         title='Sổ Cái'
         status='Đã phát hành'
       >
@@ -188,6 +142,7 @@ const description =
       </ProductDetail>
       <ProductDetail
         id='image-converter'
+        flip
         title='image-converter'
         status='Sắp ra mắt'
       >
@@ -208,7 +163,6 @@ const description =
       </ProductDetail>
       <ProductDetail
         id='newic'
-        flip
         title='newic'
         status='Đang phát triển'
       >

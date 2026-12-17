@@ -1,11 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import { products } from '../../data/landing';
-import pshLogo from '@glannt/theme/assets/logo.svg?url';
 import soCai from '../../assets/products/so-cai.webp';
 
 const accent: Record<string, string> = {
-  psh: '#6366f1',
   'image-converter': '#14b8a6',
   newic: '#71717a',
 };
@@ -26,14 +24,6 @@ const accent: Record<string, string> = {
             alt='Sổ Cái'
             class='card-thumb'
           />
-        ) : p.id === 'psh' ? (
-          <img
-            class='card-logo'
-            src={pshLogo}
-            alt='PortableSoftwareHub'
-            width='40'
-            height='40'
-          />
         ) : (
           <span
             class='card-mark'
@@ -44,6 +34,7 @@ const accent: Record<string, string> = {
         <span class='badge'>{p.status}</span>
         <h3>{p.name}</h3>
         <p>{p.tagline}</p>
+        <span class='via'>Cài qua PortableSoftwareHub</span>
       </a>
     ))}
   </div>

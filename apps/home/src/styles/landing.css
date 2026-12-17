@@ -412,6 +412,7 @@ html.js .reveal:not(.in-view) .ring {
 
 /* ---------- products ---------- */
 .products,
+.launcher,
 .detail {
   max-width: 72rem;
   margin: 0 auto;
@@ -431,14 +432,23 @@ html.js .reveal:not(.in-view) .ring {
   .bento {
     grid-template-columns: repeat(2, 1fr);
   }
+  .card-so-cai {
+    grid-column: span 2; /* 3 cards: no empty cell at 2 columns */
+  }
 }
 @media (min-width: 1024px) {
   .bento {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
-  .card {
-    grid-column: span 2;
+  .card-so-cai {
+    grid-column: auto;
   }
+}
+.via {
+  display: block;
+  margin-top: 1rem;
+  color: var(--color-accent-500);
+  font-size: 0.875rem;
 }
 .card {
   display: block;
@@ -480,13 +490,6 @@ html.js .reveal:not(.in-view) .ring {
   border: 2px solid var(--c);
   background: color-mix(in srgb, var(--c) 30%, transparent);
 }
-.card-logo {
-  display: block;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: 0.75rem;
-  filter: invert(1); /* logo is black-on-light; card is dark */
-}
 .badge {
   display: inline-block;
   padding: 0.15rem 0.6rem;
@@ -494,6 +497,81 @@ html.js .reveal:not(.in-view) .ring {
   border: 1px solid rgb(255 255 255 / 0.15);
   color: #a1a1aa;
   font-size: 0.75rem;
+}
+
+/* ---------- launcher: tiles slide down into a shared dock ---------- */
+.launcher {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .launcher {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+.launcher h2 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+.launcher p,
+.launcher li {
+  color: #a1a1aa;
+  line-height: 1.6;
+}
+.launcher ul {
+  margin: 1rem 0;
+  padding-left: 1.1rem;
+}
+.dock {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  max-width: 26rem;
+  width: 100%;
+  margin: 0 auto;
+}
+.dock-logo {
+  width: 3.5rem;
+  height: 3.5rem;
+  filter: invert(1); /* logo is black-on-light */
+}
+.dock-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1.25rem;
+  background: #18181b;
+  box-shadow: 0 14px 0 -10px rgb(255 255 255 / 0.08);
+}
+.dock-tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0.25rem;
+  border: 2px solid var(--c);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--c) 28%, transparent);
+  color: #f4f4f5;
+  font-size: 0.75rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  animation: dock-in 700ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  animation-delay: calc(300ms + var(--i) * 180ms);
+}
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(-110px);
+  }
+}
+html.js .reveal:not(.in-view) .dock * {
+  animation-play-state: paused;
 }
 
 /* ---------- product details ---------- */

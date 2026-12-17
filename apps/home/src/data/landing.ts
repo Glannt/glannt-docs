@@ -1,32 +1,22 @@
 export const PSH_DOWNLOAD =
   'https://github.com/Glannt/PortableSoftwareHub/releases/latest/download/portable-software-hub.exe';
-export const PSH_RELEASE =
-  'https://github.com/Glannt/PortableSoftwareHub/releases/latest';
+
+/** projects.json calls the app "acc-soft"; the page and docs call it Sổ Cái. */
+export const names: Record<string, string> = { 'acc-soft': 'Sổ Cái' };
 
 export type Product = {
-  id: 'psh' | 'so-cai' | 'image-converter' | 'newic';
+  id: 'so-cai' | 'image-converter' | 'newic';
   name: string;
-  status: 'Hub chính' | 'Đã phát hành' | 'Sắp ra mắt' | 'Đang phát triển';
+  status: 'Đã phát hành' | 'Sắp ra mắt' | 'Đang phát triển';
   tagline: string;
-  /** Slug in projects.json. */
-  docs?: string;
 };
 
 export const products: Product[] = [
-  {
-    id: 'psh',
-    name: 'PortableSoftwareHub',
-    status: 'Hub chính',
-    tagline:
-      'App desktop cho Windows: cài, cập nhật, mở và gỡ phần mềm Glannt ở một chỗ.',
-    docs: 'portable-software-hub',
-  },
   {
     id: 'so-cai',
     name: 'Sổ Cái',
     status: 'Đã phát hành',
     tagline: 'Rà soát, đối soát hóa đơn KiotViet từ tệp Excel.',
-    docs: 'acc-soft',
   },
   {
     id: 'image-converter',

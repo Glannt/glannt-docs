@@ -1,10 +1,15 @@
 ---
 import Logo from '@glannt/theme/assets/logo.svg';
-import { appHref, projects } from '@glannt/theme/lib/projects';
-import { PSH_DOWNLOAD, products } from '../../data/landing';
+import {
+  LAUNCHER_LABEL,
+  appHref,
+  launcher,
+  products as docProducts,
+} from '@glannt/theme/lib/projects';
+import { PSH_DOWNLOAD, names, products } from '../../data/landing';
 
 const dev = import.meta.env.DEV;
-const guide = `${appHref('portable-software-hub', dev)}huong-dan/`;
+const guide = `${appHref(launcher.slug, dev)}huong-dan/`;
 ---
 
 <div
@@ -44,6 +49,7 @@ const guide = `${appHref('portable-software-hub', dev)}huong-dan/`;
         <details class='dd'>
           <summary>Sản phẩm</summary>
           <div class='dd-panel'>
+            <a href='#launcher'>Cách cài</a>
             {products.map((p) => (
               <a href={`#${p.id}`}>{p.name}</a>
             ))}
@@ -52,8 +58,9 @@ const guide = `${appHref('portable-software-hub', dev)}huong-dan/`;
         <details class='dd'>
           <summary>Tài liệu</summary>
           <div class='dd-panel'>
-            {projects.map((p) => (
-              <a href={appHref(p.slug, dev)}>{p.title}</a>
+            <a href={appHref(launcher.slug, dev)}>{LAUNCHER_LABEL}</a>
+            {docProducts.map((p) => (
+              <a href={appHref(p.slug, dev)}>{names[p.slug] ?? p.title}</a>
             ))}
           </div>
         </details>

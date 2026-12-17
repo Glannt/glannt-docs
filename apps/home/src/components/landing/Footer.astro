@@ -1,6 +1,12 @@
 ---
 import Logo from '@glannt/theme/assets/logo.svg';
-import { appHref, projects } from '@glannt/theme/lib/projects';
+import {
+  LAUNCHER_LABEL,
+  appHref,
+  launcher,
+  products,
+} from '@glannt/theme/lib/projects';
+import { names } from '../../data/landing';
 ---
 
 <footer class='site-footer'>
@@ -16,8 +22,11 @@ import { appHref, projects } from '@glannt/theme/lib/projects';
     <span>Glannt</span>
   </a>
   <nav aria-label='Tài liệu'>
-    {projects.map((p) => (
-      <a href={appHref(p.slug, import.meta.env.DEV)}>{p.title}</a>
+    <a href={appHref(launcher.slug, import.meta.env.DEV)}>{LAUNCHER_LABEL}</a>
+    {products.map((p) => (
+      <a href={appHref(p.slug, import.meta.env.DEV)}>
+        {names[p.slug] ?? p.title}
+      </a>
     ))}
   </nav>
   <p>© 2026 Glannt</p>

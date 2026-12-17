@@ -97,7 +97,7 @@ test(
 
 test('every product has a section', { skip }, async () => {
   const { html } = await landing();
-  for (const id of ['psh', 'so-cai', 'image-converter', 'newic'])
+  for (const id of ['launcher', 'so-cai', 'image-converter', 'newic'])
     assert.ok(html.includes(`id="${id}"`), id);
 });
 
@@ -196,4 +196,34 @@ test('detail-extra is a sibling of detail-body', { skip }, async () => {
     /class="detail-body"[\s\S]*?<\/div><div class="detail-extra"/,
   );
   assert.match(m[0].replace(/\s+/g, ''), /<\/div><divclass="detail-extra"/);
+});
+
+test('PSH is the launcher, not a product', { skip }, async () => {
+  const { html } = await landing();
+  assert.ok(!html.includes('id="psh"'));
+  assert.ok(!html.includes('href="#psh"'));
+  assert.ok(html.includes('id="launcher"'));
+  assert.ok(html.includes('Hướng dẫn chung'));
+  const grid = html.match(/<div class="bento"[\s\S]*?<\/section>/);
+  assert.ok(grid, 'bento');
+  assert.ok(!/card-psh/.test(grid[0]));
+  const cards = grid[0].match(/<a [^>]*class="[^"]*card [\s\S]*?<\/a>/g) ?? [];
+  assert.equal(cards.length, 3);
+  for (const c of cards)
+    assert.ok(c.includes('Cài qua PortableSoftwareHub'), c);
+});
+
+test('launcher section follows hero and has CTAs', { skip }, async () => {
+  const { html } = await landing();
+  const m = html.match(/<section[^>]*id="launcher"[\s\S]*?<\/section>/);
+  assert.ok(m, 'launcher section');
+  assert.ok(m[0].includes(PSH_DOWNLOAD));
+  assert.ok(m[0].includes('href="/portable-software-hub/huong-dan/"'));
+  assert.ok(html.indexOf('class="hero"') < html.indexOf('id="launcher"'));
+  assert.ok(html.indexOf('id="launcher"') < html.indexOf('class="products"'));
+});
+
+test('so-cai is shown as Sổ Cái in docs lists', { skip }, async () => {
+  const { html } = await landing();
+  assert.ok(!html.includes('>acc-soft<'));
 });

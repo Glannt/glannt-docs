@@ -1,8 +1,20 @@
 ---
-import { projects, appHref } from '@glannt/theme/lib/projects';
+import {
+  LAUNCHER_LABEL,
+  appHref,
+  launcher,
+  products,
+} from '@glannt/theme/lib/projects';
+import { names } from '../../data/landing';
 
-// projects.json calls the app "acc-soft"; the page and docs call it Sổ Cái.
-const names: Record<string, string> = { 'acc-soft': 'Sổ Cái (acc-soft)' };
+const items = [
+  { p: launcher, name: LAUNCHER_LABEL, desc: launcher.description },
+  ...products.map((p) => ({
+    p,
+    name: names[p.slug] ?? p.title,
+    desc: p.description,
+  })),
+];
 ---
 
 <section
@@ -11,13 +23,13 @@ const names: Record<string, string> = { 'acc-soft': 'Sổ Cái (acc-soft)' };
 >
   <h2 class='section-title reveal'>Tài liệu</h2>
   <div class='docs-grid'>
-    {projects.map((p) => (
+    {items.map(({ p, name, desc }) => (
       <a
         class='card spotlight reveal'
         href={`${appHref(p.slug, import.meta.env.DEV)}huong-dan/`}
       >
-        <h3>{names[p.slug] ?? p.title}</h3>
-        <p>{p.description}</p>
+        <h3>{name}</h3>
+        <p>{desc}</p>
         <span class='card-cta'>Hướng dẫn sử dụng</span>
       </a>
     ))}

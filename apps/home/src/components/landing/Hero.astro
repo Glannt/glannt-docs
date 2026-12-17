@@ -1,9 +1,9 @@
 ---
 import Psh from '../illustrations/Psh.astro';
-import { appHref } from '@glannt/theme/lib/projects';
+import { appHref, launcher } from '@glannt/theme/lib/projects';
 import { PSH_DOWNLOAD } from '../../data/landing';
 
-const base = appHref('portable-software-hub', import.meta.env.DEV);
+const base = appHref(launcher.slug, import.meta.env.DEV);
 const title = 'Phần mềm nhỏ, gọn cho máy Windows của bạn';
 ---
 
@@ -20,7 +20,7 @@ const title = 'Phần mềm nhỏ, gọn cho máy Windows của bạn';
       ))}
     </h1>
     <p class='reveal'>
-      Cài, cập nhật, mở và gỡ mọi phần mềm Glannt ở một chỗ với
+      Cài, cập nhật, mở và gỡ các phần mềm Glannt ở một chỗ với
       PortableSoftwareHub.
     </p>
     <div class='hero-actions reveal'>
