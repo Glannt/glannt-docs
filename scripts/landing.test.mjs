@@ -123,7 +123,10 @@ test('newic has no invented features', { skip }, async () => {
     .replace(/\s+/g, ' ')
     .trim();
   assert.ok(text.includes('Đang phát triển'));
-  assert.ok(!/\b(tính năng|hỗ trợ|chuyển|tạo)\b/i.test(text), text);
+  assert.ok(
+    !/(?<!\p{L})(tính năng|hỗ trợ|chuyển|tạo)(?!\p{L})/iu.test(text),
+    text,
+  );
 });
 
 test('new illustrations are labelled', { skip }, async () => {

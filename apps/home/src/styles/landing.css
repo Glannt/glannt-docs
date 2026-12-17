@@ -433,8 +433,7 @@ html.js .reveal:not(.in-view) .ring {
   .bento {
     grid-template-columns: repeat(4, 1fr);
   }
-  .card-psh,
-  .card-so-cai {
+  .card {
     grid-column: span 2;
   }
 }
@@ -478,6 +477,13 @@ html.js .reveal:not(.in-view) .ring {
   border: 2px solid var(--c);
   background: color-mix(in srgb, var(--c) 30%, transparent);
 }
+.card-logo {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.75rem;
+  filter: invert(1); /* logo is black-on-light; card is dark */
+}
 .badge {
   display: inline-block;
   padding: 0.15rem 0.6rem;
@@ -501,10 +507,10 @@ html.js .reveal:not(.in-view) .ring {
   .detail:has(.detail-art:not(:empty)) {
     grid-template-columns: 0.9fr 1.1fr;
   }
-  .detail:nth-of-type(even):has(.detail-art:not(:empty)) {
+  .detail.flip:has(.detail-art:not(:empty)) {
     grid-template-columns: 1.1fr 0.9fr;
   }
-  .detail:nth-of-type(even) .detail-art {
+  .detail.flip .detail-art {
     order: 2;
   }
 }

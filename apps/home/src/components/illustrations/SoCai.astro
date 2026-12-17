@@ -40,6 +40,20 @@ const w = [90, 70, 100, 80];
       stroke-width='2'
     ></rect>
   ))}
+  {[
+    ['HĐ chi tiết', 95],
+    ['BC cuối ngày', 305],
+  ].map(([t, x]) => (
+    <text
+      x={x}
+      y='40'
+      text-anchor='middle'
+      font-size='12'
+      fill='#a1a1aa'
+    >
+      {t}
+    </text>
+  ))}
   {rows.map((y, i) => (
     <>
       <rect
