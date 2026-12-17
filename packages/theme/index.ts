@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import type { StarlightUserConfig } from '@astrojs/starlight/types';
@@ -62,6 +63,8 @@ export function glanntApp({ slug, sidebar }: AppOptions = {}): AstroUserConfig {
     site: SITE,
     base: project ? `/${project.slug}` : '/',
     trailingSlash: 'always',
+    // Shared static files for every app, e.g. favicon.svg (Starlight's default favicon path).
+    publicDir: fileURLToPath(new URL('./public', import.meta.url)),
     server: { port: project?.port ?? HOME_PORT },
     vite: { plugins: [tailwindcss()] },
     integrations: [

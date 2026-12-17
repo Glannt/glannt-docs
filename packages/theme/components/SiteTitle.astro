@@ -1,6 +1,7 @@
 ---
 // Starlight SiteTitle override: "Glannt Docs", then the project and version pickers.
 import { LinkMenu, type MenuOption } from './HeaderMenus';
+import Logo from '../assets/logo.svg';
 import {
   HOME_TITLE,
   appHref,
@@ -37,9 +38,14 @@ if (project) {
 <div class='glannt-title flex min-w-0 items-center gap-2'>
   <a
     href={appHref(undefined, dev)}
-    class='glannt-home max-[50rem]:hidden'
+    class='glannt-home flex items-center gap-2'
+    aria-label={HOME_TITLE}
   >
-    {HOME_TITLE}
+    <Logo
+      class='size-7 shrink-0'
+      aria-hidden='true'
+    />
+    <span class='max-[50rem]:hidden'>{HOME_TITLE}</span>
   </a>
   <span
     class='text-gray-400 max-[50rem]:hidden'
