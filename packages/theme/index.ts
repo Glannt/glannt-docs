@@ -54,7 +54,8 @@ function projectSidebar(
 /** Astro config every glannt-docs app shares: route, port, theme, sidebar, link checks. */
 export function glanntApp({ slug, sidebar }: AppOptions = {}): AstroUserConfig {
   const project = slug ? findProject(slug) : undefined;
-  // Links into another app are checked by that app's own build, not this one.
+  // Links into another app are checked by that app's own build, not this one;
+  // "/" is the custom landing page, which the validator cannot see.
   const otherApps = projects
     .filter((p) => p.slug !== slug)
     .flatMap((p) => [`/${p.slug}/`, `/${p.slug}/**`]);
@@ -93,7 +94,7 @@ export function glanntApp({ slug, sidebar }: AppOptions = {}): AstroUserConfig {
         sidebar: sidebar ?? (project ? projectSidebar(project) : undefined),
         plugins: [
           starlightAutoSidebar(),
-          starlightLinksValidator({ exclude: otherApps }),
+          starlightLinksValidator({ exclude: ['/', ...otherApps] }),
         ],
       }),
       react(),

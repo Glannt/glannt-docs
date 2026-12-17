@@ -1,0 +1,24 @@
+---
+import Logo from '@glannt/theme/assets/logo.svg';
+import { appHref, projects } from '@glannt/theme/lib/projects';
+---
+
+<footer class='site-footer'>
+  <a
+    href='/'
+    class='brand'
+    aria-label='Glannt'
+  >
+    <Logo
+      width='24'
+      height='24'
+    />
+    <span>Glannt</span>
+  </a>
+  <nav aria-label='Tài liệu'>
+    {projects.map((p) => (
+      <a href={appHref(p.slug, import.meta.env.DEV)}>{p.title}</a>
+    ))}
+  </nav>
+  <p>© 2026 Glannt</p>
+</footer>

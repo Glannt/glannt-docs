@@ -1,0 +1,76 @@
+---
+import Logo from '@glannt/theme/assets/logo.svg';
+import { appHref, projects } from '@glannt/theme/lib/projects';
+import { PSH_DOWNLOAD, products } from '../../data/landing';
+
+const dev = import.meta.env.DEV;
+const guide = `${appHref('portable-software-hub', dev)}huong-dan/`;
+---
+
+<div
+  id='top-sentinel'
+  aria-hidden='true'
+></div>
+<header class='site-header'>
+  <div class='bar'>
+    <a
+      href='/'
+      class='brand'
+    >
+      <Logo
+        width='28'
+        height='28'
+      />
+      <span>Glannt</span>
+    </a>
+    <input
+      type='checkbox'
+      id='nav-toggle'
+      class='nav-toggle'
+      aria-label='Mở menu'
+    />
+    <label
+      for='nav-toggle'
+      class='menu-btn'
+      aria-hidden='true'
+    >
+      ☰
+    </label>
+    <div class='menu'>
+      <nav
+        class='menu-body'
+        aria-label='Chính'
+      >
+        <details class='dd'>
+          <summary>Sản phẩm</summary>
+          <div class='dd-panel'>
+            {products.map((p) => (
+              <a href={`#${p.id}`}>{p.name}</a>
+            ))}
+          </div>
+        </details>
+        <details class='dd'>
+          <summary>Tài liệu</summary>
+          <div class='dd-panel'>
+            {projects.map((p) => (
+              <a href={appHref(p.slug, dev)}>{p.title}</a>
+            ))}
+          </div>
+        </details>
+        <a href={guide}>Hướng dẫn</a>
+        <a
+          class='cta cta-mobile'
+          href={PSH_DOWNLOAD}
+        >
+          Tải PSH
+        </a>
+      </nav>
+    </div>
+    <a
+      class='cta'
+      href={PSH_DOWNLOAD}
+    >
+      Tải PSH
+    </a>
+  </div>
+</header>

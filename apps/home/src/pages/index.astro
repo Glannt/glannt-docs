@@ -1,0 +1,56 @@
+---
+import '@glannt/theme/styles/theme.css';
+import '../styles/landing.css';
+import Header from '../components/landing/Header.astro';
+import Footer from '../components/landing/Footer.astro';
+
+const description =
+  'Phần mềm của Glannt cho Windows, cài và cập nhật ở một chỗ qua PortableSoftwareHub, kèm hướng dẫn sử dụng.';
+---
+
+<!doctype html>
+<html
+  lang='vi'
+  data-theme='dark'
+  class='dark'
+>
+  <head>
+    <meta charset='utf-8' />
+    <meta
+      name='viewport'
+      content='width=device-width, initial-scale=1'
+    />
+    <title>Phần mềm Glannt</title>
+    <meta
+      name='description'
+      content={description}
+    />
+    <meta
+      property='og:title'
+      content='Phần mềm Glannt'
+    />
+    <meta
+      property='og:description'
+      content={description}
+    />
+    <meta
+      property='og:image'
+      content='/favicon.svg'
+    />
+    <link
+      rel='icon'
+      href='/favicon.svg'
+      type='image/svg+xml'
+    />
+  </head>
+  <body class='landing'>
+    <Header />
+    <main>
+      <!-- Hero, Products, Steps, DocsLinks, Faq sections are appended here. -->
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/landing.ts';
+    </script>
+  </body>
+</html>
