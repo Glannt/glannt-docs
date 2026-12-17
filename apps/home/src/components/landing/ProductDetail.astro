@@ -20,4 +20,7 @@ const { id, title, status, flip } = Astro.props;
     <h2>{title}</h2>
     <slot />
   </div>
+  <div class='detail-extra'>
+    <slot name='extra' />
+  </div>
 </section>

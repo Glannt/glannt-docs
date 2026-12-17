@@ -121,68 +121,70 @@ const description =
           Giúp bạn rà các tệp Excel xuất từ KiotViet và chỉ ra chỗ chênh lệch
           cần kiểm tra, để bạn xem lại với chứng từ nguồn.
         </p>
-        <div class='cols'>
-          <div>
-            <h3>Làm gì</h3>
-            <ul>
-              <li>
-                Đọc các tệp Excel xuất từ KiotViet; bạn tự khai báo tệp có những
-                cột nào.
-              </li>
-              <li>
-                Ghép hai tệp theo mã, so các khoản tiền, ra bảng đối soát mỗi mã
-                một dòng.
-              </li>
-              <li>Kiểm tra từng dòng theo bộ tiêu chí bạn tạo.</li>
-              <li>Ghi lại kết quả xác minh từng phát hiện, kèm ghi chú.</li>
-              <li>Lưu các lần chạy để xem lại.</li>
-            </ul>
+        <Fragment slot='extra'>
+          <div class='cols'>
+            <div>
+              <h3>Làm gì</h3>
+              <ul>
+                <li>
+                  Đọc các tệp Excel xuất từ KiotViet; bạn tự khai báo tệp có
+                  những cột nào.
+                </li>
+                <li>
+                  Ghép hai tệp theo mã, so các khoản tiền, ra bảng đối soát mỗi
+                  mã một dòng.
+                </li>
+                <li>Kiểm tra từng dòng theo bộ tiêu chí bạn tạo.</li>
+                <li>Ghi lại kết quả xác minh từng phát hiện, kèm ghi chú.</li>
+                <li>Lưu các lần chạy để xem lại.</li>
+              </ul>
+            </div>
+            <div class='fine'>
+              <h3>Không làm</h3>
+              <ul>
+                <li>
+                  Không sửa dữ liệu trên KiotViet; không xuất, sửa, hủy hay gửi
+                  hóa đơn.
+                </li>
+                <li>
+                  Không xác nhận tiền mặt đã thu, không đối chiếu sao kê ngân
+                  hàng, ví điện tử hay tiền thu hộ (COD).
+                </li>
+                <li>Không đọc hóa đơn giấy.</li>
+                <li>
+                  Khi báo cáo chỉ có số tổng, app không tự chỉ ra hóa đơn nào
+                  gây chênh lệch.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Lợi ích</h3>
+              <ul>
+                <li>Mỗi kết quả chỉ rõ nằm ở tệp nào, trang nào, dòng nào.</li>
+                <li>
+                  Dữ liệu nằm trên máy của bạn; tệp Excel chỉ được đọc, không bị
+                  sửa.
+                </li>
+                <li>
+                  Quy trình, tệp và kết quả không gửi đi; chỉ việc đăng nhập cần
+                  mạng.
+                </li>
+              </ul>
+            </div>
           </div>
-          <div class='fine'>
-            <h3>Không làm</h3>
-            <ul>
-              <li>
-                Không sửa dữ liệu trên KiotViet; không xuất, sửa, hủy hay gửi
-                hóa đơn.
-              </li>
-              <li>
-                Không xác nhận tiền mặt đã thu, không đối chiếu sao kê ngân
-                hàng, ví điện tử hay tiền thu hộ (COD).
-              </li>
-              <li>Không đọc hóa đơn giấy.</li>
-              <li>
-                Khi báo cáo chỉ có số tổng, app không tự chỉ ra hóa đơn nào gây
-                chênh lệch.
-              </li>
-            </ul>
+          <p class='note'>
+            Mỗi phát hiện chỉ là lời nhắc để bạn kiểm tra lại, không phải kết
+            luận. Các quy tắc trong app là quy tắc do bạn tạo.
+          </p>
+          <div class='detail-actions'>
+            <a
+              class='btn btn-ghost'
+              href={`${soCaiDocs}huong-dan/`}
+            >
+              Tài liệu
+            </a>
           </div>
-          <div>
-            <h3>Lợi ích</h3>
-            <ul>
-              <li>Mỗi kết quả chỉ rõ nằm ở tệp nào, trang nào, dòng nào.</li>
-              <li>
-                Dữ liệu nằm trên máy của bạn; tệp Excel chỉ được đọc, không bị
-                sửa.
-              </li>
-              <li>
-                Quy trình, tệp và kết quả không gửi đi; chỉ việc đăng nhập cần
-                mạng.
-              </li>
-            </ul>
-          </div>
-        </div>
-        <p class='note'>
-          Mỗi phát hiện chỉ là lời nhắc để bạn kiểm tra lại, không phải kết
-          luận. Các quy tắc trong app là quy tắc do bạn tạo.
-        </p>
-        <div class='detail-actions'>
-          <a
-            class='btn btn-ghost'
-            href={`${soCaiDocs}huong-dan/`}
-          >
-            Tài liệu
-          </a>
-        </div>
+        </Fragment>
       </ProductDetail>
       <ProductDetail
         id='image-converter'

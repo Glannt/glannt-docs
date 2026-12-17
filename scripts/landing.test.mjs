@@ -162,3 +162,27 @@ test(
     for (const r of rule) assert.ok(!r.includes('::details-content'), r);
   },
 );
+
+test('in-menu download link is mobile-only', { skip }, async () => {
+  const { html, css } = await landing();
+  assert.match(html, /<a[^>]*class="[^"]*cta-mobile[^"]*"[^>]*>/);
+  const flat = css.replace(/\s+/g, '');
+  assert.match(flat, /\.menu-body>\.cta-mobile[^{]*\{display:none/);
+});
+
+test('desktop nav is centered between logo and CTA', { skip }, async () => {
+  const { css } = await landing();
+  const flat = css.replace(/\s+/g, '');
+  assert.match(flat, /\.menu-body\{[^}]*justify-content:center/);
+});
+
+test('so-cai text columns sit in a full-width row', { skip }, async () => {
+  const { html, css } = await landing();
+  const m = html.match(/<section[^>]*id="so-cai"[\s\S]*?<\/section>/);
+  assert.ok(m, 'so-cai section');
+  assert.match(m[0], /class="detail-extra[^"]*"[\s\S]*Làm gì/);
+  assert.match(
+    css.replace(/\s+/g, ''),
+    /\.detail-extra\{[^}]*grid-column:1\/-1/,
+  );
+});
