@@ -207,3 +207,62 @@
   - hình chạy khi cuộn tới.
 - [ ] Giả lập `prefers-reduced-motion: reduce`: không còn hiệu ứng nào, nội dung hiện đủ.
 - [ ] Commit các chỉnh sửa còn lại nếu có.
+
+---
+
+## Bổ sung: PSH là launcher (spec, mục "Thay đổi 2026-12-17")
+
+### Task 6: PSH thành phần hướng dẫn chung trong docs
+
+**Files:**
+
+- Sửa:
+  - `projects.json` (thêm `"launcher": true` cho portable-software-hub)
+  - `packages/theme/lib/projects.ts` (thêm `launcher` và `products`)
+  - `packages/theme/components/SiteTitle.astro` (bộ chọn dự án: PSH đứng đầu, nhãn "Hướng dẫn chung")
+  - `apps/acc-soft/src/content/docs/huong-dan/tai-va-cai-dat.mdx` và các trang acc-soft nhắc chuyện nhận bộ cài từ người phụ trách
+- Test: `scripts/*.test.mjs` (thêm test cho `launcher` và `products`)
+
+**Interfaces (Produces):** từ `@glannt/theme/lib/projects`:
+
+- `launcher: Project`: project duy nhất có `launcher: true`.
+- `products: Project[]`: các project còn lại, giữ thứ tự trong `projects.json`.
+
+**Các bước:**
+
+- [ ] Viết test trước rồi chạy, phải FAIL:
+  - đúng một project có `launcher: true`;
+  - `products` không chứa launcher.
+- [ ] Code cho test qua:
+  - thêm `launcher` và `products` vào `lib/projects.ts`;
+  - SiteTitle hiện launcher trước với nhãn/hint "Hướng dẫn chung".
+- [ ] Sửa docs acc-soft theo spec. Chỉ giữ những gì PSH v0.1.0 thật sự làm được (release notes và các trang docs PSH).
+- [ ] Chạy `pnpm build`. Link checker không được báo lỗi.
+- [ ] Chạy `node --test "scripts/*.test.mjs"`.
+- [ ] Commit.
+
+### Task 7: Landing coi PSH là launcher
+
+**Files:** sửa
+
+- `apps/home/src/data/landing.ts`
+- `apps/home/src/pages/index.astro`
+- `components/landing/{Header,Products,DocsLinks,Footer}.astro`
+- `styles/landing.css`
+- `scripts/landing.test.mjs`
+
+**Interfaces (Consumes):** `launcher` và `products` từ Task 6.
+
+**Các bước:**
+
+- [ ] Viết test trước, phải FAIL:
+  - không còn `id="psh"`, có `id="launcher"`;
+  - lưới sản phẩm không chứa chữ "PortableSoftwareHub" như một thẻ sản phẩm;
+  - menu Sản phẩm không có `#psh`;
+  - có chữ "Hướng dẫn chung";
+  - mỗi thẻ sản phẩm có chữ "Cài qua PortableSoftwareHub".
+- [ ] Code cho test qua:
+  - khối `#launcher` đặt ngay sau hero;
+  - lưới 3 thẻ không có ô trống ở mọi độ rộng;
+  - giữ nguyên hiệu ứng và chế độ giảm chuyển động.
+- [ ] Build, chạy test, commit.

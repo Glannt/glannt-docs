@@ -206,3 +206,27 @@ Câu nào docs chưa có câu trả lời thì bỏ, không tự trả lời.
 - Bật giảm chuyển động: không còn hiệu ứng nào chạy.
 - Lighthouse: Performance ≥ 90, Accessibility ≥ 95.
 - Điều hướng được bằng bàn phím: Tab qua menu, Esc đóng dropdown.
+
+## Thay đổi 2026-12-17: PSH là launcher, không phải sản phẩm
+
+Chủ dự án chốt:
+
+- PortableSoftwareHub (PSH) là **launcher**. Muốn dùng Sổ Cái hay bất kỳ phần mềm nào cũng phải tải PSH trước, rồi cài phần mềm từ trong PSH.
+- PSH không được liệt kê như một sản phẩm.
+- Docs của PSH là **phần hướng dẫn chung** cho mọi sản phẩm.
+
+Các quyết định của người viết thiết kế (đã báo chủ dự án):
+
+- **Giữ nguyên app docs `portable-software-hub` và mọi URL `/portable-software-hub/...`** để không làm gãy link. `projects.json` thêm trường `"launcher": true` cho PSH. Ở mọi nơi liệt kê dự án (bộ chọn dự án trên header docs, menu Tài liệu, khối Tài liệu và footer của landing), PSH:
+  - đứng đầu;
+  - mang nhãn **"Hướng dẫn chung"**;
+  - tách riêng khỏi danh sách sản phẩm.
+- **Landing:**
+  - Danh sách sản phẩm chỉ còn Sổ Cái, image-converter và newic.
+  - Khối chi tiết `#psh` thay bằng khối `#launcher` "PortableSoftwareHub: cửa vào chung", đặt ngay sau hero. Khối này nói rõ: tải PSH một lần, rồi cài, cập nhật, mở và gỡ mọi phần mềm từ PSH; đăng nhập một lần; bộ cài được kiểm tra.
+  - Mỗi thẻ sản phẩm ghi "Cài qua PortableSoftwareHub".
+  - Menu Sản phẩm bỏ mục PSH.
+- **Docs Sổ Cái** (`tai-va-cai-dat.mdx` và các trang nhắc tới chuyện nhận bộ cài):
+  - Cách cài chính: tải PSH (link trang `tai-ve`), đăng nhập, rồi cài Sổ Cái ở trang **Ứng dụng** của PSH (link trang `cai-dat`).
+  - Bỏ câu "chưa có trang tải công khai".
+  - Bỏ mục "Cài qua PortableSoftwareHub: Sắp có".
