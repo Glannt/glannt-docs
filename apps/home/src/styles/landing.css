@@ -51,19 +51,31 @@ body.landing {
     margin 300ms ease-out,
     padding 300ms ease-out,
     border-radius 300ms ease-out,
-    background-color 300ms ease-out,
-    border-color 300ms ease-out,
-    backdrop-filter 300ms ease-out;
+    border-color 300ms ease-out;
 }
 .site-header.is-floating .bar {
   max-width: 64rem;
   margin-top: 12px;
   padding: 0.5rem 1rem;
   border-radius: 1rem;
-  background: rgb(24 24 27 / 0.8);
   border-color: rgb(255 255 255 / 0.1);
+}
+/* Blur lives on a pseudo-element: a backdrop-filter on .bar would trap the fixed mobile menu. */
+.site-header .bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(24 24 27 / 0.8);
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  pointer-events: none;
+}
+.site-header.is-floating .bar::before {
+  opacity: 1;
 }
 .brand {
   display: inline-flex;
@@ -149,13 +161,17 @@ body.landing {
   display: none;
 }
 .nav-toggle {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
+  display: none; /* desktop: no invisible tab stop */
 }
 
 @media (max-width: 767px) {
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
   .bar > .cta {
     display: none;
   }

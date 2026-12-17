@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
@@ -10,7 +10,21 @@ const skip = existsSync(join(dist, 'index.html'))
   ? false
   : 'run pnpm --filter ./apps/home build first';
 
+function newest(dir) {
+  return readdirSync(dir, { withFileTypes: true }).reduce((m, e) => {
+    const p = join(dir, e.name);
+    return Math.max(m, e.isDirectory() ? newest(p) : statSync(p).mtimeMs);
+  }, 0);
+}
+
 export async function landing() {
+  const src = resolve(dist, '../src');
+  if (statSync(join(dist, 'index.html')).mtimeMs < newest(src))
+    assert.fail('stale dist: rebuild with pnpm --filter ./apps/home build');
+  return read();
+}
+
+async function read() {
   const html = await readFile(join(dist, 'index.html'), 'utf8');
   const inline = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(
     (m) => m[1],
@@ -51,4 +65,9 @@ test('hidden state only with js', { skip }, async () => {
   // every rule that hides .reveal must be scoped to html.js
   for (const m of flat.matchAll(/([^{}]*\.reveal[^{}]*)\{[^}]*opacity:0/g))
     assert.ok(m[1].includes('html.js'), m[1]);
+});
+
+test('html.js is set before first paint', { skip }, async () => {
+  const { html } = await landing();
+  assert.match(html, /<head>[\s\S]*classList\.add\("?'?js[\s\S]*<\/head>/);
 });

@@ -1,6 +1,3 @@
-const root = document.documentElement;
-root.classList.add('js');
-
 // Header floats once the 40px sentinel at the page top leaves the viewport.
 const header = document.querySelector('header.site-header');
 const sentinel = document.querySelector('#top-sentinel');
@@ -38,3 +35,10 @@ addEventListener('keydown', (ev) => {
     .forEach((d) => d.removeAttribute('open'));
   document.querySelector<HTMLInputElement>('#nav-toggle')!.checked = false;
 });
+
+// Tapping any menu link closes the mobile sheet.
+document.querySelectorAll('.menu a').forEach((a) =>
+  a.addEventListener('click', () => {
+    document.querySelector<HTMLInputElement>('#nav-toggle')!.checked = false;
+  }),
+);
