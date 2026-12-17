@@ -794,8 +794,7 @@ html.js .reveal:not(.in-view) .illo * {
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after,
-  .faq details::details-content {
+  *::after {
     animation: none !important;
     transition: none !important;
   }
@@ -809,5 +808,10 @@ html.js .reveal:not(.in-view) .illo * {
   }
   .steps-list::before {
     transform: none;
+  }
+  @supports selector(::details-content) {
+    .faq details::details-content {
+      transition: none !important;
+    }
   }
 }

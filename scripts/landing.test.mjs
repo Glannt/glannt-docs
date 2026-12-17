@@ -151,3 +151,14 @@ test('faq uses details', { skip }, async () => {
   const faq = html.slice(html.indexOf('id="faq"'));
   assert.ok((faq.match(/<details/g) ?? []).length >= 4);
 });
+
+test(
+  'global reduced-motion rule has no ::details-content',
+  { skip },
+  async () => {
+    const { css } = await landing();
+    const rule = css.match(/\*,\s*\*?:{1,2}before,[^{]*\{/g) ?? [];
+    assert.ok(rule.length > 0);
+    for (const r of rule) assert.ok(!r.includes('::details-content'), r);
+  },
+);
