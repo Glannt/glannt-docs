@@ -1,10 +1,11 @@
 ---
 title: Câu hỏi thường gặp
-description: Lỗi hay gặp khi đăng nhập, cài, cập nhật, gỡ phần mềm qua PortableSoftwareHub, và cách xử lý.
+description: Lỗi hay gặp khi đăng nhập, kích hoạt, cài, cập nhật, gỡ phần mềm qua PortableSoftwareHub, và cách xử lý.
 sidebar:
-  order: 5
+  order: 7
 sources:
-  - PortableSoftwareHub app/src/view_model.rs (thông báo lỗi theo mã)
+  - PortableSoftwareHub app/src/view_model.rs (thông báo lỗi theo mã; nhánh dev)
+  - acc-soft CR-039 (đăng nhập một lần, đăng xuất hub đăng xuất cả app, vào offline khi vé còn hạn)
   - PortableSoftwareHub app/src/application/portal/install.rs (thông báo khi cài, gỡ)
   - PortableSoftwareHub app/src/ui_bridge/shell.rs (chặn đóng khi đang xử lý)
 ---
@@ -12,10 +13,13 @@ sources:
 ## Đăng nhập
 
 **"Sai tài khoản hoặc mật khẩu."**
-Gõ lại, chú ý chữ hoa, chữ thường. Quên mật khẩu thì hỏi người quản trị.
+Gõ lại, chú ý chữ hoa, chữ thường. Quên mật khẩu thì nhờ người quản trị cấp key kích hoạt mới, rồi bấm **Kích hoạt bằng key** để đặt mật khẩu mới: xem [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).
+
+**"Key kích hoạt không đúng, đã dùng hoặc đã hết hạn. Hãy hỏi quản trị viên key mới."**
+Key chỉ dùng được một lần và hết hạn sau 7 ngày. Kiểm tra lại mã tài khoản và key; vẫn lỗi thì xin key mới.
 
 **"Đăng nhập tạm thời bị khóa. Hãy thử lại sau."**
-Bạn đã nhập sai nhiều lần. Chờ một lúc rồi thử lại.
+Bạn đã nhập sai mật khẩu hoặc key nhiều lần. Chờ một lúc rồi thử lại.
 
 **"Tài khoản đã bị chặn. Hãy liên hệ quản trị viên."**
 Chỉ người quản trị mở lại được tài khoản.
@@ -24,7 +28,13 @@ Chỉ người quản trị mở lại được tài khoản.
 Kiểm tra Internet. Ở mạng công ty có tường lửa, hỏi bộ phận IT.
 
 **Đăng xuất hub có đăng xuất các phần mềm đang mở không?**
-Không. **Đăng xuất** chỉ xóa phiên đăng nhập của hub.
+Có. Đăng xuất hub thì các phần mềm mở từ hub cũng đăng xuất. Ví dụ Sổ Cái về màn hình **Mở Sổ Cái từ PortableSoftwareHub**.
+
+**Mở phần mềm từ hub có phải đăng nhập lại không?**
+Không. Bạn chỉ đăng nhập ở hub. Sổ Cái và các phần mềm khác không có màn hình đăng nhập riêng.
+
+**Mất mạng có mở được hub không?**
+Được, nếu vé đăng nhập còn hạn (7 ngày). Cài, cập nhật và trang **Quản trị** thì cần mạng.
 
 ## Cài và cập nhật
 

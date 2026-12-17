@@ -1,0 +1,92 @@
+---
+title: Đăng nhập và kích hoạt
+description: Đăng nhập một lần ở hub để mở mọi phần mềm, kích hoạt tài khoản mới bằng key, và đăng xuất.
+sidebar:
+  order: 2
+sources:
+  - acc-soft CR-039 (đăng nhập một lần qua launcher, key kích hoạt; Q-39.3, Q-39.4, Q-39.5)
+  - PortableSoftwareHub app/ui/pages/sign-in.slint, app/ui/pages/sync.slint, app/ui/components/title-bar.slint (nhánh dev)
+  - PortableSoftwareHub app/src/application/portal/mod.rs (vé còn hạn thì vào được khi mất mạng; đăng xuất)
+  - PortableSoftwareHub app/src/view_model.rs (thông báo lỗi theo mã)
+  - portal-kit crates/portal-worker/src/api.rs, api/admin.rs (POST /v1/activate; key 16 ký tự, hạn mặc định 7 ngày, dùng một lần)
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Làm xong trang này:** bạn đã đăng nhập hub, và biết cách kích hoạt tài khoản mới bằng key, đăng xuất, dùng hub khi mất mạng.
+
+Bạn chỉ đăng nhập **một lần ở hub**. Sau đó mở Sổ Cái hay phần mềm nào khác từ hub cũng không phải đăng nhập lại. Các phần mềm này không có màn hình đăng nhập riêng.
+
+<Aside type='note'>
+  Chưa có ảnh chụp cho các màn hình trên trang này. Trang sẽ được thêm ảnh khi
+  có bản phát hành.
+</Aside>
+
+## Đăng nhập
+
+Khi mở, hub hiện **Đang đồng bộ** trong giây lát, rồi hiện màn hình **Đăng nhập**. Chưa đăng nhập thì không vào được trang nào khác.
+
+<Steps>
+
+1. Nhập **Tài khoản** và **Mật khẩu** do người quản trị cấp.
+
+2. Bấm **Đăng nhập**. Máy cần có mạng ở bước này.
+
+3. Hub mở **Trang chủ**, ghi **Xin chào,** kèm tên của bạn.
+
+</Steps>
+
+Lần sau mở hub, bạn không phải đăng nhập lại cho tới khi vé đăng nhập hết hạn hoặc bạn đăng xuất.
+
+## Kích hoạt tài khoản bằng key
+
+Tài khoản mới có thể không có mật khẩu sẵn. Khi đó người quản trị gửi cho bạn **mã tài khoản** và một **key kích hoạt** dạng `XXXX-XXXX-XXXX-XXXX`. Bạn dùng key để tự đặt mật khẩu.
+
+<Steps>
+
+1. Trên màn hình **Đăng nhập**, bấm **Kích hoạt bằng key**. Màn hình đổi thành **Kích hoạt tài khoản**.
+
+2. Nhập **Tài khoản**, **Key kích hoạt**, **Mật khẩu mới** và **Nhập lại mật khẩu mới**. Mật khẩu cần ít nhất 8 ký tự, hai ô phải giống nhau.
+
+3. Bấm **Kích hoạt**. Hub đặt mật khẩu mới và đăng nhập luôn cho bạn.
+
+</Steps>
+
+Bấm **Quay lại đăng nhập** để trở về màn hình **Đăng nhập**.
+
+- Key chỉ dùng được **một lần**, và hết hạn sau **7 ngày** kể từ lúc cấp.
+- **Quên mật khẩu:** nhờ người quản trị cấp key mới cho tài khoản của bạn, rồi làm lại các bước trên. Key cũ chưa dùng sẽ hết tác dụng.
+- Key sai, đã dùng hoặc hết hạn: hub báo **"Key kích hoạt không đúng, đã dùng hoặc đã hết hạn. Hãy hỏi quản trị viên key mới."** Nhập sai nhiều lần cũng bị tạm khóa như khi sai mật khẩu.
+
+## Mở phần mềm mà không đăng nhập lại
+
+Ở trang **Ứng dụng**, bấm **Mở** trên thẻ phần mềm, ví dụ **Sổ Cái**. Ngay trước khi mở, hub giao cho phần mềm vé đăng nhập của bạn, nên phần mềm vào thẳng màn hình làm việc.
+
+Hub cũng giao vé cho mọi phần mềm đã cài khi bạn đăng nhập và khi hub làm mới vé. Vì vậy, khi hub đã đăng nhập, mở phần mềm từ menu Start cũng vào được sau giây lát.
+
+## Nút tài khoản
+
+Nút tài khoản là biểu tượng thanh trượt ngang ở góc trên bên phải hub, cạnh nút **Làm mới**. Bấm vào để thấy:
+
+- Tên tài khoản đang đăng nhập.
+- **Hết hạn:** hạn của vé đăng nhập hiện tại.
+- **Làm mới:** xin vé mới từ máy chủ cấp phép.
+- **Đăng xuất**.
+
+## Đăng xuất
+
+Bấm nút tài khoản → **Đăng xuất**. Hub về màn hình **Đăng nhập**.
+
+<Aside type='caution'>
+  Đăng xuất hub thì các phần mềm mở từ hub cũng đăng xuất. Ví dụ Sổ Cái đang mở
+  sẽ về màn hình **Mở Sổ Cái từ PortableSoftwareHub**. Lưu việc đang làm trước
+  khi đăng xuất.
+</Aside>
+
+## Khi mất mạng
+
+- Vé đăng nhập còn hạn (7 ngày kể từ lần làm mới gần nhất) thì hub vẫn mở được và vào thẳng các trang, kể cả khi mất mạng.
+- Khi mất mạng, bạn vẫn mở được phần mềm đã cài. Cài, cập nhật và trang **Quản trị** thì cần mạng.
+- Vé hết hạn thì hub hiện lại màn hình **Đăng nhập**. Kết nối mạng rồi đăng nhập lại.
+
+Tiếp theo: [Cài đặt](/portable-software-hub/huong-dan/cai-dat/).

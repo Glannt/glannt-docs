@@ -1,0 +1,126 @@
+---
+title: Quản trị
+description: Trang Quản trị của hub dành cho chủ sở hữu và người quản trị được cấp quyền - tạo, sửa, chặn tài khoản, cấp key kích hoạt, quản lý sản phẩm và khóa phát hành.
+sidebar:
+  order: 6
+sources:
+  - acc-soft CR-039 §4.1–4.3 (quyền portal:owner, portal:admin, portal:products; key kích hoạt; khóa phát hành)
+  - PortableSoftwareHub app/ui/pages/admin.slint, app/ui/components/nav-rail.slint (nhánh dev)
+  - PortableSoftwareHub app/src/ui_bridge/admin.rs, app/src/application/portal/admin.rs (thông báo, quyền Hub — …, tệp khóa riêng)
+  - PortableSoftwareHub app/src/view_model.rs (thông báo lỗi theo mã)
+  - portal-kit crates/portal-worker/src/api/admin.rs (key hạn mặc định 7 ngày, key mới thay key cũ chưa dùng)
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Trang này dành cho **chủ sở hữu** và **người quản trị** được cấp quyền. Người dùng bình thường không thấy mục **Quản trị** ở thanh bên trái.
+
+<Aside type='note'>
+  Chưa có ảnh chụp cho trang Quản trị. Trang sẽ được thêm ảnh khi có bản phát
+  hành.
+</Aside>
+
+## Ai thấy gì
+
+| Quyền của tài khoản         | Thấy trên trang **Quản trị**                                        |
+| --------------------------- | ------------------------------------------------------------------- |
+| Chủ sở hữu                  | Cả mục **Tài khoản** và mục **Sản phẩm**; cấp được mọi quyền        |
+| **Hub — Quản lý tài khoản** | Mục **Tài khoản**: tạo, sửa quyền, chặn, mở chặn, cấp key kích hoạt |
+| **Hub — Quản lý sản phẩm**  | Mục **Sản phẩm**: thêm, sửa sản phẩm, tạo và đổi khóa phát hành     |
+
+Chỉ chủ sở hữu cấp được hai quyền **Hub — Quản lý tài khoản** và **Hub — Quản lý sản phẩm**. Người quản trị chỉ cấp được những quyền chính mình có.
+
+Trang **Quản trị** cần mạng. Danh sách quyền lấy từ danh mục sản phẩm; nếu trang báo **Chưa có danh mục sản phẩm**, bấm **Làm mới** ở thanh trên rồi mở lại trang.
+
+## Tạo tài khoản
+
+<Steps>
+
+1. Bấm **Quản trị** ở thanh bên trái. Trong mục **Tài khoản**, khung **Tạo tài khoản** nằm trên cùng.
+
+2. Nhập **Mã tài khoản** (chỉ gồm chữ a-z, số 0-9 và các dấu `.` `_` `-`) và **Tên hiển thị**.
+
+3. Ô **Mật khẩu**: nhập mật khẩu (ít nhất 8 ký tự) để đặt luôn, hoặc **để trống** để cấp key kích hoạt cho người dùng tự đặt mật khẩu.
+
+4. Chọn quyền bằng các công tắc. Bấm một nút sau **Vai trò mẫu:** để chọn sẵn một nhóm quyền của sản phẩm.
+
+5. Bấm **Tạo tài khoản**. Hub báo **Đã tạo tài khoản** kèm mã tài khoản.
+
+</Steps>
+
+## Cấp key kích hoạt
+
+Để trống mật khẩu khi tạo tài khoản, hoặc bấm **Cấp key mới** trên một tài khoản trong danh sách. Hub hiện khung **Key kích hoạt cho** kèm mã tài khoản:
+
+- Key dạng `XXXX-XXXX-XXXX-XXXX`. Chọn key để sao chép.
+- Dòng **Hết hạn** cho biết hạn dùng key: 7 ngày kể từ lúc cấp.
+- **Key chỉ hiện lần này.** Gửi key và mã tài khoản cho người dùng, rồi bấm **Đã gửi, ẩn key**.
+
+Người dùng mở hub, bấm **Kích hoạt bằng key** và tự đặt mật khẩu: xem [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).
+
+**Người dùng quên mật khẩu:** bấm **Cấp key mới** trên tài khoản đó. Key mới thay key cũ chưa dùng. Mật khẩu cũ vẫn dùng được cho tới khi người dùng kích hoạt bằng key mới.
+
+<Aside type='caution'>
+  Key là chìa khóa vào tài khoản. Chỉ gửi cho đúng người, qua kênh riêng.
+</Aside>
+
+## Sửa quyền, chặn và mở chặn
+
+Mỗi dòng trong danh sách tài khoản ghi tên, mã tài khoản và tình trạng: **Đã chặn**, **Chưa kích hoạt** (key chưa dùng), các quyền đang có, hoặc **Chưa có quyền**.
+
+| Nút             | Làm gì                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Sửa quyền**   | Khung trên cùng đổi thành **Sửa quyền:** kèm mã tài khoản. Đổi công tắc, rồi bấm **Lưu quyền** hoặc **Hủy**. |
+| **Cấp key mới** | Cấp key kích hoạt mới (mục trên).                                                                            |
+| **Chặn**        | Chặn tài khoản: người đó không đăng nhập hay làm mới vé được nữa.                                            |
+| **Mở chặn**     | Mở lại tài khoản đã chặn.                                                                                    |
+
+## Sản phẩm và khóa phát hành
+
+Mục **Sản phẩm** dành cho chủ sở hữu và người có quyền **Hub — Quản lý sản phẩm**. Người có quyền này quyết định được hub cài gì lên máy người dùng: chỉ cấp cho người tin cậy.
+
+### Thêm sản phẩm
+
+<Steps>
+
+1. Trong mục **Sản phẩm**, bấm **Thêm sản phẩm**.
+
+2. Điền các ô:
+
+   - **Mã sản phẩm (vd. acc-soft)**.
+   - **Tên hiển thị**: trùng tên phần mềm trong **Programs and Features** của Windows.
+   - **Thư mục AppData (appDataId)**: tên thư mục dữ liệu của phần mềm trong `%APPDATA%`.
+   - **URL manifest (https://)**.
+   - **Quyền**, mỗi dòng một quyền dạng `mã = Nhãn`.
+   - **Vai trò mẫu**, mỗi dòng dạng `Tên vai trò: mã1, mã2`.
+
+3. Bấm **Lưu**. Hub tạo **khóa phát hành** cho sản phẩm ngay trên máy này: khóa riêng ghi vào một tệp trong thư mục `PortableHub\release-keys`, chỉ khóa công khai gửi lên máy chủ. Thông báo sau khi lưu ghi đường dẫn tệp khóa riêng.
+
+</Steps>
+
+<Aside type='danger'>
+  Ai có tệp khóa riêng thì ký được bản cài cho sản phẩm đó. Chép tệp ra nơi an
+  toàn ngoài máy (USB, két) và xóa bản trên máy nếu không cần. Mất tệp thì phải
+  đổi khóa phát hành.
+</Aside>
+
+### Sửa sản phẩm, đổi khóa phát hành
+
+Bấm **Sửa** trên một sản phẩm, đổi các ô, rồi:
+
+- **Lưu**: chỉ lưu thông tin, giữ khóa phát hành cũ.
+- **Lưu và đổi khóa phát hành**: tạo cặp khóa mới như khi thêm sản phẩm. Bản cài ký bằng khóa cũ sẽ không còn được hub chấp nhận.
+- **Đóng**: bỏ thay đổi.
+
+Một sản phẩm có thể ghi thêm **Chứng chỉ máy chủ chưa phủ quyền của sản phẩm này: chủ sở hữu cần cấp lại chứng chỉ Worker.** Việc này chủ sở hữu làm trên máy chủ cấp phép, không làm trong hub.
+
+## Thông báo hay gặp
+
+**"Thông tin chưa hợp lệ hoặc đã tồn tại. Kiểm tra lại các ô (mật khẩu cần ít nhất 8 ký tự)."**
+Mã tài khoản hoặc mã sản phẩm đã có, hoặc một ô sai định dạng.
+
+**"Tài khoản của bạn không có quyền làm việc này."**
+Bạn đang cấp một quyền mình không có, hoặc tài khoản chưa có quyền quản trị cần thiết. Hỏi chủ sở hữu.
+
+**"Máy chủ cấp phép chưa được cập nhật nên chưa quản trị được ở Hub. Hãy cập nhật Worker (portal-kit) rồi thử lại."**
+Máy chủ cấp phép còn bản cũ. Báo chủ sở hữu.

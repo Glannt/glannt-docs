@@ -2,7 +2,7 @@
 title: Cài đặt
 description: Chạy PortableSoftwareHub lần đầu, đăng nhập, rồi cài phần mềm từ trang Ứng dụng.
 sidebar:
-  order: 2
+  order: 3
 sources:
   - PortableSoftwareHub app/src/config.rs (thư mục cấu hình, PortableHub mặc định)
   - PortableSoftwareHub app/ui/pages/apps.slint, app/ui/components/app-tile.slint, app/ui/pages/app-detail.slint
@@ -23,7 +23,9 @@ Hub chạy thẳng từ tệp `portable-software-hub.exe`, không cần trình c
 
 2. Bấm đúp vào tệp để mở. Lần đầu, hub mở ở giữa màn hình. Các lần sau hub nhớ kích thước và vị trí cửa sổ.
 
-3. Màn hình **Trang chủ** hiện **Chào mừng đến Portable Software Hub**. Ô **Tình trạng hệ thống** ghi **Hoạt động bình thường** là hub đã sẵn sàng.
+3. Hub hiện màn hình **Đăng nhập**. Đăng nhập, hoặc kích hoạt tài khoản mới bằng key: xem [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).
+
+4. Màn hình **Trang chủ** hiện **Xin chào,** kèm tên của bạn. Ô **Tình trạng hệ thống** ghi **Hoạt động bình thường** là hub đã sẵn sàng.
 
 </Steps>
 
@@ -32,17 +34,9 @@ Lần chạy đầu, hub tự tạo:
 - `%APPDATA%\PortableSoftwareHub\`: cấu hình và dữ liệu của hub.
 - `%USERPROFILE%\PortableHub\`: các thư mục tải về, bộ nhớ đệm, sao lưu, nhật ký. Đổi được ở **Cài đặt** → **Thư mục lưu trữ**, rồi bấm **Lưu cấu hình**. Đường dẫn phải đầy đủ, ví dụ `D:\PortableHub\Downloads`.
 
-## Đăng nhập
+## Xem phần mềm của bạn
 
-<Steps>
-
-1. Bấm **Ứng dụng** ở thanh bên trái.
-
-2. Nhập **Tài khoản** và **Mật khẩu** do người quản trị cấp, rồi bấm **Đăng nhập**.
-
-3. Danh sách **Ứng dụng của bạn** hiện ra. Thanh trên cùng ghi ngày tài khoản **Hết hạn**.
-
-</Steps>
+Bấm **Ứng dụng** ở thanh bên trái. Danh sách **Ứng dụng của bạn** hiện ra.
 
 <Aside>
   Hub chỉ kết nối tới máy chủ cấp phép của Glannt và các địa chỉ có trong tài
