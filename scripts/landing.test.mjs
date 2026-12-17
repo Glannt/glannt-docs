@@ -71,3 +71,26 @@ test('html.js is set before first paint', { skip }, async () => {
   const { html } = await landing();
   assert.match(html, /<head>[\s\S]*classList\.add\("?'?js[\s\S]*<\/head>/);
 });
+
+test('hero copy', { skip }, async () => {
+  const { html } = await landing();
+  assert.ok(html.includes('Phần mềm nhỏ, gọn cho máy Windows của bạn'));
+  assert.ok(html.includes('v0.1 · Windows 64-bit'));
+});
+
+test('psh illustration labelled', { skip }, async () => {
+  const { html } = await landing();
+  assert.match(html, /aria-label="[^"]*PortableSoftwareHub[^"]*"/);
+});
+
+test(
+  'hero animations are disabled under reduced motion',
+  { skip },
+  async () => {
+    const { css } = await landing();
+    assert.match(
+      css.slice(css.lastIndexOf('prefers-reduced-motion')),
+      /animation:\s*none/,
+    );
+  },
+);
