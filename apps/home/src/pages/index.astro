@@ -1,0 +1,181 @@
+---
+import '@glannt/theme/styles/theme.css';
+import '../styles/landing.css';
+import Header from '../components/landing/Header.astro';
+import Hero from '../components/landing/Hero.astro';
+import Steps from '../components/landing/Steps.astro';
+import DocsLinks from '../components/landing/DocsLinks.astro';
+import Faq from '../components/landing/Faq.astro';
+import Footer from '../components/landing/Footer.astro';
+import Launcher from '../components/landing/Launcher.astro';
+import Products from '../components/landing/Products.astro';
+import ProductDetail from '../components/landing/ProductDetail.astro';
+import SoCai from '../components/illustrations/SoCai.astro';
+import ImageConverter from '../components/illustrations/ImageConverter.astro';
+import Newic from '../components/illustrations/Newic.astro';
+import { appHref } from '@glannt/theme/lib/projects';
+
+const soCaiDocs = appHref('acc-soft', import.meta.env.DEV);
+
+const description =
+  'Phần mềm của Glannt cho Windows, cài và cập nhật ở một chỗ qua Launcher, kèm hướng dẫn sử dụng.';
+---
+
+<!doctype html>
+<html
+  lang='vi'
+  data-theme='dark'
+  class='dark'
+>
+  <head>
+    <meta charset='utf-8' />
+    <meta
+      name='viewport'
+      content='width=device-width, initial-scale=1'
+    />
+    <title>Phần mềm Glannt</title>
+    <meta
+      name='description'
+      content={description}
+    />
+    <meta
+      property='og:title'
+      content='Phần mềm Glannt'
+    />
+    <meta
+      property='og:description'
+      content={description}
+    />
+    <meta
+      property='og:image'
+      content='/favicon.svg'
+    />
+    <link
+      rel='icon'
+      href='/favicon.svg'
+      type='image/svg+xml'
+    />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body class='landing'>
+    <Header />
+    <main>
+      <Hero />
+      <Launcher />
+      <Products />
+      <ProductDetail
+        id='so-cai'
+        title='Sổ Cái'
+        status='Đã phát hành'
+      >
+        <SoCai slot='illustration' />
+        <p>
+          Giúp bạn rà các tệp Excel xuất từ KiotViet và chỉ ra chỗ chênh lệch
+          cần kiểm tra, để bạn xem lại với chứng từ nguồn.
+        </p>
+        <Fragment slot='extra'>
+          <div class='cols'>
+            <div>
+              <h3>Làm gì</h3>
+              <ul>
+                <li>
+                  Đọc các tệp Excel xuất từ KiotViet; bạn tự khai báo tệp có
+                  những cột nào.
+                </li>
+                <li>
+                  Ghép hai tệp theo mã, so các khoản tiền, ra bảng đối soát mỗi
+                  mã một dòng.
+                </li>
+                <li>Kiểm tra từng dòng theo bộ tiêu chí bạn tạo.</li>
+                <li>Ghi lại kết quả xác minh từng phát hiện, kèm ghi chú.</li>
+                <li>Lưu các lần chạy để xem lại.</li>
+              </ul>
+            </div>
+            <div class='fine'>
+              <h3>Không làm</h3>
+              <ul>
+                <li>
+                  Không sửa dữ liệu trên KiotViet; không xuất, sửa, hủy hay gửi
+                  hóa đơn.
+                </li>
+                <li>
+                  Không xác nhận tiền mặt đã thu, không đối chiếu sao kê ngân
+                  hàng, ví điện tử hay tiền thu hộ (COD).
+                </li>
+                <li>Không đọc hóa đơn giấy.</li>
+                <li>
+                  Khi báo cáo chỉ có số tổng, app không tự chỉ ra hóa đơn nào
+                  gây chênh lệch.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Lợi ích</h3>
+              <ul>
+                <li>Mỗi kết quả chỉ rõ nằm ở tệp nào, trang nào, dòng nào.</li>
+                <li>
+                  Dữ liệu nằm trên máy của bạn; tệp Excel chỉ được đọc, không bị
+                  sửa.
+                </li>
+                <li>
+                  Quy trình, tệp và kết quả không gửi đi; chỉ việc đăng nhập cần
+                  mạng.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class='note'>
+            Mỗi phát hiện chỉ là lời nhắc để bạn kiểm tra lại, không phải kết
+            luận. Các quy tắc trong app là quy tắc do bạn tạo.
+          </p>
+          <div class='detail-actions'>
+            <a
+              class='btn btn-ghost'
+              href={`${soCaiDocs}huong-dan/`}
+            >
+              Tài liệu
+            </a>
+          </div>
+        </Fragment>
+      </ProductDetail>
+      <ProductDetail
+        id='image-converter'
+        flip
+        title='image-converter'
+        status='Sắp ra mắt'
+      >
+        <ImageConverter slot='illustration' />
+        <p>
+          Ứng dụng Windows đổi hàng loạt ảnh JPG, JPEG, PNG sang WebP hoặc AVIF,
+          chạy offline.
+        </p>
+        <ul>
+          <li>Quét thư mục theo đệ quy, bỏ qua tệp trùng.</li>
+          <li>
+            Chọn thư mục đầu ra; tệp đã có sẽ bị bỏ qua trừ khi bạn bật ghi đè.
+          </li>
+          <li>Có thể giảm kích thước ảnh, giữ nguyên tỷ lệ.</li>
+          <li>Xem tiến độ, trạng thái từng tệp, tóm tắt và lỗi.</li>
+          <li>Ảnh xuất ra không giữ EXIF/ICC (đã bị xóa metadata).</li>
+        </ul>
+      </ProductDetail>
+      <ProductDetail
+        id='newic'
+        title='newic'
+        status='Đang phát triển'
+      >
+        <Newic slot='illustration' />
+        <p>Đang phát triển. Khi phát hành, app sẽ có trong Launcher.</p>
+      </ProductDetail>
+      <Steps />
+      <DocsLinks />
+      <Faq />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/landing.ts';
+    </script>
+  </body>
+</html>

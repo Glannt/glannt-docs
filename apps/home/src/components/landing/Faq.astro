@@ -1,0 +1,35 @@
+---
+const faqs = [
+  {
+    q: 'Máy tôi cần có gì để chạy?',
+    a: 'Windows 64-bit và PowerShell (có sẵn trong Windows; Launcher dùng nó để kiểm tra chữ ký số của bộ cài). Cửa sổ tối thiểu 900 × 600.',
+  },
+  {
+    q: 'Có cần mạng không?',
+    a: 'Cần khi đăng nhập, kích hoạt tài khoản, kiểm tra bản mới và tải phần mềm. Khi vé đăng nhập còn hạn (7 ngày), Launcher vẫn mở được lúc mất mạng.',
+  },
+  {
+    q: 'Dữ liệu Sổ Cái nằm ở đâu?',
+    a: 'Trên máy của bạn. Chỉ việc đăng nhập và làm mới vé cần mạng; quy trình, tệp và kết quả không được gửi đi.',
+  },
+  {
+    q: 'Làm sao có tài khoản?',
+    a: 'Tài khoản mới được kích hoạt bằng key do người quản trị cấp. Chưa có key thì liên hệ người quản trị của bạn.',
+  },
+];
+---
+
+<section
+  class='faq'
+  id='faq'
+>
+  <h2 class='section-title reveal'>Câu hỏi thường gặp</h2>
+  <div class='faq-list reveal'>
+    {faqs.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

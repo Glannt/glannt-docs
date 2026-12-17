@@ -1,0 +1,35 @@
+---
+import logo from '@glannt/theme/assets/logo.svg?url';
+import {
+  LAUNCHER_LABEL,
+  appHref,
+  launcher,
+  products,
+} from '@glannt/theme/lib/projects';
+import { names } from '../../data/landing';
+---
+
+<footer class='site-footer'>
+  <a
+    href='/'
+    class='brand'
+    aria-label='Glannt'
+  >
+    <img
+      src={logo}
+      alt=''
+      width='24'
+      height='24'
+    />
+    <span>Glannt</span>
+  </a>
+  <nav aria-label='Tài liệu'>
+    <a href={appHref(launcher.slug, import.meta.env.DEV)}>{LAUNCHER_LABEL}</a>
+    {products.map((p) => (
+      <a href={appHref(p.slug, import.meta.env.DEV)}>
+        {names[p.slug] ?? p.title}
+      </a>
+    ))}
+  </nav>
+  <p>© 2026 Glannt</p>
+</footer>

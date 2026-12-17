@@ -6,6 +6,7 @@
     ".": "./index.ts",
     "./route-middleware": "./route-middleware.ts",
     "./styles/*": "./styles/*",
+    "./assets/*": "./assets/*",
     "./lib/*": "./lib/*.ts",
     "./components/ui/*": "./components/ui/*.tsx",
     "./components/*": "./components/*"

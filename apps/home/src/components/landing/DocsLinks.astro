@@ -1,0 +1,37 @@
+---
+import {
+  LAUNCHER_LABEL,
+  appHref,
+  launcher,
+  products,
+} from '@glannt/theme/lib/projects';
+import { names } from '../../data/landing';
+
+const items = [
+  { p: launcher, name: LAUNCHER_LABEL, desc: launcher.description },
+  ...products.map((p) => ({
+    p,
+    name: names[p.slug] ?? p.title,
+    desc: p.description,
+  })),
+];
+---
+
+<section
+  class='docs-links'
+  id='tai-lieu'
+>
+  <h2 class='section-title reveal'>Tài liệu</h2>
+  <div class='docs-grid'>
+    {items.map(({ p, name, desc }) => (
+      <a
+        class='card spotlight reveal'
+        href={`${appHref(p.slug, import.meta.env.DEV)}huong-dan/`}
+      >
+        <h3>{name}</h3>
+        <p>{desc}</p>
+        <span class='card-cta'>Hướng dẫn sử dụng</span>
+      </a>
+    ))}
+  </div>
+</section>

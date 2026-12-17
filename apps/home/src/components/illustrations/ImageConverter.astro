@@ -1,0 +1,89 @@
+---
+// 6x4 pixel grid fades in, a teal copy sweeps over it left to right, size bar shrinks.
+const cells = Array.from({ length: 24 }, (_, n) => ({
+  c: n % 6,
+  r: Math.floor(n / 6),
+}));
+---
+
+<svg
+  class='illo imgc'
+  viewBox='0 0 400 280'
+  role='img'
+  aria-label='image-converter: lưới ảnh JPG được đổi sang WebP, thanh dung lượng thu nhỏ'
+>
+  {cells.map(({ c, r }) => (
+    <rect
+      class='px'
+      style={`--i:${c + r}`}
+      x={30 + c * 24}
+      y={50 + r * 24}
+      width='20'
+      height='20'
+      rx='3'
+      fill='#52525b'
+    ></rect>
+  ))}
+  <g
+    class='out'
+    transform='translate(200 0)'
+  >
+    {cells.map(({ c, r }) => (
+      <rect
+        x={30 + c * 24}
+        y={50 + r * 24}
+        width='20'
+        height='20'
+        rx='3'
+        fill='#14b8a6'
+        opacity={0.45 + ((c * 3 + r * 5) % 5) * 0.14}
+      ></rect>
+    ))}
+  </g>
+  <g class='pill'>
+    <rect
+      x='140'
+      y='20'
+      width='120'
+      height='24'
+      rx='12'
+      fill='#0d9488'
+      fill-opacity='0.2'
+      stroke='#14b8a6'
+    ></rect>
+    <text
+      x='200'
+      y='36'
+      text-anchor='middle'
+      font-size='12'
+      fill='#5eead4'
+    >
+      JPG → WebP
+    </text>
+  </g>
+  <rect
+    x='30'
+    y='200'
+    width='340'
+    height='10'
+    rx='5'
+    fill='#27272a'
+  ></rect>
+  <rect
+    class='bar'
+    x='30'
+    y='200'
+    width='340'
+    height='10'
+    rx='5'
+    fill='#14b8a6'
+  ></rect>
+  <text
+    x='30'
+    y='236'
+    font-size='12'
+    fill='#a1a1aa'
+  >
+    Dung lượng
+  </text>
+</svg>

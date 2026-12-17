@@ -1,55 +1,55 @@
 ---
 title: Tải, cài đặt và đăng nhập
-description: Cách nhận bản cài, cài app lên máy Windows, rồi đăng nhập ở PortableSoftwareHub để mở Sổ Cái.
+description: Tải Launcher, cài Sổ Cái từ trang Ứng dụng của Launcher, rồi đăng nhập một lần để mở Sổ Cái.
 sidebar:
   order: 1
 sources:
   - acc-soft CR-039 (đăng nhập một lần ở PortableSoftwareHub, bỏ màn hình đăng nhập trong app)
   - acc-soft apps/desktop/src/components/OpenFromHubScreen.tsx, components/Sidebar.tsx, components/LicensePanel.tsx, lib/license.ts (nhánh dev)
   - acc-soft tauri.conf.json (productName, identifier, version 0.2.0)
+  - PortableSoftwareHub docs huong-dan/tai-ve.mdx, dang-nhap.mdx, cai-dat.mdx
+  - GitHub Release Glannt/PortableSoftwareHub v0.1.0 (Sổ Cái phải là bản mới mở từ Hub; cài, cập nhật, mở, gỡ qua manifest có chữ ký)
   - acc-soft-user-guide-facts.md §2.1
 ---
 
-import { Aside, Badge, Steps } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import Screenshot from '@glannt/theme/components/Screenshot.astro';
 import danhSach from '~/assets/shots/lam-quen/1-danh-sach-quy-trinh.webp';
 
-**Làm xong trang này:** app đã nằm trên máy của bạn, bạn đã đăng nhập ở PortableSoftwareHub và mở được Sổ Cái tới màn hình **Quy trình**.
+**Làm xong trang này:** Sổ Cái đã được cài qua Launcher, bạn đã đăng nhập ở Launcher và mở được Sổ Cái tới màn hình **Quy trình**.
 
-**Trước khi bắt đầu:** một máy tính Windows có mạng, quyền cài phần mềm trên máy đó (nếu máy của công ty, hỏi bộ phận IT), [PortableSoftwareHub](/portable-software-hub/huong-dan/tai-ve/), và **tài khoản** cùng **mật khẩu** (hoặc **key kích hoạt**) do quản trị viên cấp.
+**Trước khi bắt đầu:** một máy tính Windows 64-bit có mạng và **tài khoản** cùng **mật khẩu** (hoặc **key kích hoạt**) do quản trị viên cấp.
 
-## Nhận bản cài
+## Cài Sổ Cái qua Launcher
 
-Ở phiên bản hiện tại, app **chưa có trang tải công khai**. Người phụ trách phần mềm gửi cho bạn tệp cài đặt (đuôi `.msi` hoặc `.exe`), hoặc cài sẵn giúp bạn trên từng máy.
-
-<Aside type='caution'>
-  Chỉ chạy tệp cài đặt nhận trực tiếp từ người phụ trách. Nếu Windows hiện cảnh
-  báo khi mở tệp, dừng lại và hỏi người phụ trách trước khi tiếp tục.
-</Aside>
-
-## Cài đặt
+Sổ Cái cài qua Launcher. Bạn tải Launcher một lần, rồi cài Sổ Cái từ trong Launcher.
 
 <Steps>
 
-1. Mở tệp cài đặt vừa nhận (bấm đúp).
+1. Tải Launcher và kiểm tra tệp: xem [Tải về](/portable-software-hub/huong-dan/tai-ve/).
 
-2. Làm theo các bước của trình cài đặt Windows cho tới khi báo cài xong.
+2. Mở Launcher và đăng nhập bằng **Tài khoản** và **Mật khẩu** do quản trị viên cấp. Tài khoản mới nhận **key kích hoạt** thay cho mật khẩu: bấm **Kích hoạt bằng key**. Xem [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).
 
-3. Tên app trên máy là **So Cai**; cửa sổ app có tiêu đề **Sổ Cái — Đối soát KiotViet**. Mở app theo mục dưới.
+3. Ở trang **Ứng dụng** của Launcher, bấm **Cài** trên thẻ **Sổ Cái**. Launcher tải bộ cài, kiểm tra rồi cài tự động. Xem [Cài đặt](/portable-software-hub/huong-dan/cai-dat/).
+
+4. Khi thẻ ghi **Đã cài**, tiếp tục theo mục dưới để mở Sổ Cái.
 
 </Steps>
 
+<Aside type='caution'>
+  Sổ Cái phải là bản mới, mở từ Launcher. Bản Sổ Cái cũ có màn hình đăng nhập
+  riêng. Cập nhật, mở và gỡ Sổ Cái cũng làm ở trang **Ứng dụng** của Launcher.
+</Aside>
+
 ## Mở Sổ Cái lần đầu
 
-Sổ Cái không có màn hình đăng nhập riêng. Bạn đăng nhập một lần ở PortableSoftwareHub (gọi tắt là Hub), rồi mở Sổ Cái từ Hub mà không phải đăng nhập lại.
+Sổ Cái không có màn hình đăng nhập riêng. Bạn đăng nhập một lần ở Launcher, rồi mở Sổ Cái từ Launcher mà không phải đăng nhập lại.
 
 <Steps>
 
-1. Mở Hub và đăng nhập bằng **Tài khoản** và **Mật khẩu** do quản trị viên cấp. Tài khoản mới nhận **key kích hoạt** thay cho mật khẩu: bấm **Kích hoạt bằng key**. Xem [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).
+1. Ở Launcher đã đăng nhập, vào trang **Ứng dụng** và bấm **Mở** trên thẻ **Sổ Cái**.
 
-2. Ở trang **Ứng dụng** của Hub, bấm **Mở** trên thẻ **Sổ Cái**.
-
-3. Sổ Cái mở màn hình **Quy trình**. Menu tài khoản ở thanh bên ghi tên của bạn.
+2. Sổ Cái mở màn hình **Quy trình**. Menu tài khoản ở thanh bên ghi tên của bạn.
 
 </Steps>
 
@@ -59,9 +59,9 @@ Sổ Cái không có màn hình đăng nhập riêng. Bạn đăng nhập một 
   caption='Màn hình đầu tiên khi mở Sổ Cái. Ảnh chụp từ phiên bản trước; thanh bên hiện tại khác.'
 />
 
-Mở Sổ Cái từ menu Start khi Hub chưa đăng nhập thì app chỉ hiện màn hình **Mở Sổ Cái từ PortableSoftwareHub**. Mở Hub và đăng nhập. Nếu Hub đã đăng nhập, cửa sổ Sổ Cái tự vào trong giây lát.
+Mở Sổ Cái từ menu Start khi Launcher chưa đăng nhập thì app chỉ hiện màn hình **Mở Sổ Cái từ PortableSoftwareHub**. Mở Launcher và đăng nhập. Nếu Launcher đã đăng nhập, cửa sổ Sổ Cái tự vào trong giây lát.
 
-Thông báo khi đăng nhập (sai mật khẩu, tài khoản bị khóa, mất mạng…) hiện ở Hub: xem [Câu hỏi thường gặp của Hub](/portable-software-hub/huong-dan/cau-hoi-thuong-gap/).
+Thông báo khi đăng nhập (sai mật khẩu, tài khoản bị khóa, mất mạng…) hiện ở Launcher: xem [Câu hỏi thường gặp của Launcher](/portable-software-hub/huong-dan/cau-hoi-thuong-gap/).
 
 ## Dữ liệu của bạn ở đâu
 
@@ -71,14 +71,10 @@ Tiếp theo, đọc [Làm quen với màn hình](/acc-soft/huong-dan/lam-quen/).
 
 ## Tài khoản và giấy phép
 
-- Đăng nhập và đăng xuất đều làm ở Hub. **Quên mật khẩu:** nhờ quản trị viên cấp key kích hoạt mới, rồi đặt mật khẩu mới bằng **Kích hoạt bằng key** ở Hub.
-- Hub giao cho Sổ Cái một vé đăng nhập có hạn 7 ngày. Sổ Cái tự làm mới vé khi máy có mạng, kể cả khi Hub đang đóng.
+- Đăng nhập và đăng xuất đều làm ở Launcher. **Quên mật khẩu:** nhờ quản trị viên cấp key kích hoạt mới, rồi đặt mật khẩu mới bằng **Kích hoạt bằng key** ở Launcher.
+- Launcher giao cho Sổ Cái một vé đăng nhập có hạn 7 ngày. Sổ Cái tự làm mới vé khi máy có mạng, kể cả khi Launcher đang đóng.
 - **Vé hết hạn hoặc tài khoản bị chặn:** app vào **Chế độ chỉ xem**. Bạn vẫn xem được các lần chạy cũ và giấy phép, nhưng không chạy hay sửa được. Kết nối mạng để làm mới vé.
 - Xem giấy phép, quyền của bạn, hoặc bấm **Làm mới**: menu tài khoản → **Giấy phép**.
-- **Đăng xuất:** Sổ Cái không có nút Đăng xuất. Đăng xuất ở Hub thì Sổ Cái cũng đăng xuất và về màn hình **Mở Sổ Cái từ PortableSoftwareHub**.
-- Đăng nhập Hub bằng tài khoản khác thì Sổ Cái đang mở chuyển sang tài khoản đó.
+- **Đăng xuất:** Sổ Cái không có nút Đăng xuất. Đăng xuất ở Launcher thì Sổ Cái cũng đăng xuất và về màn hình **Mở Sổ Cái từ PortableSoftwareHub**.
+- Đăng nhập Launcher bằng tài khoản khác thì Sổ Cái đang mở chuyển sang tài khoản đó.
 - Mỗi người chỉ dùng được những nút mà tài khoản của mình được cấp quyền.
-
-## Cài qua PortableSoftwareHub <Badge text='Sắp có' variant='caution' />
-
-Sổ Cái sẽ cài và cập nhật được qua [PortableSoftwareHub](/portable-software-hub/huong-dan/): trên trang **Ứng dụng** của hub, bấm **Cài** hoặc **Cập nhật lên** trên thẻ **Sổ Cái**. Trang này sẽ được cập nhật khi tính năng phát hành.

@@ -1,35 +1,62 @@
 ---
 title: Tải về
-description: Cách nhận PortableSoftwareHub và máy cần có gì để chạy.
+description: Tải Launcher từ GitHub Release, kiểm tra tệp, và máy cần có gì để chạy.
 sidebar:
   order: 1
 sources:
-  - PortableSoftwareHub docs/engineering/RELEASE-PROCESS.md (chưa có installer; dự kiến GitHub Release kèm SHA-256)
+  - GitHub Release Glannt/PortableSoftwareHub v0.1.0 (portable-software-hub.exe + .sha256, known issues)
   - PortableSoftwareHub app/src/infrastructure/security.rs (kiểm chữ ký bằng PowerShell)
 ---
 
-import { Aside, Badge } from '@astrojs/starlight/components';
+import { Aside, LinkButton } from '@astrojs/starlight/components';
 
-**Làm xong trang này:** bạn có tệp `portable-software-hub.exe` trên máy.
+**Làm xong trang này:** bạn có tệp `portable-software-hub.exe` trên máy, đã kiểm tra đúng tệp gốc.
+
+<Aside>
+  Tệp Launcher có tên chuẩn là `portable-software-hub.exe` (tên gốc của app là
+  PortableSoftwareHub). Tìm đúng tên này trong thư mục tải về, trong Task
+  Manager hoặc khi Windows hỏi có cho chạy không.
+</Aside>
 
 ## Máy cần có
 
-- Windows 64-bit (x86_64). Trên Windows 11, cửa sổ hub có nền mờ và góc bo tròn.
-- **PowerShell** có sẵn trong Windows (hub dùng nó để kiểm tra chữ ký số của bộ cài).
-- Kết nối Internet khi đăng nhập, kích hoạt tài khoản, kiểm tra bản mới, tải phần mềm và dùng trang **Quản trị**. Khi vé đăng nhập còn hạn, hub vẫn mở được lúc mất mạng.
+- Windows 64-bit (x86_64). Trên Windows 11, cửa sổ Launcher có nền mờ và góc bo tròn.
+- **PowerShell** có sẵn trong Windows (Launcher dùng nó để kiểm tra chữ ký số của bộ cài).
+- Kết nối Internet khi đăng nhập, kích hoạt tài khoản, kiểm tra bản mới, tải phần mềm và dùng trang **Quản trị**. Khi vé đăng nhập còn hạn (7 ngày), Launcher vẫn mở được lúc mất mạng.
 - Màn hình đủ cho cửa sổ tối thiểu 900 × 600.
 
-## Nhận tệp
+## Tải tệp
 
-Ở phiên bản hiện tại, hub **chưa có trang tải công khai**. Người phụ trách phần mềm gửi cho bạn tệp `portable-software-hub.exe`, hoặc chép sẵn giúp bạn vào máy.
+Launcher được phát hành trên [GitHub Release](https://github.com/Glannt/PortableSoftwareHub/releases/latest). Bản hiện tại là **v0.1.0**, một tệp exe chạy trực tiếp (chưa có bộ cài).
+
+<LinkButton
+  href='https://github.com/Glannt/PortableSoftwareHub/releases/latest/download/portable-software-hub.exe'
+  icon='download'
+  iconPlacement='start'
+>
+  Tải portable-software-hub.exe
+</LinkButton>
+
+## Kiểm tra tệp
+
+Mở PowerShell ở thư mục chứa tệp vừa tải, rồi chạy:
+
+```powershell
+Get-FileHash portable-software-hub.exe -Algorithm SHA256
+```
+
+Mã trong cột **Hash** phải khớp với mã SHA-256 ghi trên trang [GitHub Release](https://github.com/Glannt/PortableSoftwareHub/releases/latest) (hoặc trong tệp `portable-software-hub.exe.sha256` đi kèm). Không khớp thì xóa tệp và tải lại.
 
 <Aside type='caution'>
-  Chỉ dùng tệp nhận trực tiếp từ người phụ trách. Nếu Windows hiện cảnh báo
-  (SmartScreen) khi mở tệp, dừng lại và hỏi người phụ trách trước khi tiếp tục.
+  Exe chưa ký số, nên lần đầu chạy Windows SmartScreen có thể cảnh báo. Chỉ bấm
+  **More info** → **Run anyway** khi mã SHA-256 đã khớp. Chỉ tải từ trang GitHub
+  Release ở trên, không dùng tệp từ nguồn khác.
 </Aside>
 
-## Trang tải chính thức <Badge text='Sắp có' variant='caution' />
+## Lưu ý của bản 0.1
 
-Các bản phát hành sẽ được đăng trên GitHub Release của dự án, kèm mã kiểm tra SHA-256 để bạn đối chiếu tệp đã tải. Trang này sẽ được cập nhật khi có bản đầu tiên.
+- Launcher chưa tự cập nhật chính nó: khi có bản mới, tải lại từ trang Release.
+- Phần mềm cài qua Launcher và tệp tải về nằm ở `%USERPROFILE%\PortableHub\`; cấu hình Launcher nằm ở `%APPDATA%\PortableSoftwareHub\`.
+- Sổ Cái phải dùng bản mới, mở từ Launcher. Bản Sổ Cái cũ có màn hình đăng nhập riêng.
 
 Tiếp theo: [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).

@@ -1,0 +1,132 @@
+---
+// Two sheets, four rows each; rows slide in, links draw, checks pop, last pair flags a mismatch.
+const rows = [90, 125, 160, 195];
+const w = [90, 70, 100, 80];
+---
+
+<svg
+  class='illo socai'
+  viewBox='0 0 400 280'
+  role='img'
+  aria-label='Sổ Cái: hai bảng kê được ghép dòng theo dòng, ba dòng khớp có dấu tích, một dòng chênh lệch được đánh dấu để kiểm tra lại'
+>
+  <defs>
+    <linearGradient
+      id='socai-g'
+      x1='0'
+      y1='0'
+      x2='1'
+      y2='1'
+    >
+      <stop
+        offset='0'
+        stop-color='#9f1239'
+      ></stop>
+      <stop
+        offset='1'
+        stop-color='#7f1d1d'
+      ></stop>
+    </linearGradient>
+  </defs>
+  {[30, 240].map((x) => (
+    <rect
+      x={x}
+      y='50'
+      width='130'
+      height='190'
+      rx='12'
+      fill='#18181b'
+      stroke='url(#socai-g)'
+      stroke-width='2'
+    ></rect>
+  ))}
+  {[
+    ['HĐ chi tiết', 95],
+    ['BC cuối ngày', 305],
+  ].map(([t, x]) => (
+    <text
+      x={x}
+      y='40'
+      text-anchor='middle'
+      font-size='12'
+      fill='#a1a1aa'
+    >
+      {t}
+    </text>
+  ))}
+  {rows.map((y, i) => (
+    <>
+      <rect
+        class='row'
+        style={`--i:${i}`}
+        x='44'
+        y={y - 5}
+        width={w[i]}
+        height='10'
+        rx='5'
+        fill='url(#socai-g)'
+      ></rect>
+      <rect
+        class='row'
+        style={`--i:${i + 1}`}
+        x='254'
+        y={y - 5}
+        width={w[3 - i]}
+        height='10'
+        rx='5'
+        fill='url(#socai-g)'
+      ></rect>
+    </>
+  ))}
+  {rows.slice(0, 3).map((y, i) => (
+    <>
+      <path
+        class='link'
+        style={`--i:${i}`}
+        d={`M160 ${y}H240`}
+        pathLength='100'
+        stroke='#fb7185'
+        stroke-width='2'
+        stroke-dasharray='100'
+        fill='none'
+      ></path>
+      <g transform={`translate(200 ${y})`}>
+        <g
+          class='check'
+          style={`--i:${i}`}
+        >
+          <circle
+            r='10'
+            fill='#9f1239'
+          ></circle>
+          <path
+            d='M-4 0L-1 3L4 -3'
+            stroke='#fff'
+            stroke-width='2'
+            stroke-linecap='round'
+            fill='none'
+          ></path>
+        </g>
+      </g>
+    </>
+  ))}
+  <g transform='translate(200 195)'>
+    <g class='warn'>
+      <circle
+        r='10'
+        fill='#f59e0b'
+      ></circle>
+      <path
+        d='M0 -5V1'
+        stroke='#18181b'
+        stroke-width='2.5'
+        stroke-linecap='round'
+      ></path>
+      <circle
+        cy='5'
+        r='1.5'
+        fill='#18181b'
+      ></circle>
+    </g>
+  </g>
+</svg>

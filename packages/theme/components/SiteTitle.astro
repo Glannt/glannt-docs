@@ -1,11 +1,14 @@
 ---
 // Starlight SiteTitle override: "Glannt Docs", then the project and version pickers.
 import { LinkMenu, type MenuOption } from './HeaderMenus';
+import Logo from '../assets/logo.svg';
 import {
   HOME_TITLE,
+  LAUNCHER_LABEL,
   appHref,
   findProject,
-  projects,
+  launcher,
+  products,
   versionOfPath,
   versionPrefix,
 } from '../lib/projects';
@@ -14,8 +17,10 @@ const dev = import.meta.env.DEV;
 const slug = import.meta.env.BASE_URL.replace(/^\/|\/$/g, '') || undefined;
 const project = slug ? findProject(slug) : undefined;
 
-const projectOptions: MenuOption[] = projects.map((p) => ({
+// The launcher (PSH) leads as shared guidance, then the products.
+const projectOptions: MenuOption[] = [launcher, ...products].map((p) => ({
   label: p.title,
+  hint: p === launcher ? LAUNCHER_LABEL : undefined,
   href: appHref(p.slug, dev),
   selected: p.slug === slug,
 }));
@@ -37,9 +42,14 @@ if (project) {
 <div class='glannt-title flex min-w-0 items-center gap-2'>
   <a
     href={appHref(undefined, dev)}
-    class='glannt-home max-[50rem]:hidden'
+    class='glannt-home flex items-center gap-2'
+    aria-label={HOME_TITLE}
   >
-    {HOME_TITLE}
+    <Logo
+      class='size-7 shrink-0'
+      aria-hidden='true'
+    />
+    <span class='max-[50rem]:hidden'>{HOME_TITLE}</span>
   </a>
   <span
     class='text-gray-400 max-[50rem]:hidden'
