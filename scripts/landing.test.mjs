@@ -86,7 +86,7 @@ test('hero copy', { skip }, async () => {
 
 test('psh illustration labelled', { skip }, async () => {
   const { html } = await landing();
-  assert.match(html, /aria-label="[^"]*PortableSoftwareHub[^"]*"/);
+  assert.match(html, /aria-label="[^"]*Launcher[^"]*"/);
 });
 
 test(
@@ -215,8 +215,7 @@ test('PSH is the launcher, not a product', { skip }, async () => {
   assert.ok(!/card-psh/.test(grid[0]));
   const cards = grid[0].match(/<a [^>]*class="[^"]*card [\s\S]*?<\/a>/g) ?? [];
   assert.equal(cards.length, 3);
-  for (const c of cards)
-    assert.ok(c.includes('Cài qua PortableSoftwareHub'), c);
+  for (const c of cards) assert.ok(c.includes('Cài qua Launcher'), c);
 });
 
 test('launcher section follows hero and has CTAs', { skip }, async () => {

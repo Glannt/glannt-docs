@@ -1,6 +1,6 @@
 ---
 title: Quản trị
-description: Trang Quản trị của hub dành cho chủ sở hữu và người quản trị được cấp quyền - tạo, sửa, chặn tài khoản, cấp key kích hoạt, quản lý sản phẩm và khóa phát hành.
+description: Trang Quản trị của Launcher dành cho chủ sở hữu và người quản trị được cấp quyền - tạo, sửa, chặn tài khoản, cấp key kích hoạt, quản lý sản phẩm và khóa phát hành.
 sidebar:
   order: 6
 sources:
@@ -44,19 +44,19 @@ Trang **Quản trị** cần mạng. Danh sách quyền lấy từ danh mục s�
 
 4. Chọn quyền bằng các công tắc. Bấm một nút sau **Vai trò mẫu:** để chọn sẵn một nhóm quyền của sản phẩm.
 
-5. Bấm **Tạo tài khoản**. Hub báo **Đã tạo tài khoản** kèm mã tài khoản.
+5. Bấm **Tạo tài khoản**. Launcher báo **Đã tạo tài khoản** kèm mã tài khoản.
 
 </Steps>
 
 ## Cấp key kích hoạt
 
-Để trống mật khẩu khi tạo tài khoản, hoặc bấm **Cấp key mới** trên một tài khoản trong danh sách. Hub hiện khung **Key kích hoạt cho** kèm mã tài khoản:
+Để trống mật khẩu khi tạo tài khoản, hoặc bấm **Cấp key mới** trên một tài khoản trong danh sách. Launcher hiện khung **Key kích hoạt cho** kèm mã tài khoản:
 
 - Key dạng `XXXX-XXXX-XXXX-XXXX`. Chọn key để sao chép.
 - Dòng **Hết hạn** cho biết hạn dùng key: 7 ngày kể từ lúc cấp.
 - **Key chỉ hiện lần này.** Gửi key và mã tài khoản cho người dùng, rồi bấm **Đã gửi, ẩn key**.
 
-Người dùng mở hub, bấm **Kích hoạt bằng key** và tự đặt mật khẩu: xem [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).
+Người dùng mở Launcher, bấm **Kích hoạt bằng key** và tự đặt mật khẩu: xem [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).
 
 **Người dùng quên mật khẩu:** bấm **Cấp key mới** trên tài khoản đó. Key mới thay key cũ chưa dùng. Mật khẩu cũ vẫn dùng được cho tới khi người dùng kích hoạt bằng key mới.
 
@@ -77,7 +77,7 @@ Mỗi dòng trong danh sách tài khoản ghi tên, mã tài khoản và tình t
 
 ## Sản phẩm và khóa phát hành
 
-Mục **Sản phẩm** dành cho chủ sở hữu và người có quyền **Hub — Quản lý sản phẩm**. Người có quyền này quyết định được hub cài gì lên máy người dùng: chỉ cấp cho người tin cậy.
+Mục **Sản phẩm** dành cho chủ sở hữu và người có quyền **Hub — Quản lý sản phẩm**. Người có quyền này quyết định được Launcher cài gì lên máy người dùng: chỉ cấp cho người tin cậy.
 
 ### Thêm sản phẩm
 
@@ -94,7 +94,7 @@ Mục **Sản phẩm** dành cho chủ sở hữu và người có quyền **Hub
    - **Quyền**, mỗi dòng một quyền dạng `mã = Nhãn`.
    - **Vai trò mẫu**, mỗi dòng dạng `Tên vai trò: mã1, mã2`.
 
-3. Bấm **Lưu**. Hub tạo **khóa phát hành** cho sản phẩm ngay trên máy này: khóa riêng ghi vào một tệp trong thư mục `PortableHub\release-keys`, chỉ khóa công khai gửi lên máy chủ. Thông báo sau khi lưu ghi đường dẫn tệp khóa riêng.
+3. Bấm **Lưu**. Launcher tạo **khóa phát hành** cho sản phẩm ngay trên máy này: khóa riêng ghi vào một tệp trong thư mục `PortableHub\release-keys`, chỉ khóa công khai gửi lên máy chủ. Thông báo sau khi lưu ghi đường dẫn tệp khóa riêng.
 
 </Steps>
 
@@ -109,10 +109,10 @@ Mục **Sản phẩm** dành cho chủ sở hữu và người có quyền **Hub
 Bấm **Sửa** trên một sản phẩm, đổi các ô, rồi:
 
 - **Lưu**: chỉ lưu thông tin, giữ khóa phát hành cũ.
-- **Lưu và đổi khóa phát hành**: tạo cặp khóa mới như khi thêm sản phẩm. Bản cài ký bằng khóa cũ sẽ không còn được hub chấp nhận.
+- **Lưu và đổi khóa phát hành**: tạo cặp khóa mới như khi thêm sản phẩm. Bản cài ký bằng khóa cũ sẽ không còn được Launcher chấp nhận.
 - **Đóng**: bỏ thay đổi.
 
-Một sản phẩm có thể ghi thêm **Chứng chỉ máy chủ chưa phủ quyền của sản phẩm này: chủ sở hữu cần cấp lại chứng chỉ Worker.** Việc này chủ sở hữu làm trên máy chủ cấp phép, không làm trong hub.
+Một sản phẩm có thể ghi thêm **Chứng chỉ máy chủ chưa phủ quyền của sản phẩm này: chủ sở hữu cần cấp lại chứng chỉ Worker.** Việc này chủ sở hữu làm trên máy chủ cấp phép, không làm trong Launcher.
 
 ## Thông báo hay gặp
 
@@ -122,5 +122,5 @@ Mã tài khoản hoặc mã sản phẩm đã có, hoặc một ô sai định d
 **"Tài khoản của bạn không có quyền làm việc này."**
 Bạn đang cấp một quyền mình không có, hoặc tài khoản chưa có quyền quản trị cần thiết. Hỏi chủ sở hữu.
 
-**"Máy chủ cấp phép chưa được cập nhật nên chưa quản trị được ở Hub. Hãy cập nhật Worker (portal-kit) rồi thử lại."**
+**"Máy chủ cấp phép chưa được cập nhật nên chưa quản trị được ở Launcher. Hãy cập nhật Worker (portal-kit) rồi thử lại."**
 Máy chủ cấp phép còn bản cũ. Báo chủ sở hữu.

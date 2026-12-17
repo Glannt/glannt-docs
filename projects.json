@@ -21,7 +21,7 @@
   {
     "slug": "portable-software-hub",
     "launcher": true,
-    "title": "PortableSoftwareHub",
+    "title": "Launcher",
     "description": "Hub cài đặt và cập nhật phần mềm của Glannt trên Windows.",
     "port": 4323,
     "versions": ["0.1"],

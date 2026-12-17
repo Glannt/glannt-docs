@@ -1,6 +1,6 @@
 ---
 title: Cập nhật
-description: Cập nhật các phần mềm đã cài qua hub, và cập nhật chính hub.
+description: Cập nhật các phần mềm đã cài qua Launcher, và cập nhật chính Launcher.
 sidebar:
   order: 4
 sources:
@@ -11,10 +11,10 @@ sources:
 
 import { Aside, Steps } from '@astrojs/starlight/components';
 
-## Hub kiểm tra bản mới khi nào
+## Launcher kiểm tra bản mới khi nào
 
-- Khi mở hub (sau khi đăng nhập, hoặc khi vé đăng nhập còn hạn).
-- 6 giờ một lần khi hub đang mở.
+- Khi mở Launcher (sau khi đăng nhập, hoặc khi vé đăng nhập còn hạn).
+- 6 giờ một lần khi Launcher đang mở.
 - Khi bạn bấm **Làm mới** ở thanh trên cùng.
 
 Có bản mới thì **Trang chủ** tăng số ở ô **Có bản cập nhật**, và thẻ phần mềm ghi **Đã cài X · Mới Y**.
@@ -36,22 +36,22 @@ Có bản mới thì **Trang chủ** tăng số ở ô **Có bản cập nhật*
 Cập nhật chạy bộ cài của bản mới đè lên bản cũ. Dữ liệu có được giữ hay không tùy từng phần mềm: xem hướng dẫn của phần mềm đó.
 
 <Aside type='caution'>
-  Không thấy bản mới sau khi mở hub lúc mất mạng? Kết nối lại rồi bấm **Làm
+  Không thấy bản mới sau khi mở Launcher lúc mất mạng? Kết nối lại rồi bấm **Làm
   mới**.
 </Aside>
 
-## Cập nhật chính hub
+## Cập nhật chính Launcher
 
-Phiên bản hiện tại **chưa tự cập nhật**. Khi có bản hub mới, tải tệp `portable-software-hub.exe` mới từ [GitHub Release](https://github.com/Glannt/PortableSoftwareHub/releases/latest) và [kiểm tra mã SHA-256](/portable-software-hub/huong-dan/tai-ve/#kiểm-tra-tệp):
+Phiên bản hiện tại **chưa tự cập nhật**. Khi có bản Launcher mới, tải tệp `portable-software-hub.exe` mới từ [GitHub Release](https://github.com/Glannt/PortableSoftwareHub/releases/latest) và [kiểm tra mã SHA-256](/portable-software-hub/huong-dan/tai-ve/#kiểm-tra-tệp):
 
 <Steps>
 
-1. Đóng hub.
+1. Đóng Launcher.
 
 2. Chép tệp mới đè lên tệp cũ ở cùng thư mục.
 
-3. Mở lại hub. Cấu hình, tài khoản đăng nhập và danh sách phần mềm đã cài vẫn giữ nguyên, vì chúng nằm trong `%APPDATA%\PortableSoftwareHub\` và `%USERPROFILE%\PortableHub\`, không nằm cạnh tệp hub.
+3. Mở lại Launcher. Cấu hình, tài khoản đăng nhập và danh sách phần mềm đã cài vẫn giữ nguyên, vì chúng nằm trong `%APPDATA%\PortableSoftwareHub\` và `%USERPROFILE%\PortableHub\`, không nằm cạnh tệp Launcher.
 
 </Steps>
 
-Xem phiên bản hub đang dùng ở mục **Giới thiệu**.
+Xem phiên bản Launcher đang dùng ở mục **Giới thiệu**.

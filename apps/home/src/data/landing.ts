@@ -28,7 +28,6 @@ export const products: Product[] = [
     id: 'newic',
     name: 'newic',
     status: 'Đang phát triển',
-    tagline:
-      'Đang phát triển. Khi phát hành, app sẽ có trong PortableSoftwareHub.',
+    tagline: 'Đang phát triển. Khi phát hành, app sẽ có trong Launcher.',
   },
 ];
