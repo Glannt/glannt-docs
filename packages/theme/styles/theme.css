@@ -186,6 +186,8 @@
   }
   .sidebar-pane {
     border-inline-end: 1px solid var(--border);
+    /* Wheel over the sidebar never scrolls the page behind it. */
+    overscroll-behavior: contain;
   }
   .sl-markdown-content :is(h1, h2, h3, h4) {
     font-weight: 600;
