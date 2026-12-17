@@ -4,9 +4,11 @@ import { LinkMenu, type MenuOption } from './HeaderMenus';
 import Logo from '../assets/logo.svg';
 import {
   HOME_TITLE,
+  LAUNCHER_LABEL,
   appHref,
   findProject,
-  projects,
+  launcher,
+  products,
   versionOfPath,
   versionPrefix,
 } from '../lib/projects';
@@ -15,8 +17,10 @@ const dev = import.meta.env.DEV;
 const slug = import.meta.env.BASE_URL.replace(/^\/|\/$/g, '') || undefined;
 const project = slug ? findProject(slug) : undefined;
 
-const projectOptions: MenuOption[] = projects.map((p) => ({
+// The launcher (PSH) leads as shared guidance, then the products.
+const projectOptions: MenuOption[] = [launcher, ...products].map((p) => ({
   label: p.title,
+  hint: p === launcher ? LAUNCHER_LABEL : undefined,
   href: appHref(p.slug, dev),
   selected: p.slug === slug,
 }));

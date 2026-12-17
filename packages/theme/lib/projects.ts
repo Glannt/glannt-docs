@@ -4,6 +4,20 @@ import projects from '../../../projects.json' with { type: 'json' };
 export type Project = (typeof projects)[number];
 export { projects };
 
+/** Label shown for the launcher (PSH) wherever projects are listed. */
+export const LAUNCHER_LABEL = 'Hướng dẫn chung';
+
+/** The one project with `launcher: true`: every product is installed through it. */
+export const launcher: Project = (() => {
+  const found = projects.filter((p) => p.launcher);
+  if (found.length !== 1)
+    throw new Error('projects.json needs exactly one "launcher": true');
+  return found[0];
+})();
+
+/** Every project except the launcher, in projects.json order. */
+export const products: Project[] = projects.filter((p) => !p.launcher);
+
 export const HOME_TITLE = 'Glannt Docs';
 export const HOME_PORT = 4321;
 
