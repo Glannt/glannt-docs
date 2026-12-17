@@ -1,0 +1,76 @@
+---
+// Placeholder skeleton with a shimmer sweeping across, looping.
+---
+
+<svg
+  class='illo newic-art'
+  viewBox='0 0 400 280'
+  role='img'
+  aria-label='newic: khung giao diện chờ nội dung, đang được phát triển'
+>
+  <defs>
+    <clipPath id='newic-clip'>
+      <circle
+        cx='80'
+        cy='80'
+        r='28'
+      ></circle>
+      <rect
+        x='125'
+        y='62'
+        width='180'
+        height='14'
+        rx='7'
+      ></rect>
+      <rect
+        x='125'
+        y='88'
+        width='120'
+        height='12'
+        rx='6'
+      ></rect>
+      <rect
+        x='52'
+        y='130'
+        width='296'
+        height='90'
+        rx='12'
+      ></rect>
+    </clipPath>
+    <linearGradient id='newic-g'>
+      <stop
+        offset='0'
+        stop-color='#fff'
+        stop-opacity='0'
+      ></stop>
+      <stop
+        offset='0.5'
+        stop-color='#fff'
+        stop-opacity='0.16'
+      ></stop>
+      <stop
+        offset='1'
+        stop-color='#fff'
+        stop-opacity='0'
+      ></stop>
+    </linearGradient>
+  </defs>
+  <rect
+    x='0'
+    y='0'
+    width='400'
+    height='280'
+    fill='#3f3f46'
+    clip-path='url(#newic-clip)'
+  ></rect>
+  <g clip-path='url(#newic-clip)'>
+    <rect
+      class='shine'
+      x='-120'
+      y='0'
+      width='120'
+      height='280'
+      fill='url(#newic-g)'
+    ></rect>
+  </g>
+</svg>

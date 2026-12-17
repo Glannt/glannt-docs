@@ -94,3 +94,40 @@ test(
     );
   },
 );
+
+test('every product has a section', { skip }, async () => {
+  const { html } = await landing();
+  for (const id of ['psh', 'so-cai', 'image-converter', 'newic'])
+    assert.ok(html.includes(`id="${id}"`), id);
+});
+
+test('so-cai uses thumbnail image', { skip }, async () => {
+  const { html } = await landing();
+  assert.match(html, /<img[^>]*src="[^"]*so-cai[^"]*"[^>]*alt="[^"]+"/);
+});
+
+test('so-cai states limits', { skip }, async () => {
+  const { html } = await landing();
+  assert.ok(html.includes('không đối chiếu sao kê ngân hàng'));
+  assert.ok(html.includes('lời nhắc'));
+});
+
+test('newic has no invented features', { skip }, async () => {
+  const { html } = await landing();
+  const m = html.match(/<section[^>]*id="newic"[\s\S]*?<\/section>/);
+  assert.ok(m, 'newic section');
+  const text = m[0]
+    .replace(/<svg[\s\S]*?<\/svg>/g, '')
+    .replace(/<h2[\s\S]*?<\/h2>/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  assert.ok(text.includes('Đang phát triển'));
+  assert.ok(!/\b(tính năng|hỗ trợ|chuyển|tạo)\b/i.test(text), text);
+});
+
+test('new illustrations are labelled', { skip }, async () => {
+  const { html } = await landing();
+  for (const s of ['Sổ Cái', 'image-converter', 'newic'])
+    assert.match(html, new RegExp(`role="img"[^>]*aria-label="[^"]*${s}`));
+});

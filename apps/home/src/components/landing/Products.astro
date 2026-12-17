@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import { products } from '../../data/landing';
+import soCai from '../../assets/products/so-cai.webp';
+
+const accent: Record<string, string> = {
+  psh: '#6366f1',
+  'image-converter': '#14b8a6',
+  newic: '#71717a',
+};
+---
+
+<section class='products'>
+  <h2 class='section-title reveal'>Sản phẩm</h2>
+  <div class='bento'>
+    {products.map((p) => (
+      <a
+        class={`card spotlight reveal card-${p.id}`}
+        href={`#${p.id}`}
+      >
+        {p.id === 'so-cai' ? (
+          <Image
+            src={soCai}
+            width={96}
+            alt='Sổ Cái'
+            class='card-thumb'
+          />
+        ) : (
+          <span
+            class='card-mark'
+            style={`--c:${accent[p.id]}`}
+            aria-hidden='true'
+          />
+        )}
+        <span class='badge'>{p.status}</span>
+        <h3>{p.name}</h3>
+        <p>{p.tagline}</p>
+      </a>
+    ))}
+  </div>
+</section>

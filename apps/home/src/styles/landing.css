@@ -407,6 +407,252 @@ html.js .reveal:not(.in-view) .ring {
   stroke-dashoffset: 100;
 }
 
+/* ---------- products ---------- */
+.products,
+.detail {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+.section-title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+.bento {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .card-psh,
+  .card-so-cai {
+    grid-column: span 2;
+  }
+}
+.card {
+  display: block;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  background: #18181b;
+  transition:
+    opacity 600ms ease-out,
+    transform 200ms ease-out,
+    border-color 200ms;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(255 255 255 / 0.25);
+}
+.card h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.25rem;
+}
+.card p {
+  margin: 0;
+  color: #a1a1aa;
+  line-height: 1.5;
+}
+.card-thumb {
+  display: block;
+  width: 96px;
+  height: auto;
+  margin-bottom: 0.75rem;
+}
+.card-mark {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 30%, transparent);
+}
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  color: #a1a1aa;
+  font-size: 0.75rem;
+}
+
+/* ---------- product details ---------- */
+.detail {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+.detail-art:empty {
+  display: none;
+}
+@media (min-width: 900px) {
+  .detail:has(.detail-art:not(:empty)) {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+  .detail:nth-of-type(even):has(.detail-art:not(:empty)) {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .detail:nth-of-type(even) .detail-art {
+    order: 2;
+  }
+}
+.detail-body {
+  min-width: 0;
+}
+.detail h2 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+.detail p,
+.detail li {
+  color: #a1a1aa;
+  line-height: 1.6;
+}
+.detail ul {
+  margin: 1rem 0;
+  padding-left: 1.1rem;
+}
+.detail h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #f4f4f5;
+}
+.cols {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 640px) {
+  .cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.fine li {
+  font-size: 0.8125rem;
+}
+.note {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid #9f1239;
+  background: rgb(159 18 57 / 0.1);
+  border-radius: 0.5rem;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.detail-art svg {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ---------- illustrations: each runs only once its section is in view ---------- */
+html.js .reveal:not(.in-view) .illo * {
+  animation-play-state: paused;
+}
+/* So Cai: rows slide in, links draw, checks pop, mismatch blinks */
+.socai .row {
+  animation: socai-row 500ms ease-out backwards;
+  animation-delay: calc(var(--i) * 80ms);
+}
+.socai .link {
+  animation: socai-draw 600ms ease-out backwards;
+  animation-delay: calc(700ms + var(--i) * 150ms);
+}
+.socai .check,
+.socai .warn {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.socai .check {
+  animation: socai-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(1200ms + var(--i) * 150ms);
+}
+.socai .warn {
+  animation: socai-blink 500ms ease-in-out 2 backwards;
+  animation-delay: 1900ms;
+}
+@keyframes socai-row {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@keyframes socai-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes socai-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+@keyframes socai-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+/* image-converter: pixels fade in, teal copy sweeps left to right, size bar shrinks */
+.imgc .px {
+  animation: imgc-px 500ms ease-out backwards;
+  animation-delay: calc(var(--i) * 60ms);
+}
+.imgc .out {
+  animation: imgc-sweep 1400ms ease-in-out 900ms backwards;
+}
+.imgc .bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0.4);
+  animation: imgc-bar 1200ms ease-in-out 1600ms backwards;
+}
+.imgc .pill {
+  animation: imgc-px 600ms ease-out 700ms backwards;
+}
+@keyframes imgc-px {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes imgc-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes imgc-bar {
+  from {
+    transform: scaleX(1);
+  }
+}
+/* newic: shimmer glides over the skeleton, loops */
+.newic-art .shine {
+  animation: newic-shine 2200ms ease-in-out infinite;
+}
+@keyframes newic-shine {
+  to {
+    transform: translateX(520px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

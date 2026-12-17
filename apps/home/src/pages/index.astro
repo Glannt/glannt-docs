@@ -4,6 +4,16 @@ import '../styles/landing.css';
 import Header from '../components/landing/Header.astro';
 import Hero from '../components/landing/Hero.astro';
 import Footer from '../components/landing/Footer.astro';
+import Products from '../components/landing/Products.astro';
+import ProductDetail from '../components/landing/ProductDetail.astro';
+import SoCai from '../components/illustrations/SoCai.astro';
+import ImageConverter from '../components/illustrations/ImageConverter.astro';
+import Newic from '../components/illustrations/Newic.astro';
+import { appHref } from '@glannt/theme/lib/projects';
+import { PSH_DOWNLOAD } from '../data/landing';
+
+const pshDocs = appHref('portable-software-hub', import.meta.env.DEV);
+const soCaiDocs = appHref('acc-soft', import.meta.env.DEV);
 
 const description =
   'Phần mềm của Glannt cho Windows, cài và cập nhật ở một chỗ qua PortableSoftwareHub, kèm hướng dẫn sử dụng.';
@@ -51,7 +61,155 @@ const description =
     <Header />
     <main>
       <Hero />
-      <!-- Products, Steps, DocsLinks, Faq sections are appended here. -->
+      <Products />
+      <ProductDetail
+        id='psh'
+        title='PortableSoftwareHub'
+        status='Hub chính'
+      >
+        <p>
+          App cho Windows giúp bạn cài, cập nhật, mở và gỡ các phần mềm của
+          Glannt ở một chỗ. Hub chỉ hiện những phần mềm mà tài khoản của bạn
+          được dùng.
+        </p>
+        <ul>
+          <li>Đăng nhập một lần cho mọi phần mềm mở từ hub.</li>
+          <li>Kích hoạt tài khoản mới bằng key do người quản trị cấp.</li>
+          <li>
+            Cài phần mềm từ danh sách Ứng dụng của bạn, chỉ với một nút bấm.
+          </li>
+          <li>
+            Kiểm tra bản mới khi mở hub, 6 giờ một lần khi hub đang mở, và khi
+            bạn bấm Làm mới.
+          </li>
+          <li>Cập nhật, mở và gỡ phần mềm đã cài.</li>
+          <li>
+            Kiểm tra bộ cài trước khi chạy: bộ cài phải khớp mã kiểm tra và chữ
+            ký số không được hỏng, nếu không hub dừng lại.
+          </li>
+          <li>
+            Quản trị tài khoản, key kích hoạt và sản phẩm, cho người được cấp
+            quyền.
+          </li>
+        </ul>
+        <div class='detail-actions'>
+          <a
+            class='btn btn-primary'
+            href={PSH_DOWNLOAD}
+          >
+            Tải PSH
+          </a>
+          <a
+            class='btn btn-ghost'
+            href={`${pshDocs}huong-dan/`}
+          >
+            Tài liệu
+          </a>
+        </div>
+      </ProductDetail>
+      <ProductDetail
+        id='so-cai'
+        title='Sổ Cái'
+        status='Đã phát hành'
+      >
+        <SoCai slot='illustration' />
+        <p>
+          Giúp bạn rà các tệp Excel xuất từ KiotViet và chỉ ra chỗ chênh lệch
+          cần kiểm tra, để bạn xem lại với chứng từ nguồn.
+        </p>
+        <div class='cols'>
+          <div>
+            <h3>Làm gì</h3>
+            <ul>
+              <li>
+                Đọc các tệp Excel xuất từ KiotViet; bạn tự khai báo tệp có những
+                cột nào.
+              </li>
+              <li>
+                Ghép hai tệp theo mã, so các khoản tiền, ra bảng đối soát mỗi mã
+                một dòng.
+              </li>
+              <li>Kiểm tra từng dòng theo bộ tiêu chí bạn tạo.</li>
+              <li>Ghi lại kết quả xác minh từng phát hiện, kèm ghi chú.</li>
+              <li>Lưu các lần chạy để xem lại.</li>
+            </ul>
+          </div>
+          <div class='fine'>
+            <h3>Không làm</h3>
+            <ul>
+              <li>
+                Không sửa dữ liệu trên KiotViet; không xuất, sửa, hủy hay gửi
+                hóa đơn.
+              </li>
+              <li>
+                Không xác nhận tiền mặt đã thu, không đối chiếu sao kê ngân
+                hàng, ví điện tử hay tiền thu hộ (COD).
+              </li>
+              <li>Không đọc hóa đơn giấy.</li>
+              <li>
+                Khi báo cáo chỉ có số tổng, app không tự chỉ ra hóa đơn nào gây
+                chênh lệch.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Lợi ích</h3>
+            <ul>
+              <li>Mỗi kết quả chỉ rõ nằm ở tệp nào, trang nào, dòng nào.</li>
+              <li>
+                Dữ liệu nằm trên máy của bạn; tệp Excel chỉ được đọc, không bị
+                sửa.
+              </li>
+              <li>
+                Quy trình, tệp và kết quả không gửi đi; chỉ việc đăng nhập cần
+                mạng.
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class='note'>
+          Mỗi phát hiện chỉ là lời nhắc để bạn kiểm tra lại, không phải kết
+          luận. Các quy tắc trong app là quy tắc do bạn tạo.
+        </p>
+        <div class='detail-actions'>
+          <a
+            class='btn btn-ghost'
+            href={`${soCaiDocs}huong-dan/`}
+          >
+            Tài liệu
+          </a>
+        </div>
+      </ProductDetail>
+      <ProductDetail
+        id='image-converter'
+        title='image-converter'
+        status='Sắp ra mắt'
+      >
+        <ImageConverter slot='illustration' />
+        <p>
+          Ứng dụng Windows đổi hàng loạt ảnh JPG, JPEG, PNG sang WebP hoặc AVIF,
+          chạy offline.
+        </p>
+        <ul>
+          <li>Quét thư mục theo đệ quy, bỏ qua tệp trùng.</li>
+          <li>
+            Chọn thư mục đầu ra; tệp đã có sẽ bị bỏ qua trừ khi bạn bật ghi đè.
+          </li>
+          <li>Có thể giảm kích thước ảnh, giữ nguyên tỷ lệ.</li>
+          <li>Xem tiến độ, trạng thái từng tệp, tóm tắt và lỗi.</li>
+          <li>Ảnh xuất ra không giữ EXIF/ICC (đã bị xóa metadata).</li>
+        </ul>
+      </ProductDetail>
+      <ProductDetail
+        id='newic'
+        title='newic'
+        status='Đang phát triển'
+      >
+        <Newic slot='illustration' />
+        <p>
+          Đang phát triển. Khi phát hành, app sẽ có trong PortableSoftwareHub.
+        </p>
+      </ProductDetail>
     </main>
     <Footer />
     <script>
