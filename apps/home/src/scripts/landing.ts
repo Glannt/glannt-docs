@@ -1,3 +1,4 @@
+document.documentElement.classList.add('ready'); // tells the CSS fallback the script is running
 // Header floats once the 40px sentinel at the page top leaves the viewport.
 const header = document.querySelector('header.site-header');
 const sentinel = document.querySelector('#top-sentinel');

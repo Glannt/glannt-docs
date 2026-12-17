@@ -275,7 +275,9 @@ main {
 html.js .reveal:not(.in-view) {
   opacity: 0;
   transform: translateY(16px) scale(0.97);
-  /* If the landing script never runs, show the content after 3s. */
+}
+/* The script sets html.ready first; if it never runs, show the content after 3s. */
+html.js:not(.ready) .reveal:not(.in-view) {
   animation: reveal-fallback 0s 3s forwards;
 }
 @keyframes reveal-fallback {

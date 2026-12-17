@@ -255,7 +255,12 @@ test('no unsourced size figure', { skip }, async () => {
 test('reveal has a css-only fallback', { skip }, async () => {
   const { css } = await landing();
   const flat = css.replace(/\s+/g, '');
-  assert.match(flat, /\.reveal:not\(\.in-view\)\{[^}]*reveal-fallback/);
+  assert.match(
+    flat,
+    /html\.js:not\(\.ready\)\.reveal:not\(\.in-view\)\{[^}]*reveal-fallback/,
+  );
+  const js = await readFile(resolve(dist, '../src/scripts/landing.ts'), 'utf8');
+  assert.match(js, /classList\.add\('ready'\)/);
   assert.ok(flat.includes('@keyframesreveal-fallback'));
 });
 
