@@ -522,6 +522,7 @@ html.js .reveal:not(.in-view) .ring {
 }
 .detail-extra {
   grid-column: 1 / -1;
+  order: 3; /* after the flipped art (order 2) */
   min-width: 0;
 }
 .detail-extra:empty {

@@ -186,3 +186,14 @@ test('so-cai text columns sit in a full-width row', { skip }, async () => {
     /\.detail-extra\{[^}]*grid-column:1\/-1/,
   );
 });
+
+test('detail-extra is a sibling of detail-body', { skip }, async () => {
+  const { html } = await landing();
+  const m = html.match(/<section[^>]*id="so-cai"[\s\S]*?<\/section>/);
+  assert.ok(m, 'so-cai section');
+  assert.match(
+    m[0],
+    /class="detail-body"[\s\S]*?<\/div><div class="detail-extra"/,
+  );
+  assert.match(m[0].replace(/\s+/g, ''), /<\/div><divclass="detail-extra"/);
+});
