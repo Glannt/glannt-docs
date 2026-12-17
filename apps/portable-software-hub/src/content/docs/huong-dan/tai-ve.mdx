@@ -1,0 +1,35 @@
+---
+title: Tải về
+description: Cách nhận PortableSoftwareHub và máy cần có gì để chạy.
+sidebar:
+  order: 1
+sources:
+  - PortableSoftwareHub docs/engineering/RELEASE-PROCESS.md (chưa có installer; dự kiến GitHub Release kèm SHA-256)
+  - PortableSoftwareHub app/src/infrastructure/security.rs (kiểm chữ ký bằng PowerShell)
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+**Làm xong trang này:** bạn có tệp `portable-software-hub.exe` trên máy.
+
+## Máy cần có
+
+- Windows 64-bit (x86_64). Trên Windows 11, cửa sổ hub có nền mờ và góc bo tròn.
+- **PowerShell** có sẵn trong Windows (hub dùng nó để kiểm tra chữ ký số của bộ cài).
+- Kết nối Internet khi đăng nhập, kích hoạt tài khoản, kiểm tra bản mới, tải phần mềm và dùng trang **Quản trị**. Khi vé đăng nhập còn hạn, hub vẫn mở được lúc mất mạng.
+- Màn hình đủ cho cửa sổ tối thiểu 900 × 600.
+
+## Nhận tệp
+
+Ở phiên bản hiện tại, hub **chưa có trang tải công khai**. Người phụ trách phần mềm gửi cho bạn tệp `portable-software-hub.exe`, hoặc chép sẵn giúp bạn vào máy.
+
+<Aside type='caution'>
+  Chỉ dùng tệp nhận trực tiếp từ người phụ trách. Nếu Windows hiện cảnh báo
+  (SmartScreen) khi mở tệp, dừng lại và hỏi người phụ trách trước khi tiếp tục.
+</Aside>
+
+## Trang tải chính thức <Badge text='Sắp có' variant='caution' />
+
+Các bản phát hành sẽ được đăng trên GitHub Release của dự án, kèm mã kiểm tra SHA-256 để bạn đối chiếu tệp đã tải. Trang này sẽ được cập nhật khi có bản đầu tiên.
+
+Tiếp theo: [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).

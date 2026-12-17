@@ -1,6 +1,6 @@
 # glannt-docs
 
-Site tài liệu các dự án của Glannt. Mỗi dự án nằm dưới một route riêng, ví dụ `/acc-soft/`.
+Trang giới thiệu hệ sinh thái phần mềm Glannt (trang chủ "/") và tài liệu cho người dùng. Mỗi dự án nằm dưới một route riêng, ví dụ `/acc-soft/`.
 
 Kế hoạch: [plan.md](plan.md) · Công việc: [tasks.md](tasks.md)
 
@@ -19,17 +19,17 @@ projects.json      danh sách dự án: slug, tên, mô tả, cổng dev, phiên
 
 Cần Node ≥ 22.23.4 và pnpm 12 (`corepack enable`).
 
-| Lệnh                         | Việc                                                                                         |
-| ---------------------------- | -------------------------------------------------------------------------------------------- |
-| `pnpm install`               | Cài                                                                                          |
-| `pnpm dev`                   | Chạy mọi app; trang chủ ở cổng 4321, mỗi dự án ở cổng trong `projects.json` (acc-soft: 4322) |
-| `pnpm --filter acc-soft dev` | Chỉ chạy một dự án                                                                           |
-| `pnpm build`                 | Build mọi app và gộp vào `dist/`                                                             |
-| `pnpm preview`               | Xem `dist/` như trên Cloudflare (`wrangler dev`), ở http://localhost:8788                    |
-| `pnpm check`                 | `astro check`, prettier, test các script                                                     |
-| `pnpm format`                | Định dạng lại mã                                                                             |
-| `pnpm new-project …`         | Thêm dự án (xem dưới)                                                                        |
-| `pnpm new-version …`         | Lưu phiên bản tài liệu (xem dưới)                                                            |
+| Lệnh                         | Việc                                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`               | Cài                                                                                                                       |
+| `pnpm dev`                   | Chạy mọi app; trang chủ ở cổng 4321, mỗi dự án ở cổng trong `projects.json` (acc-soft: 4322, portable-software-hub: 4323) |
+| `pnpm --filter acc-soft dev` | Chỉ chạy một dự án                                                                                                        |
+| `pnpm build`                 | Build mọi app và gộp vào `dist/`                                                                                          |
+| `pnpm preview`               | Xem `dist/` như trên Cloudflare (`wrangler dev`), ở http://localhost:8788                                                 |
+| `pnpm check`                 | `astro check`, prettier, test các script                                                                                  |
+| `pnpm format`                | Định dạng lại mã                                                                                                          |
+| `pnpm new-project …`         | Thêm dự án (xem dưới)                                                                                                     |
+| `pnpm new-version …`         | Lưu phiên bản tài liệu (xem dưới)                                                                                         |
 
 ## Thêm dự án
 

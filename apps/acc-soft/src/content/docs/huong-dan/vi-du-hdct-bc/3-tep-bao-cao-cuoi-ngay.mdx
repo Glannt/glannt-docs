@@ -24,7 +24,7 @@ import d from '~/assets/shots/vi-du/4-4-loc-dong.webp';
      caption='Thêm và nối tệp thứ hai.'
    />
 
-2. Chọn bước mới, bấm **Khai báo cột…**. Gõ **Tên tệp** "Báo cáo cuối ngày" (1), **Mã ngắn** "BC" (2). Ở **Cách đọc tệp** chọn **Báo cáo cuối ngày KiotViet** (3): app có sẵn cách đọc 19 cột cố định của báo cáo này, không cần chọn cột.
+2. Chọn bước mới, bấm **Khai báo cột…**. Gõ **Tên tệp** "Báo cáo cuối ngày" (1), **Mã ngắn** "BC" (2). Ở **Cách đọc tệp** chọn **Báo cáo cuối ngày KiotViet** (3): cách đọc sẵn gồm bảng Chứng từ và các bảng tổng, không cần chọn từng cột. Hộp chia thành hai bước; đầu hộp ghi **Bước 1/2 · Thông tin tệp**.
 
    <Screenshot
      src={b}
@@ -32,7 +32,11 @@ import d from '~/assets/shots/vi-du/4-4-loc-dong.webp';
      caption='Chọn cách đọc Báo cáo cuối ngày KiotViet.'
    />
 
-3. Bấm **Chọn tệp Excel…** và chọn tệp Báo cáo cuối ngày. Nút đổi thành **Chọn tệp khác…** (1). App liệt kê các dòng tổng và tiêu đề nhóm thanh toán mà nó không đưa vào đối soát.
+3. Bấm mũi tên **Tiếp: các bảng của báo cáo** để sang **Bước 2/2 · Các bảng của báo cáo**. Ô **Phương thức thanh toán** đã có sẵn các nhãn của KiotViet; giữ nguyên nếu báo cáo của bạn dùng đúng các nhãn đó. Bấm **Chọn tệp Excel…** và chọn tệp Báo cáo cuối ngày. Nút đổi thành **Chọn tệp khác…** (1). App đếm số dòng của từng bảng và ghi cạnh tên thẻ của bảng.
+
+   <Aside type='caution'>
+     Ảnh chụp từ phiên bản trước; giao diện hiện tại có thể khác.
+   </Aside>
 
    <Screenshot
      src={c}
@@ -40,7 +44,7 @@ import d from '~/assets/shots/vi-du/4-4-loc-dong.webp';
      caption='Đã chọn tệp Báo cáo cuối ngày.'
    />
 
-4. Báo cáo cuối ngày có cả dòng hóa đơn (HD) và dòng trả hàng (TH). Ví dụ này chỉ đối soát hóa đơn. Bấm nút lọc cạnh **Lọc dòng của báo cáo**, rồi:
+4. Báo cáo cuối ngày có cả dòng hóa đơn (HD) và dòng trả hàng (TH). Ví dụ này chỉ đối soát hóa đơn. Ở thẻ **Chứng từ**, bấm nút lọc cạnh **Lọc dòng của báo cáo**, rồi:
 
    - bật **Chỉ giữ một loại dòng** (1);
    - chọn cột **Mã chứng từ** (2), điều kiện **bắt đầu bằng**;

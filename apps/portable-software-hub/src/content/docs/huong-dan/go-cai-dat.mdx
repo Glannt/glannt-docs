@@ -1,0 +1,52 @@
+---
+title: Gỡ cài đặt
+description: Gỡ một phần mềm qua hub, và gỡ chính hub khỏi máy.
+sidebar:
+  order: 5
+sources:
+  - PortableSoftwareHub app/ui/components/app-tile.slint, app/ui/pages/app-detail.slint (hộp xác nhận Gỡ)
+  - PortableSoftwareHub app/src/application/portal/install.rs (uninstall)
+  - PortableSoftwareHub app/src/config.rs, app/src/application/storage.rs (thư mục dữ liệu)
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## Gỡ một phần mềm
+
+<Steps>
+
+1. Đóng phần mềm cần gỡ.
+
+2. Ở trang **Ứng dụng**, bấm nút thùng rác trên thẻ phần mềm, hoặc bấm **Gỡ** trên trang chi tiết.
+
+3. Hub hỏi **Gỡ** _tên phần mềm_ **khỏi máy?** Bấm **Gỡ** để tiếp tục, **Hủy** để thôi.
+
+4. Chờ hết **Đang xử lý…**. Thẻ trở về trạng thái chưa cài, có nút **Cài**.
+
+</Steps>
+
+<Aside type='caution'>
+  Dữ liệu của phần mềm có thể bị xóa theo, tùy từng phần mềm. Sao lưu dữ liệu
+  quan trọng trước khi gỡ.
+</Aside>
+
+Gỡ phần mềm không cần mạng. Bạn cũng gỡ được bằng **Settings** → **Apps** của Windows như mọi phần mềm khác, kể cả khi chưa đăng nhập hub.
+
+## Gỡ hub
+
+Hub không có trình gỡ cài đặt, vì nó chạy thẳng từ một tệp. Để gỡ:
+
+<Steps>
+
+1. Nếu muốn, gỡ trước các phần mềm đã cài qua hub (mục trên). Gỡ hub **không** gỡ các phần mềm này.
+
+2. Đóng hub, rồi xóa tệp `portable-software-hub.exe`.
+
+3. Muốn xóa sạch dữ liệu của hub, xóa thêm hai thư mục:
+
+   - `%APPDATA%\PortableSoftwareHub\` (cấu hình, phiên đăng nhập, kích thước cửa sổ)
+   - `%USERPROFILE%\PortableHub\` (tải về, bộ nhớ đệm, sao lưu, nhật ký), hoặc các thư mục bạn đã đổi ở **Cài đặt** → **Thư mục lưu trữ**.
+
+</Steps>
+
+Gõ `%APPDATA%` vào thanh địa chỉ của File Explorer để mở nhanh thư mục đó.

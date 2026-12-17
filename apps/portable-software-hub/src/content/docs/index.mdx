@@ -1,0 +1,25 @@
+---
+title: PortableSoftwareHub
+description: Hub cài đặt và cập nhật phần mềm của Glannt trên Windows.
+template: splash
+hero:
+  tagline: Hub cài đặt và cập nhật phần mềm của Glannt trên Windows.
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { findProject } from '@glannt/theme/lib/projects';
+
+export const project = findProject('portable-software-hub');
+
+<CardGrid>
+  {project.sections.map((s) =>
+    s.ready ? (
+      <LinkCard
+        title={s.title}
+        href={`${import.meta.env.BASE_URL}${s.slug}/`}
+      />
+    ) : (
+      <Card title={s.title}>Đang soạn.</Card>
+    ),
+  )}
+</CardGrid>

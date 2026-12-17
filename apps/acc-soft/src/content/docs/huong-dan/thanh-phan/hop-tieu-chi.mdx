@@ -14,26 +14,36 @@ import b from '~/assets/shots/vi-du/7-2-tieu-chi.webp';
 import c from '~/assets/shots/vi-du/7-3-quy-tac.webp';
 import d from '~/assets/shots/vi-du/7-4-xem-ket-qua.webp';
 
-Cách mở: chọn bước **Kiểm tra**, bấm **Bộ tiêu chí…**. Bước này cần nối đúng một nguồn: một Tệp Excel đã khai báo cột (hoặc Lọc bảng / Gom nhóm), hoặc một bước Đối soát đã có cấu hình. Cũng mở được từ [Cài đặt](/acc-soft/huong-dan/su-dung/cai-dat/).
+Cách mở: chọn bước **Kiểm tra**, bấm **Bộ tiêu chí…**. Bước này cần nối đúng một nguồn: một Tệp Excel đã khai báo cột (hoặc Lọc bảng / Gom nhóm), một bước Tính tổng, hoặc một bước Đối soát đã có cấu hình. Cũng mở được từ [Cài đặt](/acc-soft/huong-dan/su-dung/cai-dat/).
 
 Đầu hộp có **Bộ tiêu chí** (chọn bộ đã lưu hoặc tạo mới), **Tên bộ tiêu chí** và **Mã lưu**. Mỗi dòng của bảng vào được xét riêng; muốn xét theo đơn thì thêm bước Gom nhóm trước bước này.
 
-## Hai bước: tiêu chí rồi quy tắc
+Hộp có hai thẻ: **Quy tắc** và **Xem trước**. Chân hộp có **Hủy** và **Lưu**.
+
+## Thẻ Quy tắc
+
+<Aside type='caution'>
+  Ảnh chụp từ phiên bản trước; giao diện hiện tại có thể khác.
+</Aside>
 
 <Screenshot
   src={a}
-  alt='Hộp Bộ tiêu chí: 1. Tiêu chí số 1, Thêm tiêu chí số 2, 2. Quy tắc số 3, Thêm quy tắc số 4'
+  alt='Hộp Bộ tiêu chí kiểm tra'
   caption='Hộp Bộ tiêu chí kiểm tra.'
 />
 
-| Số  | Thành phần        | Làm gì                                                                                                        |
-| --- | ----------------- | ------------------------------------------------------------------------------------------------------------- |
-| 1   | **1. Tiêu chí**   | Các câu hỏi đúng / sai trên từng dòng, ví dụ "Tên hàng có chứa SALE".                                         |
-| 2   | **Thêm tiêu chí** | Mở hộp **Thêm tiêu chí**. Tối đa 50 tiêu chí.                                                                 |
-| 3   | **2. Quy tắc**    | Ghép tiêu chí thành câu kiểm tra. Dòng không thỏa quy tắc thì app báo để người xem kiểm tra lại.              |
-| 4   | **Thêm quy tắc**  | Mở hộp **Thêm quy tắc** (cần có tiêu chí trước). Quy tắc trên được xét trước; kéo ⠿ hoặc ↑ / ↓ để đổi thứ tự. |
+| Thành phần       | Làm gì                                                                                                                                  |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Cột **Tiêu chí** | Thư viện tiêu chí: các câu hỏi đúng / sai trên từng dòng, ví dụ "Tên hàng có chứa SALE". Ô **Tìm…** để tìm nhanh. Tối đa 200 tiêu chí.  |
+| Nút **Mới**      | Mở hộp **Thêm tiêu chí** (xem dưới).                                                                                                    |
+| Thẻ tiêu chí     | Kéo vào **Nếu**, **Thì** hoặc **Ngược lại** của một quy tắc; bấm **+** trên thẻ để dùng nhanh. Nhãn **Riêng**: tiêu chí chỉ của bộ này. |
+| Cột **Quy tắc**  | Các quy tắc ghép từ tiêu chí. Dòng không thỏa quy tắc thì app báo để người xem kiểm tra lại. Quy tắc trên được xét trước.               |
+| **Thêm quy tắc** | Thêm một thẻ quy tắc mới ngay trong cột. Kéo một tiêu chí vào ô **Thả vào đây: quy tắc mới.** cũng tạo quy tắc mới.                     |
+| **Sơ đồ**        | Xem các quy tắc dạng sơ đồ (chỉ xem). Bấm **Quy tắc** để quay lại.                                                                      |
 
 ## Hộp Thêm tiêu chí
+
+Bấm **Mới** ở cột Tiêu chí, hoặc nút bút trên một thẻ tiêu chí để sửa.
 
 <Screenshot
   src={b}
@@ -50,29 +60,30 @@ Cách mở: chọn bước **Kiểm tra**, bấm **Bộ tiêu chí…**. Bước
 
 Ô **Ô trống** chọn cách xử lý ô trống: **không xác định (dừng, báo lỗi)**, **tính là sai** hoặc **tính là đúng**.
 
-## Hộp Thêm quy tắc
+Ô **Dùng cho** chọn nơi lưu tiêu chí: **Mọi bộ tiêu chí (thư viện)** hoặc chỉ bộ đang mở. Lưu một tiêu chí thư viện là ghi đè; app nhắc nếu quy trình khác đang dùng nó.
 
-<Screenshot
-  src={c}
-  alt='Hộp Thêm quy tắc: Tên quy tắc số 1, Mức độ số 2, Câu báo số 3, Thêm số 4'
-  caption='Hộp Thêm quy tắc.'
-/>
+## Thẻ quy tắc
 
-| Số  | Thành phần                | Làm gì                                                                       |
-| --- | ------------------------- | ---------------------------------------------------------------------------- |
-| 1   | **Tên quy tắc**           | Tên hiện trong danh sách kết quả.                                            |
-| 2   | **Mức độ khi không đạt**  | **Lỗi**, **Cảnh báo** hoặc **Thông tin**.                                    |
-| 3   | **Câu báo khi không đạt** | Câu hiện cho người xem. Viết trung tính, ví dụ "Chênh lệch cần kiểm tra: …". |
-| 4   | **Thêm**                  | Thêm quy tắc vào bộ.                                                         |
+Mỗi quy tắc là một thẻ trong cột Quy tắc, sửa ngay tại chỗ, không có hộp riêng.
+
+| Thành phần    | Làm gì                                                                                                          |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| Ô tên         | Tên quy tắc, hiện trong danh sách kết quả. Trống thì app ghi "Quy tắc 1", "Quy tắc 2"…                          |
+| Ô **Mức độ…** | **Lỗi**, **Cảnh báo** hoặc **Thông tin** khi dòng không đạt.                                                    |
+| **Nếu**       | Các điều kiện. Bỏ trống thì quy tắc áp dụng cho mọi dòng (**Luôn áp dụng**).                                    |
+| **Thì**       | Bấm **+ Tiêu chí** để thêm tiêu chí cần kiểm tra, rồi bấm nhãn để đổi giữa **phải đúng** và **phải sai**.       |
+| Ô câu báo     | Câu hiện cho người xem. Trống thì app tự ghi theo quy tắc. Viết trung tính, ví dụ "Chênh lệch cần kiểm tra: …". |
+| **Ngược lại** | Tiêu chí kiểm tra khi **Nếu** sai. Cần có **Nếu**.                                                              |
 
 Một quy tắc đọc là: **Nếu** [tiêu chí] đúng **thì** [tiêu chí] **phải đúng** (hoặc **phải sai**); **ngược lại thì** …
 
 - **phải đúng**: tiêu chí sai thì báo.
 - **phải sai**: tiêu chí đúng thì báo.
-- Bỏ trống **Nếu**: áp dụng cho mọi dòng ("Luôn luôn").
+- Bỏ trống **Nếu**: áp dụng cho mọi dòng.
 - Nhiều điều kiện nối bằng **VÀ** / **HOẶC**; VÀ được xét trước HOẶC.
+- Kéo ⠿ hoặc dùng nút lên / xuống để đổi thứ tự quy tắc.
 
-## Xem trước trên tệp mẫu
+## Thẻ Xem trước
 
 <Screenshot
   src={d}
@@ -80,7 +91,7 @@ Một quy tắc đọc là: **Nếu** [tiêu chí] đúng **thì** [tiêu chí] 
   caption='Xem trước bộ tiêu chí trên tệp mẫu.'
 />
 
-Chọn tệp mẫu rồi bấm **Xem kết quả** (1). Mỗi dòng ghi **Đạt**, **Không đạt**, hoặc **Dừng, báo chỗ lỗi** (ô không xác định). Bấm **Lưu** (2) để lưu bộ tiêu chí; lưu ghi đè bộ này, không tạo phiên bản.
+Chọn tệp mẫu (nút **Tệp mẫu …**) rồi bấm **Xem kết quả** (1). Mỗi dòng ghi **Đạt**, **Không đạt**, hoặc **Chưa đủ dữ liệu** (ô không xác định). Bấm **Lưu** (2) để lưu bộ tiêu chí; lưu ghi đè bộ này, không tạo phiên bản.
 
 <Aside type='caution'>
   Bộ tiêu chí dạng cũ chỉ xem được. Bấm **Tạo bản mới theo cách mới** để chép

@@ -5,45 +5,70 @@ sidebar:
   order: 1
 ---
 
+import { Aside } from '@astrojs/starlight/components';
 import Screenshot from '@glannt/theme/components/Screenshot.astro';
 import a from '~/assets/shots/thanh-phan/thanh-ben-1-tong-the.webp';
 import b from '~/assets/shots/thanh-phan/thanh-ben-2-menu-tai-khoan.webp';
 import c from '~/assets/shots/thanh-phan/thanh-ben-3-thu-gon.webp';
 
-Thanh bên luôn hiện ở cạnh trái, ở mọi màn hình.
+Ở danh sách quy trình, cạnh trái là một dải biểu tượng hẹp. Khi mở một quy trình, dải này ẩn đi để sơ đồ có thêm chỗ; bấm **Về danh sách quy trình** để quay lại.
+
+## Dải biểu tượng
+
+Di chuột lên một biểu tượng để xem tên của nó.
+
+| Thành phần                       | Làm gì                                                     |
+| -------------------------------- | ---------------------------------------------------------- |
+| Nút **Mở thanh bên**             | Mở thanh bên đầy đủ, trượt ra từ trái, đè lên trang.       |
+| **Quy trình**                    | Mở danh sách quy trình.                                    |
+| **Cài đặt**                      | Mở Cài đặt: cấu hình đối soát và bộ tiêu chí dùng chung.   |
+| Chấm sổ dữ liệu                  | Di chuột lên để xem sổ dữ liệu trên máy này đang mở ở đâu. |
+| Nút tài khoản (chữ viết tắt tên) | Mở menu tài khoản (xem dưới).                              |
+
+## Thanh bên đầy đủ
+
+Bấm **Mở thanh bên** để mở. Thanh có tên app **Rà soát hóa đơn**, **Quy trình**, **Cài đặt**, đường dẫn sổ dữ liệu và tên tài khoản. Bấm **Thu gọn thanh bên**, bấm ra ngoài hoặc nhấn Esc để đóng lại. Chọn một mục cũng đóng thanh bên.
+
+<Aside type='caution'>
+  Ảnh chụp từ phiên bản trước; giao diện hiện tại có thể khác.
+</Aside>
 
 <Screenshot
   src={a}
-  alt='Thanh bên, bảy thành phần được đánh số'
+  alt='Thanh bên đầy đủ'
   caption='Thanh bên.'
 />
 
-| Số  | Thành phần                                     | Làm gì                                                                                 |
-| --- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 1   | Tên app **Rà soát hóa đơn**                    | Cho biết bạn đang ở Sổ Cái.                                                            |
-| 2   | Nút **Thu gọn thanh bên**                      | Thu thanh bên lại chỉ còn biểu tượng, để có thêm chỗ cho sơ đồ.                        |
-| 3   | **Quy trình**                                  | Mở danh sách quy trình.                                                                |
-| 4   | **Cài đặt**                                    | Mở Cài đặt: cấu hình đối soát và bộ tiêu chí dùng chung.                               |
-| 5   | **Người dùng cục bộ**                          | Menu tài khoản. Hiện app chưa có đăng nhập; mọi việc ghi dưới tên "Người dùng cục bộ". |
-| 6   | **Sổ cục bộ · dữ liệu không rời khỏi máy này** | Nhắc rằng dữ liệu chỉ lưu trên máy này, không gửi đi đâu.                              |
-| 7   | **UTC+7 · VND**                                | Múi giờ và đơn vị tiền app dùng khi đọc ngày và số tiền.                               |
+Cuối trang danh sách quy trình có hai dòng nhắc:
+
+| Thành phần                                     | Làm gì                                                     |
+| ---------------------------------------------- | ---------------------------------------------------------- |
+| **Sổ cục bộ · dữ liệu không rời khỏi máy này** | Nhắc rằng quy trình, tệp và lần chạy chỉ lưu trên máy này. |
+| **UTC+7 · VND · hợp đồng giao diện 0.11.0**    | Múi giờ và đơn vị tiền app dùng khi đọc ngày và số tiền.   |
 
 ## Menu tài khoản
 
-Bấm **Người dùng cục bộ** (5). Menu có một mục **Cài đặt** (1), giống nút Cài đặt ở thanh bên.
+Bấm nút tài khoản. Menu ghi tên tài khoản đang đăng nhập và có hai mục:
+
+| Mục           | Làm gì                                     |
+| ------------- | ------------------------------------------ |
+| **Cài đặt**   | Mở Cài đặt, giống nút Cài đặt ở thanh bên. |
+| **Giấy phép** | Xem giấy phép của tài khoản.               |
+
+Sổ Cái không có mục **Đăng xuất**: đăng xuất ở PortableSoftwareHub thì Sổ Cái cũng đăng xuất. Xem [Tải, cài đặt và đăng nhập](/acc-soft/huong-dan/tai-va-cai-dat/).
+
+Trên màn một quy trình, nút tài khoản nằm ở thanh trên.
 
 <Screenshot
   src={b}
-  alt='Menu tài khoản, mục Cài đặt số 1'
-  caption='Menu tài khoản.'
+  alt='Menu tài khoản'
+  caption='Menu tài khoản. Ảnh chụp từ phiên bản trước: menu còn mục Đăng xuất, nay đã bỏ.'
 />
 
 ## Thanh bên thu gọn
 
-Khi đã thu gọn, bấm **Mở rộng thanh bên** (1) để mở lại.
-
 <Screenshot
   src={c}
-  alt='Thanh bên thu gọn, nút Mở rộng thanh bên số 1'
-  caption='Thanh bên thu gọn.'
+  alt='Dải biểu tượng bên trái'
+  caption='Dải biểu tượng.'
 />

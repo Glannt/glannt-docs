@@ -25,18 +25,18 @@ Khai báo cột cho app biết tệp có những cột nào và mỗi cột là 
   caption='Phần đầu hộp Khai báo cột.'
 />
 
-| Số  | Thành phần          | Làm gì                                                                                                                                   |
-| --- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Nhãn trạng thái     | **Hợp lệ**, hoặc số lỗi còn lại. Danh sách lỗi ở chân hộp.                                                                               |
-| 2   | **Khai báo**        | Dùng lại một khai báo đã lưu, hoặc **Tạo khai báo mới**.                                                                                 |
-| 3   | **Tên tệp**         | Tên dễ hiểu, ví dụ "Hóa đơn chi tiết". Hiện trên sơ đồ và hộp chạy.                                                                      |
-| 4   | **Mã ngắn**         | 1–10 chữ in hoa hoặc số, ví dụ HDCT. Dùng để gọi tệp trong hộp đối soát và tiêu chí.                                                     |
-| 5   | **Mã lưu**          | Định danh của khai báo; không đổi sau khi lưu. App tự gợi ý.                                                                             |
-| 6   | **Chọn tệp Excel…** | Chọn một tệp mẫu để app liệt kê cột và gợi ý kiểu. Giá trị ví dụ chỉ để nhận ra cột, không được lưu.                                     |
-| 7   | **Cách đọc tệp**    | **Theo tên cột** (tệp có dòng tiêu đề), **Theo chữ cột** (A, B, C…), hoặc **Báo cáo cuối ngày KiotViet** (cách đọc sẵn, 19 cột cố định). |
-| 8   | Ô **Tìm cột**       | Tìm nhanh một cột trong bảng.                                                                                                            |
-| 9   | **Bộ lọc**          | Mở phần lọc dòng (ảnh cuối trang).                                                                                                       |
-| 10  | **Lưu**             | Lưu khai báo. Lưu ghi đè khai báo này, không tạo phiên bản; dùng ngay cho lần chạy sau.                                                  |
+| Số  | Thành phần          | Làm gì                                                                                                                                                             |
+| --- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Nhãn trạng thái     | **Hợp lệ**, hoặc số lỗi còn lại. Danh sách lỗi ở chân hộp.                                                                                                         |
+| 2   | **Khai báo**        | Dùng lại một khai báo đã lưu, hoặc **Tạo khai báo mới**.                                                                                                           |
+| 3   | **Tên tệp**         | Tên dễ hiểu, ví dụ "Hóa đơn chi tiết". Hiện trên sơ đồ và hộp chạy.                                                                                                |
+| 4   | **Mã ngắn**         | 1–10 chữ in hoa hoặc số, ví dụ HDCT. Dùng để gọi tệp trong hộp đối soát và tiêu chí.                                                                               |
+| 5   | **Mã lưu**          | Định danh của khai báo; không đổi sau khi lưu. App tự gợi ý.                                                                                                       |
+| 6   | **Chọn tệp Excel…** | Chọn một tệp mẫu để app liệt kê cột và gợi ý kiểu. Giá trị ví dụ chỉ để nhận ra cột, không được lưu.                                                               |
+| 7   | **Cách đọc tệp**    | **Theo tên cột** (tệp có dòng tiêu đề), **Theo chữ cột** (A, B, C…), hoặc **Báo cáo cuối ngày KiotViet** (cách đọc sẵn: bảng Chứng từ và các bảng tổng; xem dưới). |
+| 8   | Ô **Tìm cột**       | Tìm nhanh một cột trong bảng.                                                                                                                                      |
+| 9   | **Bộ lọc**          | Mở phần lọc dòng (ảnh cuối trang).                                                                                                                                 |
+| 10  | **Lưu**             | Lưu khai báo. Lưu ghi đè khai báo này, không tạo phiên bản; dùng ngay cho lần chạy sau.                                                                            |
 
 ## Bảng cột
 
@@ -79,3 +79,12 @@ Bấm **Bộ lọc** khi chỉ muốn giữ một loại dòng, ví dụ chỉ h
 | 5   | **Thử trên tệp mẫu**      | Cho biết tệp mẫu bị bỏ bao nhiêu dòng, dòng nào.                                               |
 
 Dòng bị bỏ không được kiểm tra tiêu chí và không vào đối soát, ở mọi quy trình dùng khai báo này.
+
+## Cách đọc Báo cáo cuối ngày KiotViet
+
+Khi chọn cách đọc **Báo cáo cuối ngày KiotViet**, hộp chia làm hai bước:
+
+- **Bước 1/2 · Thông tin tệp**: **Khai báo**, **Tên tệp**, **Mã ngắn**, **Mã lưu** và **Cách đọc tệp**. Bấm mũi tên **Tiếp: các bảng của báo cáo** để sang bước 2.
+- **Bước 2/2 · Các bảng của báo cáo**: ô **Phương thức thanh toán**, nút **Chọn tệp Excel…** để đọc thử một báo cáo, và mỗi bảng một thẻ. Thẻ **Chứng từ** luôn có, kèm **Lọc dòng của báo cáo**. Bấm **Thêm bảng tổng** để thêm bảng tổng (tối đa 8 bảng).
+
+Hướng dẫn từng bước: xem [Tệp Báo cáo cuối ngày](/acc-soft/huong-dan/vi-du-hdct-bc/3-tep-bao-cao-cuoi-ngay/).

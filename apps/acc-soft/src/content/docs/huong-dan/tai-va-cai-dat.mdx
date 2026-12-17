@@ -1,10 +1,11 @@
 ---
 title: Tải, cài đặt và đăng nhập
-description: Cách nhận bản cài, cài app lên máy Windows, mở app lần đầu; đăng nhập bằng tài khoản sẽ có ở phiên bản sau.
+description: Cách nhận bản cài, cài app lên máy Windows, rồi đăng nhập ở PortableSoftwareHub để mở Sổ Cái.
 sidebar:
   order: 1
 sources:
-  - acc-soft CR-020 §3.5, §3.6, Q-20.5, Q-20.15 (APPROVED 12/12/2026, chưa có giao diện)
+  - acc-soft CR-039 (đăng nhập một lần ở PortableSoftwareHub, bỏ màn hình đăng nhập trong app)
+  - acc-soft apps/desktop/src/components/OpenFromHubScreen.tsx, components/Sidebar.tsx, components/LicensePanel.tsx, lib/license.ts (nhánh dev)
   - acc-soft tauri.conf.json (productName, identifier, version 0.2.0)
   - acc-soft-user-guide-facts.md §2.1
 ---
@@ -13,9 +14,9 @@ import { Aside, Badge, Steps } from '@astrojs/starlight/components';
 import Screenshot from '@glannt/theme/components/Screenshot.astro';
 import danhSach from '~/assets/shots/lam-quen/1-danh-sach-quy-trinh.webp';
 
-**Làm xong trang này:** app đã nằm trên máy của bạn và mở được tới màn hình **Quy trình**.
+**Làm xong trang này:** app đã nằm trên máy của bạn, bạn đã đăng nhập ở PortableSoftwareHub và mở được Sổ Cái tới màn hình **Quy trình**.
 
-**Trước khi bắt đầu:** một máy tính Windows, và quyền cài phần mềm trên máy đó (nếu máy của công ty, hỏi bộ phận IT).
+**Trước khi bắt đầu:** một máy tính Windows có mạng, quyền cài phần mềm trên máy đó (nếu máy của công ty, hỏi bộ phận IT), [PortableSoftwareHub](/portable-software-hub/huong-dan/tai-ve/), và **tài khoản** cùng **mật khẩu** (hoặc **key kích hoạt**) do quản trị viên cấp.
 
 ## Nhận bản cài
 
@@ -34,37 +35,50 @@ import danhSach from '~/assets/shots/lam-quen/1-danh-sach-quy-trinh.webp';
 
 2. Làm theo các bước của trình cài đặt Windows cho tới khi báo cài xong.
 
-3. Mở app từ menu Start. Tên app trên máy là **So Cai**; cửa sổ app có tiêu đề **Sổ Cái — Đối soát KiotViet**.
+3. Tên app trên máy là **So Cai**; cửa sổ app có tiêu đề **Sổ Cái — Đối soát KiotViet**. Mở app theo mục dưới.
 
 </Steps>
 
-## Mở app lần đầu
+## Mở Sổ Cái lần đầu
 
-Phiên bản hiện tại **không có đăng nhập**. App mở thẳng vào màn hình **Quy trình**; menu tài khoản ở góc dưới thanh bên ghi **Người dùng cục bộ**.
+Sổ Cái không có màn hình đăng nhập riêng. Bạn đăng nhập một lần ở PortableSoftwareHub (gọi tắt là Hub), rồi mở Sổ Cái từ Hub mà không phải đăng nhập lại.
+
+<Steps>
+
+1. Mở Hub và đăng nhập bằng **Tài khoản** và **Mật khẩu** do quản trị viên cấp. Tài khoản mới nhận **key kích hoạt** thay cho mật khẩu: bấm **Kích hoạt bằng key**. Xem [Đăng nhập và kích hoạt](/portable-software-hub/huong-dan/dang-nhap/).
+
+2. Ở trang **Ứng dụng** của Hub, bấm **Mở** trên thẻ **Sổ Cái**.
+
+3. Sổ Cái mở màn hình **Quy trình**. Menu tài khoản ở thanh bên ghi tên của bạn.
+
+</Steps>
 
 <Screenshot
   src={danhSach}
-  alt='Màn hình Quy trình, màn hình đầu tiên khi mở app'
-  caption='Màn hình đầu tiên khi mở app.'
+  alt='Màn hình Quy trình, màn hình đầu tiên khi mở Sổ Cái'
+  caption='Màn hình đầu tiên khi mở Sổ Cái. Ảnh chụp từ phiên bản trước; thanh bên hiện tại khác.'
 />
 
-Dữ liệu của bạn (quy trình, cấu hình, các lần chạy) nằm trên chính máy này: chân trang ghi **Sổ cục bộ · dữ liệu không rời khỏi máy này**. Tệp Excel bạn chọn khi chạy chỉ được đọc, không bị sửa.
+Mở Sổ Cái từ menu Start khi Hub chưa đăng nhập thì app chỉ hiện màn hình **Mở Sổ Cái từ PortableSoftwareHub**. Mở Hub và đăng nhập. Nếu Hub đã đăng nhập, cửa sổ Sổ Cái tự vào trong giây lát.
+
+Thông báo khi đăng nhập (sai mật khẩu, tài khoản bị khóa, mất mạng…) hiện ở Hub: xem [Câu hỏi thường gặp của Hub](/portable-software-hub/huong-dan/cau-hoi-thuong-gap/).
+
+## Dữ liệu của bạn ở đâu
+
+Quy trình, cấu hình và các lần chạy nằm trên chính máy này: chân trang ghi **Sổ cục bộ · dữ liệu không rời khỏi máy này**. Tệp Excel bạn chọn khi chạy chỉ được đọc, không bị sửa. Chỉ việc đăng nhập và làm mới vé đăng nhập mới liên lạc với máy chủ giấy phép.
 
 Tiếp theo, đọc [Làm quen với màn hình](/acc-soft/huong-dan/lam-quen/).
 
-## Đăng nhập bằng tài khoản <Badge text='Sắp có' variant='caution' />
+## Tài khoản và giấy phép
 
-<Aside>
-  Phần này mô tả cách đăng nhập **đã được duyệt** cho phiên bản sau. App hiện
-  tại chưa có các màn hình này. Khi phát hành, trang này sẽ được cập nhật kèm
-  ảnh chụp từng bước.
-</Aside>
+- Đăng nhập và đăng xuất đều làm ở Hub. **Quên mật khẩu:** nhờ quản trị viên cấp key kích hoạt mới, rồi đặt mật khẩu mới bằng **Kích hoạt bằng key** ở Hub.
+- Hub giao cho Sổ Cái một vé đăng nhập có hạn 7 ngày. Sổ Cái tự làm mới vé khi máy có mạng, kể cả khi Hub đang đóng.
+- **Vé hết hạn hoặc tài khoản bị chặn:** app vào **Chế độ chỉ xem**. Bạn vẫn xem được các lần chạy cũ và giấy phép, nhưng không chạy hay sửa được. Kết nối mạng để làm mới vé.
+- Xem giấy phép, quyền của bạn, hoặc bấm **Làm mới**: menu tài khoản → **Giấy phép**.
+- **Đăng xuất:** Sổ Cái không có nút Đăng xuất. Đăng xuất ở Hub thì Sổ Cái cũng đăng xuất và về màn hình **Mở Sổ Cái từ PortableSoftwareHub**.
+- Đăng nhập Hub bằng tài khoản khác thì Sổ Cái đang mở chuyển sang tài khoản đó.
+- Mỗi người chỉ dùng được những nút mà tài khoản của mình được cấp quyền.
 
-- **Tải và cài:** qua ứng dụng **PortableSoftwareHub**, chọn thẻ app rồi bấm cài hoặc cập nhật.
-- **Kích hoạt lần đầu trên một máy:** nhập **mã tài khoản** và **key** do người quản trị cấp, rồi **tự đặt mật khẩu** cho máy đó.
-- **Đăng nhập các lần sau:** tài khoản và mật khẩu. Có ô **Ghi nhớ đăng nhập trên máy này** để lần sau không phải gõ lại.
-- **Mật khẩu chỉ nằm trên máy của bạn**, không gửi đi đâu.
-- **Quên mật khẩu, hoặc đổi sang máy khác:** kích hoạt lại bằng key.
-- **Một máy dùng được nhiều tài khoản.** Menu tài khoản sẽ hiện tên của bạn thay cho "Người dùng cục bộ".
-- **Key hết hạn hoặc tài khoản bị chặn:** vẫn đăng nhập và xem được các kết quả cũ, nhưng không chạy, sửa hay xuất được.
-- Mỗi người chỉ thấy những nút mà tài khoản của mình được cấp quyền.
+## Cài qua PortableSoftwareHub <Badge text='Sắp có' variant='caution' />
+
+Sổ Cái sẽ cài và cập nhật được qua [PortableSoftwareHub](/portable-software-hub/huong-dan/): trên trang **Ứng dụng** của hub, bấm **Cài** hoặc **Cập nhật lên** trên thẻ **Sổ Cái**. Trang này sẽ được cập nhật khi tính năng phát hành.

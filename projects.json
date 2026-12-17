@@ -17,5 +17,24 @@
       }
     ],
     "versions": ["0.1"]
+  },
+  {
+    "slug": "portable-software-hub",
+    "title": "PortableSoftwareHub",
+    "description": "Hub cài đặt và cập nhật phần mềm của Glannt trên Windows.",
+    "port": 4323,
+    "versions": ["0.1"],
+    "sections": [
+      {
+        "slug": "huong-dan",
+        "title": "Hướng dẫn sử dụng",
+        "ready": true
+      },
+      {
+        "slug": "ky-thuat",
+        "title": "Tài liệu kỹ thuật",
+        "ready": false
+      }
+    ]
   }
 ]

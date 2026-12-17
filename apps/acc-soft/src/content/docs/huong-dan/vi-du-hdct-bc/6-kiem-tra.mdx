@@ -18,11 +18,15 @@ import d from '~/assets/shots/vi-du/7-4-xem-ket-qua.webp';
 
 <Steps>
 
-1. Ở dòng **Kiểm tra** bấm **Thêm**. Nối **Đối soát** với bước này: chọn bước Đối soát, ô **Nối tới…** của cổng **Bảng đối soát** chọn **Kiểm tra · Bảng đối soát**, bấm **Nối**. App tự mở hộp **Bộ tiêu chí kiểm tra**. Gõ **Tên bộ tiêu chí** "Đơn lệch giữa HDCT và BC" (1), rồi bấm **Thêm tiêu chí** (2).
+1. Ở dòng **Kiểm tra** bấm **Thêm**. Nối **Đối soát** với bước này: chọn bước Đối soát, ô **Nối tới…** của cổng **Bảng đối soát** chọn **Kiểm tra · Bảng đối soát**, bấm **Nối**. App tự mở hộp **Bộ tiêu chí kiểm tra**. Gõ **Tên bộ tiêu chí** "Đơn lệch giữa HDCT và BC", rồi bấm **Mới** ở cột **Tiêu chí** của thẻ **Quy tắc**.
+
+   <Aside type='caution'>
+     Ảnh chụp từ phiên bản trước; giao diện hiện tại có thể khác.
+   </Aside>
 
    <Screenshot
      src={a}
-     alt='Ô Tên bộ tiêu chí số 1, nút Thêm tiêu chí số 2'
+     alt='Hộp Bộ tiêu chí kiểm tra'
      caption='Hộp Bộ tiêu chí kiểm tra.'
    />
 
@@ -34,15 +38,15 @@ import d from '~/assets/shots/vi-du/7-4-xem-ket-qua.webp';
      caption='Tiêu chí: Sau giảm giá bị lệch.'
    />
 
-3. Bấm **Thêm quy tắc**. **Tên quy tắc** "Đơn lệch giữa HDCT và BC" (1), **Mức độ khi không đạt** chọn **Cảnh báo** (2). Bỏ trống **Nếu** (quy tắc áp dụng cho mọi đơn). Ở **Thì**, chọn tiêu chí "Sau giảm giá bị lệch" và **phải sai — Không đạt khi tiêu chí đúng**. Gõ câu báo (3), ví dụ "Chênh lệch cần kiểm tra: Tổng tiền hàng − Giảm giá hóa đơn + Thu khác của đơn khác Thực thu + Ghi nợ". Bấm **Thêm** (4).
+3. Bấm **Thêm quy tắc**. Một thẻ quy tắc mới hiện ngay trong cột **Quy tắc**:
 
-   <Screenshot
-     src={c}
-     alt='Tên quy tắc số 1, mức Cảnh báo số 2, câu báo số 3, Thêm số 4'
-     caption='Quy tắc: Sau giảm giá bị lệch thì báo.'
-   />
+   - ô tên: gõ "Đơn lệch giữa HDCT và BC";
+   - ô **Mức độ…**: chọn **Cảnh báo**;
+   - bỏ trống **Nếu** (quy tắc áp dụng cho mọi đơn);
+   - ở **Thì**, bấm **+ Tiêu chí**, chọn tiêu chí "Sau giảm giá bị lệch", rồi bấm nhãn bên cạnh cho tới khi ghi **phải sai**;
+   - ô câu báo: gõ ví dụ "Chênh lệch cần kiểm tra: Tổng tiền hàng − Giảm giá hóa đơn + Thu khác của đơn khác Thực thu + Ghi nợ". Bỏ trống thì app tự ghi câu báo theo quy tắc.
 
-4. Ở **Xem trước trên tệp mẫu**, chọn hai tệp mẫu rồi bấm **Xem kết quả** (1). Mỗi đơn ghi **Đạt** hoặc **Không đạt** kèm câu báo. Bấm **Lưu** (2).
+4. Mở thẻ **Xem trước**. Bấm **Tệp mẫu HDCT…** và **Tệp mẫu BC…** chọn hai tệp mẫu, rồi bấm **Xem kết quả** (1). Mỗi đơn ghi **Đạt** hoặc **Không đạt** kèm câu báo. Bấm **Lưu** (2) ở chân hộp.
 
    <Screenshot
      src={d}
