@@ -46,7 +46,10 @@ const guide = `${appHref(launcher.slug, dev)}huong-dan/`;
         class='menu-body'
         aria-label='Chính'
       >
-        <details class='dd'>
+        <details
+          class='dd'
+          name='nav'
+        >
           <summary>Sản phẩm</summary>
           <div class='dd-panel'>
             <a href='#launcher'>Cách cài</a>
@@ -55,7 +58,10 @@ const guide = `${appHref(launcher.slug, dev)}huong-dan/`;
             ))}
           </div>
         </details>
-        <details class='dd'>
+        <details
+          class='dd'
+          name='nav'
+        >
           <summary>Tài liệu</summary>
           <div class='dd-panel'>
             <a href={appHref(launcher.slug, dev)}>{LAUNCHER_LABEL}</a>

@@ -64,6 +64,7 @@ export function glanntApp({ slug, sidebar }: AppOptions = {}): AstroUserConfig {
     site: SITE,
     base: project ? `/${project.slug}` : '/',
     trailingSlash: 'always',
+    // shortcut: every app shares this dir, so no app may have its own public/; split per app if one needs it.
     // Shared static files for every app, e.g. favicon.svg (Starlight's default favicon path).
     publicDir: fileURLToPath(new URL('./public', import.meta.url)),
     server: { port: project?.port ?? HOME_PORT },

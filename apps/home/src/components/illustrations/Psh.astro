@@ -1,5 +1,5 @@
 ---
-import Logo from '@glannt/theme/assets/logo.svg';
+import logo from '@glannt/theme/assets/logo.svg?url';
 
 // Tile angles in degrees around the hub; glyph is a tiny inline mark per app.
 const tiles = [
@@ -47,12 +47,13 @@ const tiles = [
     stroke-dasharray='100'
     transform='rotate(-90 200 200)'
   ></circle>
-  <Logo
+  <image
+    class='psh-logo'
+    href={logo}
     x='160'
     y='160'
     width='80'
     height='80'
-    style='color:#e0e7ff'
   />
   <g class='orbit'>
     {tiles.map((t) => (

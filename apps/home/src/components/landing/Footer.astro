@@ -1,5 +1,5 @@
 ---
-import Logo from '@glannt/theme/assets/logo.svg';
+import logo from '@glannt/theme/assets/logo.svg?url';
 import {
   LAUNCHER_LABEL,
   appHref,
@@ -15,7 +15,9 @@ import { names } from '../../data/landing';
     class='brand'
     aria-label='Glannt'
   >
-    <Logo
+    <img
+      src={logo}
+      alt=''
       width='24'
       height='24'
     />

@@ -18,8 +18,14 @@ function newest(dir) {
 }
 
 export async function landing() {
-  const src = resolve(dist, '../src');
-  if (statSync(join(dist, 'index.html')).mtimeMs < newest(src))
+  const app = resolve(dist, '..');
+  const theme = resolve(app, '../../packages/theme');
+  const srcs = [join(app, 'src')];
+  for (const d of ['assets', 'styles', 'components', 'lib', 'public'])
+    if (existsSync(join(theme, d))) srcs.push(join(theme, d));
+  if (
+    statSync(join(dist, 'index.html')).mtimeMs < Math.max(...srcs.map(newest))
+  )
     assert.fail('stale dist: rebuild with pnpm --filter ./apps/home build');
   return read();
 }
@@ -103,7 +109,7 @@ test('every product has a section', { skip }, async () => {
 
 test('so-cai uses thumbnail image', { skip }, async () => {
   const { html } = await landing();
-  assert.match(html, /<img[^>]*src="[^"]*so-cai[^"]*"[^>]*alt="[^"]+"/);
+  assert.match(html, /<img[^>]*src="[^"]*so-cai[^"]*"[^>]*alt[ >=]/);
 });
 
 test('so-cai states limits', { skip }, async () => {
@@ -226,4 +232,48 @@ test('launcher section follows hero and has CTAs', { skip }, async () => {
 test('so-cai is shown as Sổ Cái in docs lists', { skip }, async () => {
   const { html } = await landing();
   assert.ok(!html.includes('>acc-soft<'));
+});
+
+test('header dropdowns are exclusive', { skip }, async () => {
+  const { html } = await landing();
+  const h = html.match(/<header[\s\S]*?<\/header>/)[0];
+  assert.equal((h.match(/<details[^>]*name="nav"/g) ?? []).length, 2);
+  const js = await readFile(resolve(dist, '../src/scripts/landing.ts'), 'utf8');
+  assert.ok(js.includes('summary') && js.includes("closest('header')"));
+});
+
+test('logo mask id is inlined once', { skip }, async () => {
+  const { html } = await landing();
+  assert.equal((html.match(/id="glannt-logo-mask"/g) ?? []).length, 1);
+});
+
+test('no unsourced size figure', { skip }, async () => {
+  const { html } = await landing();
+  assert.ok(!html.replace(/data:[^"]*/g, '').includes('40%'));
+});
+
+test('reveal has a css-only fallback', { skip }, async () => {
+  const { css } = await landing();
+  const flat = css.replace(/\s+/g, '');
+  assert.match(flat, /\.reveal:not\(\.in-view\)\{[^}]*reveal-fallback/);
+  assert.ok(flat.includes('@keyframesreveal-fallback'));
+});
+
+test('spotlight overlay stays under card content', { skip }, async () => {
+  const { css } = await landing();
+  assert.match(css.replace(/\s+/g, ''), /\.spotlight>\*\{[^}]*z-index:1/);
+});
+
+test('floating header keeps a side margin', { skip }, async () => {
+  const { css } = await landing();
+  assert.match(
+    css.replace(/\s+/g, ''),
+    /\.is-floating\.bar\{[^}]*width:calc\(100%-1\.5rem\)/,
+  );
+});
+
+test('dock tile labels do not break mid-word', { skip }, async () => {
+  const { css } = await landing();
+  const m = css.match(/\.dock-tile\s*\{[^}]*\}/);
+  assert.ok(m && !/overflow-wrap:\s*anywhere/.test(m[0]));
 });

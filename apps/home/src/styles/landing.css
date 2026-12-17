@@ -54,6 +54,7 @@ body.landing {
     border-color 300ms ease-out;
 }
 .site-header.is-floating .bar {
+  width: calc(100% - 1.5rem);
   max-width: 64rem;
   margin-top: 12px;
   padding: 0.5rem 1rem;
@@ -274,6 +275,14 @@ main {
 html.js .reveal:not(.in-view) {
   opacity: 0;
   transform: translateY(16px) scale(0.97);
+  /* If the landing script never runs, show the content after 3s. */
+  animation: reveal-fallback 0s 3s forwards;
+}
+@keyframes reveal-fallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .reveal {
   transition:
@@ -301,6 +310,11 @@ html.js .reveal:not(.in-view) {
 }
 .spotlight:hover::before {
   opacity: 1;
+}
+/* Card content paints above the glow. */
+.spotlight > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* ---------- hero ---------- */
@@ -459,10 +473,11 @@ html.js .reveal:not(.in-view) .ring {
   background: #18181b;
   transition:
     opacity 600ms ease-out,
-    transform 200ms ease-out,
+    transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
     border-color 200ms;
 }
 .card:hover {
+  transition-duration: 600ms, 200ms, 200ms;
   transform: translateY(-3px);
   border-color: rgb(255 255 255 / 0.25);
 }
@@ -560,7 +575,7 @@ html.js .reveal:not(.in-view) .ring {
   color: #f4f4f5;
   font-size: 0.75rem;
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal; /* break only at the hyphen, never mid-word */
   animation: dock-in 700ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
   animation-delay: calc(300ms + var(--i) * 180ms);
 }
@@ -572,6 +587,13 @@ html.js .reveal:not(.in-view) .ring {
 }
 html.js .reveal:not(.in-view) .dock * {
   animation-play-state: paused;
+}
+
+.psh-logo {
+  filter: invert(1); /* logo is black-on-light */
+}
+.site-footer .brand img {
+  filter: invert(1);
 }
 
 /* ---------- product details ---------- */

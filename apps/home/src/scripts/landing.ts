@@ -27,18 +27,27 @@ document.querySelectorAll<HTMLElement>('.spotlight').forEach((el) =>
   }),
 );
 
-// Esc closes every open menu (dropdown <details> and the mobile sheet checkbox).
-addEventListener('keydown', (ev) => {
-  if (ev.key !== 'Escape') return;
+// Close every dropdown <details> and the mobile sheet; name="nav" already keeps one open at a time.
+const toggle = document.querySelector<HTMLInputElement>('#nav-toggle')!;
+const closeMenus = () => {
   document
     .querySelectorAll('header details[open]')
     .forEach((d) => d.removeAttribute('open'));
-  document.querySelector<HTMLInputElement>('#nav-toggle')!.checked = false;
+  toggle.checked = false;
+};
+// Esc: return focus to the control that opened the menu, then close.
+addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape') return;
+  const open = document.querySelector<HTMLElement>(
+    'header details[open] > summary',
+  );
+  (open ?? (toggle.checked ? toggle : null))?.focus();
+  closeMenus();
 });
-
-// Tapping any menu link closes the mobile sheet.
-document.querySelectorAll('.menu a').forEach((a) =>
-  a.addEventListener('click', () => {
-    document.querySelector<HTMLInputElement>('#nav-toggle')!.checked = false;
-  }),
-);
+// Picking a menu link, or clicking outside the header, closes the menus.
+document
+  .querySelectorAll('.menu a')
+  .forEach((a) => a.addEventListener('click', closeMenus));
+addEventListener('click', (ev) => {
+  if (!(ev.target as Element).closest('header')) closeMenus();
+});
