@@ -3,6 +3,9 @@ import '@glannt/theme/styles/theme.css';
 import '../styles/landing.css';
 import Header from '../components/landing/Header.astro';
 import Hero from '../components/landing/Hero.astro';
+import Steps from '../components/landing/Steps.astro';
+import DocsLinks from '../components/landing/DocsLinks.astro';
+import Faq from '../components/landing/Faq.astro';
 import Footer from '../components/landing/Footer.astro';
 import Products from '../components/landing/Products.astro';
 import ProductDetail from '../components/landing/ProductDetail.astro';
@@ -212,6 +215,9 @@ const description =
           Đang phát triển. Khi phát hành, app sẽ có trong PortableSoftwareHub.
         </p>
       </ProductDetail>
+      <Steps />
+      <DocsLinks />
+      <Faq />
     </main>
     <Footer />
     <script>

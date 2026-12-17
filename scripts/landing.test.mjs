@@ -134,3 +134,20 @@ test('new illustrations are labelled', { skip }, async () => {
   for (const s of ['Sổ Cái', 'image-converter', 'newic'])
     assert.match(html, new RegExp(`role="img"[^>]*aria-label="[^"]*${s}`));
 });
+
+test('docs links use project slugs', { skip }, async () => {
+  const { html } = await landing();
+  assert.ok(html.includes('href="/acc-soft/huong-dan/"'));
+  assert.ok(html.includes('href="/portable-software-hub/huong-dan/"'));
+});
+
+test('faq has no pricing question', { skip }, async () => {
+  const { html } = await landing();
+  assert.ok(!/miễn phí/iu.test(html));
+});
+
+test('faq uses details', { skip }, async () => {
+  const { html } = await landing();
+  const faq = html.slice(html.indexOf('id="faq"'));
+  assert.ok((faq.match(/<details/g) ?? []).length >= 4);
+});

@@ -1,0 +1,46 @@
+---
+import { appHref } from '@glannt/theme/lib/projects';
+import { PSH_DOWNLOAD } from '../../data/landing';
+
+const guide = `${appHref('portable-software-hub', import.meta.env.DEV)}huong-dan/`;
+const steps = [
+  {
+    title: 'Tải PortableSoftwareHub',
+    text: 'Một tệp exe chạy trực tiếp trên Windows 64-bit, không cần trình cài đặt.',
+    links: [
+      { href: PSH_DOWNLOAD, label: 'Tải PSH' },
+      { href: `${guide}tai-ve/`, label: 'Hướng dẫn tải về' },
+    ],
+  },
+  {
+    title: 'Cài phần mềm ở trang Ứng dụng',
+    text: 'Đăng nhập, mở trang Ứng dụng và bấm cài phần mềm bạn được dùng.',
+    links: [{ href: `${guide}cai-dat/`, label: 'Hướng dẫn cài đặt' }],
+  },
+  {
+    title: 'Cập nhật khi có bản mới',
+    text: 'Hub kiểm tra bản mới khi mở, 6 giờ một lần và khi bạn bấm Làm mới. Bấm cập nhật trên thẻ phần mềm.',
+    links: [{ href: `${guide}cap-nhat/`, label: 'Hướng dẫn cập nhật' }],
+  },
+];
+---
+
+<section
+  class='steps'
+  id='bat-dau'
+>
+  <h2 class='section-title reveal'>Bắt đầu</h2>
+  <ol class='steps-list'>
+    {steps.map((s) => (
+      <li class='step reveal'>
+        <h3>{s.title}</h3>
+        <p>{s.text}</p>
+        <p class='step-links'>
+          {s.links.map((l) => (
+            <a href={l.href}>{l.label}</a>
+          ))}
+        </p>
+      </li>
+    ))}
+  </ol>
+</section>

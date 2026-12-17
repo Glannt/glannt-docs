@@ -659,10 +659,143 @@ html.js .reveal:not(.in-view) .illo * {
   }
 }
 
+/* ---------- steps, docs links, faq ---------- */
+.steps,
+.docs-links,
+.faq {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+.steps-list {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0 0 0 2.25rem;
+  list-style: none;
+  counter-reset: step;
+}
+/* connector line: fully drawn by default, scroll-drawn when supported */
+.steps-list::before {
+  content: '';
+  position: absolute;
+  left: 0.7rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--color-accent-500);
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  .steps-list::before {
+    animation: steps-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 60%;
+  }
+}
+@keyframes steps-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+.step {
+  position: relative;
+  counter-increment: step;
+}
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: -2.25rem;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: var(--color-accent-500);
+  color: #fff;
+  font-size: 0.8rem;
+}
+.step h3 {
+  margin: 0 0 0.25rem;
+}
+.step p {
+  margin: 0 0 0.5rem;
+  color: #a1a1aa;
+}
+.step-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.step-links a,
+.card-cta {
+  color: var(--color-accent-500);
+}
+.docs-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .docs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.docs-grid .card h3 {
+  margin: 0 0 0.5rem;
+}
+.docs-grid .card p {
+  margin: 0 0 1rem;
+  color: #a1a1aa;
+}
+.faq-list {
+  max-width: 48rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.faq details {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 1rem;
+  padding: 0 1.25rem;
+  interpolate-size: allow-keywords;
+}
+.faq summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 600;
+}
+.faq summary:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 4px;
+}
+.faq details p {
+  margin: 0;
+  padding-bottom: 1rem;
+  color: #a1a1aa;
+}
+@supports selector(::details-content) {
+  .faq details::details-content {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      height 300ms ease-out,
+      opacity 300ms ease-out,
+      content-visibility 300ms allow-discrete;
+  }
+  .faq details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  .faq details::details-content {
     animation: none !important;
     transition: none !important;
   }
@@ -673,5 +806,8 @@ html.js .reveal:not(.in-view) .illo * {
   }
   html.js .reveal:not(.in-view) .ring {
     stroke-dashoffset: 0;
+  }
+  .steps-list::before {
+    transform: none;
   }
 }
