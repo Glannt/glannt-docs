@@ -52,7 +52,7 @@ test('landing has PSH download link', { skip }, async () => {
 
 test('header has nav and CTA', { skip }, async () => {
   const { html } = await landing();
-  for (const s of ['<header', 'Sản phẩm', 'Tài liệu', 'Tải PSH'])
+  for (const s of ['<header', 'Sản phẩm', 'Tài liệu', 'Tải Launcher'])
     assert.ok(html.includes(s), s);
 });
 
